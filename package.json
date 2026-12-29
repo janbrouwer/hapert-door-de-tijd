@@ -1,0 +1,23 @@
+{
+  "name": "hapert-door-de-tijd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "De geschiedenis van Hapert en Dalem als 3D-landschap met een tijdlijn",
+  "license": "MIT",
+  "packageManager": "yarn@4.18.0",
+  "engines": {
+    "node": "^22.12 || ^24"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.5",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "yaml": "2.9.1"
+  }
+}

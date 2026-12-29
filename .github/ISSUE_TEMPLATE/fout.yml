@@ -1,0 +1,30 @@
+# Form for residents to report a mistake on the site, also a photo that has to go.
+name: Een fout
+description: Iets op de site klopt niet of hoort er niet te staan
+title: "Fout: "
+labels: [fout]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        - **Alles wat je hier invult, kan iedereen lezen, ook de naam van je GitHub-account.**
+        - Wil je een foto doorgeven? Voeg die niet hier toe, maar gebruik het formulier 'Een foto of document'.
+        - Noem geen namen van mensen die nu nog leven.
+        - Wat je hier schrijft, mag op de site. Anderen mogen het ook gebruiken, als ze de bron noemen (licentie CC BY 4.0).
+        - Klaar? Verstuur het formulier met de groene knop onderaan. De knoppen zijn van GitHub en staan in het Engels.
+  - type: textarea
+    id: fout
+    attributes:
+      label: Wat klopt er niet?
+      description: Schrijf erbij om welke plek en welk jaar het gaat. Wil je dat we een foto weghalen? Schrijf dan welke foto het is en of je de maker of de eigenaar bent.
+    validations:
+      required: true
+  - type: textarea
+    id: goed
+    attributes:
+      label: Wat moet het zijn, en hoe weet je dat?
+  - type: input
+    id: apparaat
+    attributes:
+      label: Werkt de site niet goed? Schrijf dan op welk apparaat je hem bekijkt.
+      description: Bijvoorbeeld een iPad, een telefoon of een computer.

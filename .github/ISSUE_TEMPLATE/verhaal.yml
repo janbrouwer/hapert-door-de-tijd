@@ -1,0 +1,54 @@
+# Form for residents to share a story or memory about a place.
+name: Een verhaal of herinnering
+description: Iets over een huis, straat of plek in Hapert of Dalem
+title: "Verhaal: "
+labels: [verhaal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        - **Alles wat je hier invult, kan iedereen lezen, ook de naam van je GitHub-account.**
+        - Heb je er ook een foto van? Voeg die niet hier toe, maar gebruik het formulier 'Een foto of document'.
+        - Noem geen namen van mensen die nu nog leven. Je eigen naam mag wel.
+        - Klaar? Verstuur het formulier met de groene knop onderaan. De knoppen zijn van GitHub en staan in het Engels.
+  - type: input
+    id: plek
+    attributes:
+      label: Over welke plek gaat het?
+      description: Een adres, een straat of "naast de kerk" is genoeg.
+    validations:
+      required: true
+  - type: textarea
+    id: verhaal
+    attributes:
+      label: Wat weet je erover?
+    validations:
+      required: true
+  - type: input
+    id: wanneer
+    attributes:
+      label: Wanneer was dat ongeveer?
+      description: '"Voor de oorlog" mag ook.'
+  - type: dropdown
+    id: zekerheid
+    attributes:
+      label: Hoe weet je dit?
+      options:
+        - Zelf gezien of meegemaakt
+        - Gehoord van iemand anders
+        - Gelezen of op een foto gezien
+        - Ik vermoed het
+    validations:
+      required: true
+  - type: input
+    id: vermelding
+    attributes:
+      label: Onder welke naam mogen we je noemen?
+      description: Laat dit leeg als je niet op de site genoemd wilt worden. De naam van je GitHub-account blijft wel zichtbaar bij je bericht.
+  - type: checkboxes
+    id: akkoord
+    attributes:
+      label: Gebruik van je tekst
+      options:
+        - label: Mijn tekst mag op de site. Anderen mogen hem ook gebruiken, als ze de bron noemen (licentie CC BY 4.0).
+          required: true

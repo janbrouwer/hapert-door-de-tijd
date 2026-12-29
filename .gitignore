@@ -1,0 +1,9 @@
+node_modules/
+.yarn/
+.DS_Store
+package-lock.json
+
+# Never public: the private overlay and raw downloads
+private/*
+!private/README.md
+raw/

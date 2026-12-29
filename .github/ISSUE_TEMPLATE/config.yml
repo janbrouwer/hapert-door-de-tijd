@@ -1,0 +1,2 @@
+# Allows only the three forms, so every message starts with the rules about public content.
+blank_issues_enabled: false

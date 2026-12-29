@@ -1,0 +1,67 @@
+# Form for residents to pass on a photo or document, with its maker, origin and rights.
+name: Een foto of document
+description: Een oude foto, ansichtkaart, kaart, akte of ander document
+title: "Foto of document: "
+labels: [foto]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        - **Alles wat je hier invult en toevoegt, kan iedereen zien, ook de naam van je GitHub-account.**
+        - Voeg een foto alleen toe als je hem zelf hebt gemaakt, als de maker het goed vindt, of als erbij staat dat iedereen hem mag gebruiken. Mag het niet of weet je het niet? Beschrijf dan wat erop staat en schrijf erbij waar de foto is of waar hij vandaan komt. Staat hij op internet, zet dan ook het adres van de pagina erbij.
+        - Noem geen namen van mensen die nu nog leven. De naam van de maker en je eigen naam mogen wel.
+        - Wat je hier schrijft, mag op de site. Anderen mogen het ook gebruiken, als ze de bron noemen (licentie CC BY 4.0).
+        - Klaar? Verstuur het formulier met de groene knop onderaan. De knoppen zijn van GitHub en staan in het Engels.
+  - type: textarea
+    id: beschrijving
+    attributes:
+      label: Wat staat erop?
+      description: Bijvoorbeeld welk huis of welke straat, en vanaf welke kant je het ziet.
+    validations:
+      required: true
+  - type: input
+    id: jaar
+    attributes:
+      label: Uit welk jaar is het?
+      description: Een schatting is goed.
+  - type: input
+    id: maker
+    attributes:
+      label: Wie heeft het gemaakt?
+      description: Weet je het niet, schrijf dan "onbekend".
+    validations:
+      required: true
+  - type: input
+    id: herkomst
+    attributes:
+      label: Waar komt het vandaan?
+      description: Bijvoorbeeld uit een familiealbum, van een website (zet het adres van de pagina erbij) of uit een boek (zet de bladzijde erbij).
+    validations:
+      required: true
+  - type: dropdown
+    id: rechten
+    attributes:
+      label: Mag het op de site?
+      description: In het eerste antwoord staat CC BY 4.0. Dat betekent dat iedereen het mag gebruiken, als de naam van de maker erbij staat.
+      options:
+        - Ja, ik heb het zelf gemaakt en het mag op de site onder CC BY 4.0
+        - Ja, iemand anders heeft het gemaakt en die vindt het goed
+        - Ja, het komt van een website of uit een archief waar staat dat het mag (schrijf bij de vorige vraag welke website of welk archief)
+        - Nee, of ik weet het niet. Ik voeg de foto niet toe, maar beschrijf hem
+    validations:
+      required: true
+  - type: input
+    id: toestemming
+    attributes:
+      label: Heeft iemand anders het gemaakt en vindt die het goed?
+      description: Schrijf dan wie dat is en wanneer die dat heeft gezegd. Anders kun je deze vraag overslaan.
+  - type: input
+    id: vermelding
+    attributes:
+      label: Onder welke naam mogen we je noemen?
+      description: Laat dit leeg als je niet op de site genoemd wilt worden. De naam van je GitHub-account blijft wel zichtbaar bij je bericht.
+  - type: textarea
+    id: bestand
+    attributes:
+      label: Foto of bestand
+      description: Mag het op de site? Voeg de foto of het bestand dan toe in het vak hieronder. Bij het vak zit een knop waarmee je een foto of bestand op je tablet, telefoon of computer kiest. Mag het niet of weet je het niet? Laat het vak dan leeg.
