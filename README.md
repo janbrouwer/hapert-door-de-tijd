@@ -30,7 +30,10 @@ Meer uitleg staat in [Meedoen](CONTRIBUTING.md).
 ## Rechten
 
 - De programmacode valt onder de [MIT-licentie](LICENSE).
+- Wat we zelf hebben uitgezocht en opgeschreven valt onder [CC BY 4.0](data/LICENSE.md): je mag het gebruiken als je "Hapert door de tijd" als bron noemt.
+- Per foto verschilt wat je ermee mag doen, zie [SOURCES.md](SOURCES.md).
 
 ## Voor wie meebouwt
 
 - [Afspraken voor programmeurs, in het Engels](CONTRIBUTING.md#for-developers)
+- [Technische uitleg, in het Engels](docs/)

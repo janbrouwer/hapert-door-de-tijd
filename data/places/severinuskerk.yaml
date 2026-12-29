@@ -1,0 +1,268 @@
+name: "Hart van Hapert"
+names:
+  - { name: "Sint-Severinuskerk", to: 2021 }   # the opening as Hart van Hapert was in 2022
+kind: building
+locality: Hapert
+photo: commons-sint-severinuskerk-hapert
+location:
+  description: "Kerkstraat 3"
+  rd: [145612.3, 375714.4]   # middle of the church, for the label: the middle of the BAG building lies in the new construction of 2022
+bag: "1728100000000453"
+shape:
+  model: severinus-church
+  ownColor: true
+  facing: 261.97
+  anchor: [145595.5, 375712.0]
+  register:
+    from: 2022
+    without:
+      - [[145593.2, 375701.0], [145629.26, 375706.06], [145628.87, 375708.83], [145629.91, 375708.98], [145629.6, 375711.0], [145635.7, 375712.0], [145637.8, 375712.5], [145640.3, 375716.6], [145639.8, 375720.0], [145636.7, 375723.5], [145634.1, 375723.5], [145627.9, 375722.6], [145626.9, 375725.6], [145601.2, 375722.0], [145600.9, 375723.6], [145592.5, 375722.4], [145593.3, 375716.7], [145591.7, 375711.5]]
+  parts:
+    nave:
+      u: [2.3, 33.7]
+      v: 5.4
+      eaves: 12.1
+      ridge: 17.45
+      text: "Het hoge middendeel van de kerk met een dak van rode pannen. De maten komen uit de landelijke hoogtemetingen en van de kaart van het Kadaster."
+      source: [ahn2, ahn3, bag, commons-sint-severinuskerk-hapert]
+      certainty: certain
+    aisles:
+      u: [2.3, 33.4]
+      v: 8.6
+      eaves: 6.8
+      ridge: 9.1
+      text: "Aan weerskanten van het middendeel zit een lagere zijbeuk, een smalle ruimte onder een schuin dak. De maten komen uit de hoogtemetingen en van de kaart van het Kadaster."
+      source: [ahn2, ahn3, bag]
+      certainty: certain
+    crossGables:
+      u: [2.4, 6.7]
+      v: 10.0
+      eaves: 7.0
+      ridge: 9.0
+      text: "Aan de westkant heeft elke zijbeuk een klein puntdak, dwars op het dak van de kerk. Of die er vanaf het begin op zaten, is niet zeker: het zuidelijke kan er in 1938 bij zijn gekomen."
+      source: [ahn2, ahn3, bag, erfgoedregister-bladel-2017]
+      certainty: possible
+    choir:
+      u: [33.7, 39.6]
+      v: 5.0
+      eaves: 10.2
+      ridge: 15.1
+      text: "Het koor, de plek van het altaar, is lager dan het middendeel. De maten komen uit de hoogtemetingen en van de kaart van het Kadaster."
+      source: [ahn2, ahn3, bag]
+      certainty: certain
+    apse:
+      points: [[39.6, -5.0], [41.5, -4.7], [44.1, -1.35], [44.1, 1.35], [41.6, 4.75], [39.6, 5.0]]
+      eaves: 8.5
+      top: 12.5
+      text: "Het koor eindigt aan de oostkant met vijf korte muren. Van boven is de vorm goed te zien. De hoogte van de dakrand is minder precies gemeten."
+      source: [3dbag, ahn2, luchtfoto-pdok]
+      certainty: probable
+    confessional:
+      u: [24.5, 28.6]
+      v: 9.6
+      height: 3.3
+      text: "Aan de zuidkant steekt een laag blokje uit de zijbeuk, voor de biechtstoel. De plek komt van de kaart van het Kadaster, de hoogte is geschat."
+      source: [bag, erfgoedregister-bladel-2017, commons-sint-severinuskerk-hapert]
+      certainty: probable
+    northConfessional:
+      u: [24.5, 28.6]
+      v: 9.6
+      height: 3.3
+      text: "Aan de noordkant zat mogelijk net zo'n blokje voor een biechtstoel. We hebben het niet op een foto gezien en hebben de zuidkant nagedaan."
+      source: [bag, erfgoedregister-bladel-2017]
+      certainty: possible
+    ridgeTurret:
+      u: [4.4, 5.8]
+      v: 0.7
+      eaves: 19.8
+      top: 21.9
+      width: 1.6
+      clockFace: [0.8, 19.0]
+      text: "Op het dak staat een klein torentje met aan elke kant een wijzerplaat. De maten hebben we geschat op een foto van de kerk uit 2017. De bol en het kruis bovenop hebben we weggelaten."
+      source: [commons-sint-severinuskerk-hapert, ahn2, ahn3]
+      certainty: probable
+    dormers:
+      u: [8.9, 17.75, 26.5]
+      v: 3.8
+      size: 0.9
+      top: 14.5
+      text: "In het dak zitten zes kleine dakkapellen met een houten deurtje, drie aan elke kant."
+      source: [erfgoedregister-bladel-2017, luchtfoto-pdok, commons-sint-severinuskerk-hapert]
+      certainty: probable
+    oldFront:
+      height: 6.4
+      years: { to: 1937 }
+      text: "Hoe de westgevel er onderaan uitzag voor 1938, weten we niet. We hebben daar een kale muur getekend."
+      source: [ahn2, bag]
+      certainty: reconstruction
+    frontAnnex:
+      porch: { u: [-0.1, 2.3], v: [-4.9, 4.7], eaves: 3.45, ridge: 5.05 }
+      gabledBay: { u: [-0.7, 2.3], v: [4.7, 8.3], eaves: 3.9, ridge: 5.7 }
+      years: { from: 1938 }
+      text: "In 1938 kwam aan de westkant een overdekte ingang. Als je ervoor staat, zie je rechts de kapel en links een uitbouw met een puntgevel. De maten komen van de foto uit 2017 en uit de hoogtemetingen."
+      source: [commons-sint-severinuskerk-hapert, ahn2, ahn3, bag, erfgoedregister-bladel-2017]
+      certainty: certain
+    chapel:
+      u: [-3.3, 2.3]
+      v: [-8.6, -4.9]
+      eaves: 5.0
+      years: { from: 1938 }
+      text: "In 1938 kwam aan de zuidwestkant een kapel. Waar de muren stonden, weten we uit de hoogtemetingen en van de kaart van het Kadaster."
+      source: [ahn2, ahn3, bag, erfgoedregister-bladel-2017]
+      certainty: certain
+    chapelRoof:
+      ridge: 7.8
+      hip: -1.5
+      years: { from: 1938 }
+      text: "Het dak van de kapel loopt aan de westkant schuin af. Op de foto staan er bomen voor, dus de precieze vorm is geschat."
+      source: [ahn2, ahn3, ahn5, commons-sint-severinuskerk-hapert]
+      certainty: probable
+    choirAnnexes:
+      u: [33.4, 39.3]
+      v: [5.0, 9.9]
+      eaves: 5.9
+      ridge: 7.8
+      years: { to: 2020 }
+      text: "Naast het koor stond aan elke kant een kleine aanbouw met een puntdak. Voor de nieuwbouw van Hart van Hapert zijn ze weggehaald. In welk jaar precies, weten we niet. We laten ze tot en met 2020 zien."
+      source: [ahn2, ahn3, bag, erfgoedregister-bladel-2017, commons-sint-severinuskerk-hapert]
+      certainty: probable
+    adjoiningRoof:
+      u: [33.2, 44.6]
+      v: [-6.7, 5.4]
+      height: 7.65
+      years: { from: 2022 }
+      text: "Rond het koor ligt het platte dak van de nieuwbouw tegen de oude kerk aan. Het stuk vlak langs de kerk hebben we zelf getekend."
+      source: [luchtfoto-pdok, ahn5]
+      certainty: probable
+    windows:
+      openings: [[1.2, 0.9, 6.6, 10.4], [-0.3, 0.9, 6.6, 10.4], [-1.8, 0.9, 6.6, 10.4], [-0.1, 0.5, 12.8, 14.0]]
+      text: "In de westgevel zitten drie hoge ramen met een boog en een klein raam in de punt. De plek en de maat hebben we op de foto uit 2017 gemeten."
+      source: [commons-sint-severinuskerk-hapert]
+      certainty: probable
+    aisleWindows:
+      openings: [8.9, 13.4, 17.8, 22.3, 26.7, 31.2]
+      size: [0.8, 3.2, 5.8]
+      text: "Volgens het erfgoedregister heeft elke zijbeuk zes gelijke ramen. De hoogte hebben we op de foto gemeten. De ramen hebben we zelf op gelijke afstand van elkaar gezet."
+      source: [erfgoedregister-bladel-2017, commons-sint-severinuskerk-hapert]
+      certainty: possible
+    frontAnnexWindows:
+      arches: [[2.8, 1.6, 0.3, 2.0, 2.9], [-0.3, 1.6, 0.3, 2.0, 2.9], [-3.4, 1.6, 0.3, 2.0, 2.9]]
+      door: [6.4, 1.3, 0.2, 2.8]
+      years: { from: 1938 }
+      text: "De ingang heeft drie bogen, met ernaast een houten deur met een ronde bovenkant. Twee bogen en de deur hebben we op de foto uit 2017 gemeten. De derde boog hebben we op dezelfde afstand ernaast gezet."
+      source: [commons-sint-severinuskerk-hapert]
+      certainty: probable
+    chapelWindows:
+      openings: [[-6.7, 0.8, 3.1, 4.4]]
+      years: { from: 1938 }
+      text: "In de voorkant van de kapel zit een raam met een ronde bovenkant. De hoogte komt van de foto, de plek is niet zeker."
+      source: [erfgoedregister-bladel-2017, commons-sint-severinuskerk-hapert]
+      certainty: possible
+    choirAnnexWindows:
+      openings: [[37.45, 0.42, 1.6, 4.2], [38.0, 0.42, 1.6, 4.2], [38.55, 0.42, 1.6, 4.2]]
+      years: { to: 2020 }
+      text: "In de zuidkant van de zuidelijke aanbouw naast het koor zaten drie smalle ramen. Ze staan op de foto uit 2017."
+      source: [commons-sint-severinuskerk-hapert]
+      certainty: probable
+    northChoirAnnexWindows:
+      openings: [[37.45, 0.42, 1.6, 4.2], [38.0, 0.42, 1.6, 4.2], [38.55, 0.42, 1.6, 4.2]]
+      years: { to: 2020 }
+      text: "De ramen in de aanbouw aan de noordkant hebben we niet gezien. We hebben die van de zuidkant nagedaan."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+    guessedWindows:
+      nave: { openings: [8.9, 13.4, 17.8, 22.3, 26.7, 31.2], size: [0.8, 9.5, 11.4] }
+      choir: { openings: [[36.2, 0.7, 8.0, 9.8], [37.1, 0.7, 8.0, 9.8]] }
+      apse: { size: [0.7, 4.0, 6.5] }
+      crossGables: { openings: [[4.55, 0.8, 3.1, 4.4]] }
+      text: "Het erfgoedregister noemt nog meer ramen, onder andere in het middendeel en in het koor. Waar ze precies zitten, weten we niet. We hebben ze zelf een plek gegeven."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+    guessedFrontAnnexWindows:
+      openings: [[0.2, 0.5, 1.2, 2.8], [1.4, 0.5, 1.2, 2.8]]
+      years: { from: 1938 }
+      text: "De twee smalle ramen in de noordkant van de uitbouw bij de ingang hebben we zelf bedacht."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+claims:
+  - about: feature
+    when: 1918
+    text: "Een sigarenfabrikant schonk in 1918 de grond voor een nieuwe kerk."
+    short: "Grond geschonken"
+    source: wiki-severinuskerk-hapert
+    certainty: probable
+  - about: construction
+    when: 1922
+    text: "De aannemer begon op 22 september 1922 met de bouw van de Sint-Severinuskerk. Het erfgoedregister, de lijst van de gemeente met bijzondere gebouwen, noemt 1922 als bouwjaar."
+    short: "1922 en 1923"
+    source: [wiki-severinuskerk-hapert, erfgoedregister-bladel-2017]
+    certainty: probable
+  - about: start
+    when: 1923
+    text: "De Sint-Severinuskerk werd op 24 september 1923 plechtig gewijd."
+    heading: "De Sint-Severinuskerk"
+    short: "Nieuwe kerk"
+    source: wiki-severinuskerk-hapert
+    certainty: probable
+  - about: start
+    when: 1923
+    text: "Volgens het Wikipedia-artikel over Hapert werd de kerk op een andere dag gewijd: de vrijdag voor het feest van Sint-Donatus in 1923. Dat feest was in juli."
+    short: "Andere datum"
+    source: wiki-hapert-plaats
+    certainty: probable
+  - about: feature
+    text: "De architect was C. Franssen. Wikipedia noemt hem Joseph Franssen."
+    short: "De architect"
+    source: [erfgoedregister-bladel-2017, wiki-severinuskerk-hapert]
+    certainty: probable
+  - about: shape
+    when: 1923
+    text: "De kerk heeft in het midden een hoge ruimte met aan weerskanten een lagere zijbeuk. Aan de oostkant zit het koor, de plek van het altaar. Dat is lager en heeft aan het eind zes hoeken, met vijf korte muren ertussen."
+    short: "Vorm van de kerk"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 1938
+    text: "Aan de westkant kwamen een overdekte ingang en een kapel erbij, naar plannen van F.J. Vervest en J.C. van Buytenen. Volgens Wikipedia ging het om een open ingang, een doopkapel en een kapel voor Sint-Donatus."
+    heading: "Een nieuwe ingang en een kapel"
+    short: "Ingang en kapel"
+    source: [erfgoedregister-bladel-2017, wiki-severinuskerk-hapert]
+    certainty: probable
+  - about: change
+    when: 1962
+    text: "De kerk is in 1962 gerestaureerd."
+    short: "Restauratie"
+    source: wiki-severinuskerk-hapert
+    certainty: probable
+  - about: change
+    when: 1992
+    text: "De kerk is in 1992 verbouwd."
+    short: "Verbouwing"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: use
+    when: 2020
+    text: "Op 14 juni 2020 was de laatste mis in de Sint-Severinuskerk. Daarna liep een processie, een kerkelijke optocht, door Hapert op weg naar de Petruskerk in Bladel."
+    heading: "De laatste mis"
+    short: "Laatste mis"
+    source: omroepbrabant-laatste-mis-2020
+    certainty: probable
+  - about: status
+    when: 2020
+    text: "Het plan was om van de kerk, de pastorie, de sporthal en nieuwbouw één gebouw te maken, voor onder meer de school, de kinderopvang en de bibliotheek. Zo'n gebouw heet een multifunctionele accommodatie, kort MFA."
+    short: "Plan voor de MFA"
+    source: regioonline-severinuskerk-2020
+    certainty: probable
+  - about: status
+    when: 2022
+    text: "Op 1 september 2022 gaf de gemeente een vergunning voor het brandveilig gebruik van het nieuwe gebouw, de MFA."
+    short: "Gebruiksvergunning"
+    source: gmb-2022-397845
+    certainty: certain
+  - about: use
+    when: 2022
+    text: "Op 30 september 2022 werd Hart van Hapert feestelijk geopend. De oude kerk en de sporthal horen erbij, en er is veel nieuw gebouwd. Er zitten onder meer een basisschool, kinderopvang, een bibliotheek, een gemeenschapshuis en de parochie."
+    heading: "Hart van Hapert gaat open"
+    short: "Opening"
+    source: [archimedes-hart-van-hapert, regioonline-hart-van-hapert]
+    certainty: probable

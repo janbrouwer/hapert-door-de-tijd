@@ -1,0 +1,44 @@
+title: "Kerkstraat 31, Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Kerkstraat_31,_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-kerkstraat-31-hapert.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Het jaar is de opnamedatum in de cameragegevens (EXIF DateTimeOriginal) van het bestand op Wikimedia Commons."
+accessed: "2026-12-26"
+shows:
+  - what: "belhuis"
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: probable
+viewpoint:
+  rd: [145640.7, 375444.2]
+  margin: 3.8
+  eyeHeight: 30.31
+  bearing: 74.06
+  pitch: 7.36
+  roll: -0.10
+  size: [1280, 853]
+  focalLength: 1413.5
+  center: [640.3, 426.0]
+  certainty: possible
+  text: "In het 3D-model ontbreken het torentje met het klokje en de schoorstenen."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het Belhuis en het bijgebouw. Hoe ver de fotograaf had ingezoomd, heeft de camera zelf bij de foto opgeslagen. Een dak ver achter het huis hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto, maar het zegt weinig over de plek van de fotograaf. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145683, 375454]
+    distances: [20, 60]
+    focalLength: [1416, 45]
+    points:
+      - { name: "nok links", rd: [145685.25, 375461.10], nap: 39.84, pixel: [524, 328], error: 3, margin: 0.3 }
+      - { name: "nok rechts", rd: [145689.94, 375449.67], nap: 39.80, pixel: [873, 337], error: 3, margin: 0.3 }
+      - { name: "goothoek links", rd: [145679.81, 375458.86], nap: 34.63, pixel: [523, 464], error: 3, margin: 0.3 }
+      - { name: "goothoek rechts", rd: [145684.50, 375447.44], nap: 34.63, pixel: [938, 466], error: 3, margin: 0.3 }
+      - { name: "punt topgevel voor", rd: [145682.12, 375453.23], nap: 37.17, pixel: [733, 385], error: 3, margin: 0.3 }
+      - { name: "nokhoek dak Wilhelminastraat 9", rd: [145744.15, 375440.61], nap: 36.61, pixel: [1091, 521.5], error: 3, margin: 0.4, check: true }
+      - { name: "punt achtergevel met rond raam", rd: [145687.08, 375464.38], nap: 36.37, pixel: [458.5, 431], error: 4, margin: 0.4 }
+      - { name: "goothoek lichte zijgevel rechts", rd: [145694.46, 375446.40], nap: 34.19, pixel: [980, 501], error: 4, margin: 0.4 }
+    lines:
+      - { name: "muurhoek rechts", from: [145684.50, 375447.44, 28.48], to: [145684.50, 375447.44, 34.61], pixels: [[933, 495], [934, 595]], error: 3, margin: 0.3 }
+      - { name: "dakrand linkerzijgevel", from: [145679.81, 375458.86, 34.63], to: [145685.25, 375461.10, 39.84], pixels: [[523, 450], [524, 345]], error: 3, margin: 0.3 }

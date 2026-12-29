@@ -22,6 +22,8 @@ Hebben we nog een vraag, dan zetten we die onder je bericht. Kijk daar dus later
 
 ## Waar je mee akkoord gaat
 
+- Wat je zelf schrijft, mogen anderen gebruiken als ze de bron noemen. Dat is de licentie [CC BY 4.0](data/LICENSE.md).
+- Voor een foto die je zelf hebt gemaakt en toevoegt, geldt hetzelfde. Daar moet dan de naam van de maker bij staan.
 - Schrijf je programmacode voor dit project? Die valt onder de [MIT-licentie](LICENSE).
 
 ## Hoe we met elkaar omgaan
@@ -36,5 +38,5 @@ Rules for people and agents: [AGENTS.md](AGENTS.md).
 ### A change
 
 1. One topic per branch and pull request.
-2. Run `yarn test`.
+2. Run `yarn check && yarn test && yarn build`, and look at the viewer at phone width.
 3. Open a pull request. It is merged with squash, so title and body become the commit message.

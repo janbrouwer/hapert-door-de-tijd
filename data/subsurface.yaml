@@ -1,0 +1,85 @@
+# Per layer from GeoTOP: what we call it and from which year the viewer shows it.
+# `from` is a year on the timeline: in an earlier year the layer is taken off the walls and the terrain.
+# Without `from` the layer is always there. `text` is shown on the card. `years` is optional and comes after the age (`age`). Fill in nothing without a source.
+- code: NUAAOP
+  name: "opgebrachte grond, vaak van later"
+  text: "Grond die mensen hier hebben neergelegd, bijvoorbeeld om het land op te hogen. Wanneer dat per plek gebeurde, weten we niet."
+  officialName: "Antropogene afzettingen, opgebrachte grond"
+  age: "Holoceen"
+  years: "in de laatste 11.700 jaar"
+  from: 1832
+  rationale: "De bron noemt alleen Holoceen. Wanneer de grond per blok is opgebracht weten we niet. Het is door mensen gedaan, vaak pas kortgeleden, dus we tonen hem niet bij de momenten van voor 1832. Een deel kan ouder zijn."
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/antropogene-afzettingen"
+- code: NUAAES
+  name: "oude akkerlaag (esdek)"
+  text: "Dit is grond die boeren op hun akkers brachten om de bodem te verbeteren. Bij Bergeijk zijn de Enderakkers ongeveer tussen 1200 en 1340 aangelegd. De meeste grond is er pas daarna op gebracht. Voor Hapert zelf weten we het niet."
+  officialName: "Antropogene afzettingen, esdekken"
+  age: "Vanaf de late middeleeuwen: in Bergeijk vooral of geheel na 1200 tot 1340"
+  from: 1832
+  rationale: "1832 is het eerste moment op de tijdlijn na de bron. Het onderzoek gaat over Bergeijk, niet over Hapert zelf."
+  source: [vangheluwe-spek-2008, tno-nomenclator]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/antropogene-afzettingen"
+- code: NUBXSI1
+  name: "zand, leem en veen uit het beekdal"
+  text: "Zand, leem en dunne laagjes veen, achtergelaten door beken en moerassen in het beekdal."
+  officialName: "Formatie van Boxtel, Laagpakket van Singraven"
+  age: "Laat Pleistoceen (Weichselien) tot Holoceen"
+  years: "in de laatste 129.000 jaar"
+  from: -10000
+  rationale: "De laag groeide door tot in het Holoceen. Bij -10000 tonen we hem toch helemaal: welk blok jonger is weten we niet."
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/laagpakket-van-singraven"
+- code: NUBXWI-KO
+  name: "dekzand en stuifzand"
+  text: "Zand dat de wind neerlegde. Het dekzand kwam in de laatste ijstijd, het stuifzand waaide later op."
+  officialName: "Formatie van Boxtel, laagpakketten van Wierden en Kootwijk"
+  age: "Wierden (dekzand): Laat Weichselien. Kootwijk (stuifzand): Holoceen"
+  years: "dekzand ruwweg 29.000 tot 11.700 jaar geleden, stuifzand daarna"
+  from: -10000
+  rationale: "GeoTOP voegt de twee samen. Bij -10000 tonen we ze allebei, al is het stuifzand van later."
+  source: [tno-nomenclator, busschers-2025, ics-tijdschaal]
+  page: ["https://www.broloket.nl/stratigrafische-nomenclator/laagpakket-van-wierden", "https://www.broloket.nl/stratigrafische-nomenclator/laagpakket-van-kootwijk"]
+- code: NUBX
+  name: "zand en leem van wind en beken"
+  text: "Fijn zand en leem, deels aangewaaid en deels door beken neergelegd, met hier en daar wat veen. Genoemd naar Boxtel."
+  officialName: "Formatie van Boxtel, niet verder verdeeld"
+  age: "Midden Pleistoceen (Cromerien) tot Holoceen"
+  years: "ruwweg de laatste 774.000 jaar"
+  from: -10000
+  rationale: "Het begin ligt rond het moment -800000, waarvan het jaartal zelf ruw is. We tonen de laag daar niet. Een deel kan er al hebben gelegen."
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/formatie-van-boxtel"
+- code: NUST
+  name: "grof rivierzand en grind (Rijn en Maas)"
+  text: "Zand en grind uit de Rijn en de Maas, uit de tijd dat die rivieren hier stroomden. Genoemd naar Sterksel."
+  officialName: "Formatie van Sterksel"
+  age: "Laat Vroeg tot Midden Pleistoceen"
+  years: "begonnen meer dan 774.000 jaar geleden, uiterlijk 129.000 jaar geleden klaar"
+  rationale: "Rond -800000 nog in wording. We tonen de hele laag."
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/formatie-van-sterksel"
+- code: NUSY
+  name: "zand en leem van kleine rivieren en wind"
+  text: "Zand, leem en klei van kleinere rivieren uit het noorden van België, en van de wind."
+  officialName: "Formatie van Stramproy"
+  age: "Vroeg tot Midden Pleistoceen (Tiglien tot vroege Cromerien)"
+  years: "ergens tussen 2,6 miljoen en 129.000 jaar geleden"
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/formatie-van-stramproy"
+- code: NUPZ-WA
+  name: "rivierzand en klei, heel oud"
+  text: "Het bodemmodel voegt hier twee lagen samen: zand en klei van de Rijn, en grof zand van een rivier uit het Oostzeegebied."
+  officialName: "Formatie van Peize en Formatie van Waalre"
+  age: "Laat Plioceen tot Vroeg Pleistoceen"
+  years: "ergens tussen 3,6 miljoen en 774.000 jaar geleden"
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: ["https://www.broloket.nl/stratigrafische-nomenclator/formatie-van-peize", "https://www.broloket.nl/stratigrafische-nomenclator/formatie-van-waalre"]
+- code: NUKI
+  name: "wit rivierzand en grind, het oudst"
+  text: "Zand, grind en klei van voorlopers van de Rijn en de Maas."
+  officialName: "Kiezeloöliet Formatie"
+  age: "Laat Mioceen tot Plioceen"
+  years: "ergens tussen 11,6 en 2,6 miljoen jaar geleden"
+  source: [tno-nomenclator, ics-tijdschaal]
+  page: "https://www.broloket.nl/stratigrafische-nomenclator/kiezelooliet-formatie"

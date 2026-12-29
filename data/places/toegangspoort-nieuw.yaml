@@ -1,0 +1,66 @@
+name: "Nieuwe poort aan de Kasteellaan"
+kind: findspot
+partOf: kasteeltje-hapert
+locality: Hapert
+location:
+  description: "Aan het begin van het fietspad op de Kasteellaan"
+  rd: [146043.1, 375654.4]   # computed together with the viewpoint of foto-nieuwe-toegangspoort: if you change one, recompute the other too
+  margin: 1
+wanted: "Waarom is de nieuwe poort aan de Kasteellaan juist aan het begin van het fietspad gebouwd?"
+shape:
+  model: gate-posts
+  ownColor: true
+  bearing: 229
+  plate: [0.75, 0.05]
+  dome: [0.5, 0.22, 0.12]
+  parts:
+    posts:
+      kind: light-brick   # the average colour of the posts in the photo
+      text: "Twee vierkante bakstenen palen, aan elke kant van het fietspad één. Hoe ze eruitzien, zie je op de foto. De maten zijn uit de foto berekend en niet ter plekke nagemeten: ongeveer 1,8 meter hoog zonder de plaat bovenop (zo'n 28 lagen baksteen) en 66 centimeter breed (drie bakstenen naast elkaar), met ongeveer 3,1 meter ruimte ertussen."
+      source: [foto-nieuwe-toegangspoort, bgt]
+      certainty: probable
+    capping:
+      text: "Op elke paal ligt een stenen plaat met een lage ronde verhoging en een platte knop. De vorm komt van de foto, de maten zijn geschat en niet nagemeten."
+      source: [foto-nieuwe-toegangspoort]
+      certainty: probable
+  dimensions:
+    opening:
+      number: 3.1
+      unit: m
+      text: "De ruimte tussen de twee palen. Die hebben we uit de foto berekend, tegelijk met de plek waar de fotograaf stond. De maat kan er ongeveer 30 centimeter naast zitten."
+      source: [foto-nieuwe-toegangspoort, bgt, 3dbag]
+      certainty: probable
+    post:
+      number: 0.66
+      unit: m
+      text: "De breedte van een paal. Die hebben we uit de foto berekend, tegelijk met de plek waar de fotograaf stond. De maat kan er ongeveer 10 centimeter naast zitten."
+      source: [foto-nieuwe-toegangspoort, bgt, 3dbag]
+      certainty: probable
+    height:
+      number: 1.78
+      unit: m
+      text: "De hoogte van een paal zonder de plaat bovenop. Die hebben we uit de foto berekend, tegelijk met de plek waar de fotograaf stond. De maat kan er ongeveer 20 centimeter naast zitten."
+      source: [foto-nieuwe-toegangspoort, bgt, 3dbag]
+      certainty: probable
+claims:
+  - about: start
+    when: 2026
+    text: "Op initiatief van de werkgroep Groen Hart voor Hapert is de oude toegangspoort van het kasteeltje nagebouwd."
+    heading: "Nieuwe poort"
+    photo: foto-nieuwe-toegangspoort
+    source: visitdekempen-toegangspoort
+    certainty: probable
+  - about: feature
+    when: 2026-07-09
+    text: "Bij de gemeente is een vergunning aangevraagd voor gemetselde zuilen aan het begin van het fietspad."
+    underHeading: "Nieuwe poort"
+    source: gemeenteblad-2026-333156
+    certainty: certain
+  - about: feature
+    text: "We hebben de plek van de palen uit de foto berekend, met de daken van vijf gebouwen op de achtergrond, de randen van het fietspad, een zijpaadje en een lantaarnpaal."
+    source: [foto-nieuwe-toegangspoort, bgt, 3dbag]
+    certainty: probable
+  - about: feature
+    text: "Eerder stond de poort op deze kaart ongeveer 3 meter dichter bij het begin van het fietspad. Iemand had die plek op de kaart aangewezen. Uit de foto blijkt dat de poort verder het fietspad op staat."
+    source: mondeling-plek-nieuwe-toegangspoort
+    certainty: possible

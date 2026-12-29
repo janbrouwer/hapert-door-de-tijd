@@ -1,0 +1,8 @@
+title: "BRO GeoTOP v1.6.1"
+kind: "dataset"
+creator: "TNO, Geologische Dienst Nederland"
+url: "https://www.broloket.nl/ondergrondmodellen/kaart"
+license: "CC0-1.0"
+attribution: "GeoTOP, TNO Geologische Dienst Nederland"
+note: "Een model, geen meting: TNO schat per blok van 100 x 100 x 0,5 m de laag en de grondsoort. De licentie staat in de downloaddienst van PDOK."
+accessed: "2026-12-25"

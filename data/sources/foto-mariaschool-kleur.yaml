@@ -1,0 +1,84 @@
+title: "Mariaschool aan de Kerkstraat, kleurenfoto"
+kind: "photo"
+yearEstimate:
+  year: 1990
+  earliest: 1980
+  latest: 1991
+  text: "Voor de school staan jonge bomen met steunpalen, net als op de foto uit 1990. In 1991 is de school gesloopt. Daarom denken we dat de foto van rond 1990 is."
+creator: "Onbekend"
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-mariaschool.jpg"
+note: "In welk jaar de foto is gemaakt, weten we niet precies."
+accessed: "2026-12-28"
+shows:
+  - what: mariaschool
+    text: "De voorgevel is dezelfde als op de foto uit 1990 van het Brabants Historisch Informatie Centrum"
+    certainty: certain
+viewpoint:
+  rd: [145576.2, 375615.3]
+  margin: 7.2
+  eyeHeight: 30.18
+  bearing: 67.56
+  pitch: 5.89
+  roll: -1.17
+  size: [1160, 783]
+  focalLength: 1808.7
+  center: [585.4, 389.9]
+  certainty: possible
+  text: "De tuinmuur, de bomen en de lantaarnpaal staan niet in het 3D-model."
+  provenance: "We hebben de maten van de school en de plek van de fotograaf in één keer berekend, uit deze foto en twee andere. Op deze foto staat geen ander gebouw, dus we konden niet controleren of de plek klopt. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was. De fotograaf kan een paar meter verderop hebben gestaan, vooral omdat we op oude kaarten niet precies kunnen zien waar de school stond."
+  evidence:
+    subject: [145620.14, 375632.96]
+    distances: [20, 80]
+    subjectMargin: 4
+    points:
+      - { name: "Lutl", rd: [145617.89, 375641.34], nap: 36.71, pixel: [285.0, 328.0], error: 2, margin: 0.15 }
+      - { name: "Lutr", rd: [145619.06, 375636.97], nap: 36.71, pixel: [449.0, 329.0], error: 2, margin: 0.15 }
+      - { name: "Lubl", rd: [145617.89, 375641.34], nap: 33.82, pixel: [282.5, 434.0], error: 2, margin: 0.15 }
+      - { name: "Lubr", rd: [145619.06, 375636.97], nap: 33.82, pixel: [446.0, 434.5], error: 2, margin: 0.15 }
+      - { name: "Mutl", rd: [145619.01, 375635.06], nap: 36.71, pixel: [513.5, 326.5], error: 2, margin: 0.15 }
+      - { name: "Mutr", rd: [145620.19, 375630.67], nap: 36.71, pixel: [685.5, 326.5], error: 2, margin: 0.15 }
+      - { name: "Mubl", rd: [145619.01, 375635.06], nap: 33.82, pixel: [511.5, 434.5], error: 2, margin: 0.15 }
+      - { name: "Mubr", rd: [145620.19, 375630.67], nap: 33.82, pixel: [683.5, 436.0], error: 2, margin: 0.15 }
+      - { name: "Rutl", rd: [145621.2, 375629.01], nap: 36.71, pixel: [759.0, 329.0], error: 2, margin: 0.15 }
+      - { name: "Rutr", rd: [145622.38, 375624.61], nap: 36.71, pixel: [935.0, 330.0], error: 2, margin: 0.15 }
+      - { name: "Rubl", rd: [145621.2, 375629.01], nap: 33.82, pixel: [757.0, 438.5], error: 2, margin: 0.15 }
+      - { name: "Rubr", rd: [145622.38, 375624.61], nap: 33.82, pixel: [934.0, 441.0], error: 2, margin: 0.15 }
+      - { name: "Lbtl", rd: [145617.87, 375641.42], nap: 32.45, pixel: [275.5, 486.0], error: 2, margin: 0.15 }
+      - { name: "Lbtr", rd: [145619.08, 375636.9], nap: 32.45, pixel: [445.5, 488.0], error: 2, margin: 0.15 }
+      - { name: "Lbbl", rd: [145617.87, 375641.42], nap: 29.65, pixel: [271.5, 589.0], error: 2, margin: 0.15 }
+      - { name: "Lbbr", rd: [145619.08, 375636.9], nap: 29.65, pixel: [443.0, 591.5], error: 2, margin: 0.15 }
+      - { name: "Mbtl", rd: [145618.99, 375635.12], nap: 32.45, pixel: [506.0, 487.0], error: 2, margin: 0.15 }
+      - { name: "Mbtr", rd: [145620.22, 375630.56], nap: 32.45, pixel: [687.0, 489.0], error: 2, margin: 0.15 }
+      - { name: "Mbbl", rd: [145618.99, 375635.12], nap: 29.65, pixel: [504.0, 596.0], error: 2, margin: 0.15 }
+      - { name: "Mbbr", rd: [145620.22, 375630.56], nap: 29.65, pixel: [686.0, 597.5], error: 2, margin: 0.15 }
+      - { name: "Rbtl", rd: [145621.17, 375629.09], nap: 32.45, pixel: [754.5, 493.0], error: 2, margin: 0.15 }
+      - { name: "Rbtr", rd: [145622.4, 375624.53], nap: 32.45, pixel: [938.5, 495.0], error: 2, margin: 0.15 }
+      - { name: "Rbbl", rd: [145621.17, 375629.09], nap: 29.65, pixel: [752.0, 601.0], error: 2, margin: 0.15 }
+      - { name: "Rbbr", rd: [145622.4, 375624.53], nap: 29.65, pixel: [938.0, 605.0], error: 2, margin: 0.15 }
+      - { name: "chN", rd: [145621.02, 375643.48], nap: 43.28, pixel: [287.0, 122.0], error: 2, margin: 0.15 }
+      - { name: "chS", rd: [145626.15, 375624.35], nap: 43.28, pixel: [973.0, 114.5], error: 2, margin: 0.15 }
+      - { name: "chN_", rd: [145621.02, 375643.48], nap: 41.67, pixel: [284.5, 178.0], error: 2, margin: 0.15 }
+      - { name: "chS_", rd: [145626.15, 375624.35], nap: 41.67, pixel: [971.5, 170.0], error: 2, margin: 0.15 }
+      - { name: "mcl", rd: [145619.43, 375633.49], nap: 43.15, pixel: [579.5, 84.0], error: 2, margin: 0.15 }
+      - { name: "mcr", rd: [145619.79, 375632.16], nap: 43.15, pixel: [630.5, 84.0], error: 2, margin: 0.15 }
+      - { name: "wSr", rd: [145628.35, 375621.19], nap: 36.6, pixel: [1099.0, 356.0], error: 2, margin: 0.15 }
+      - { name: "wNr", rd: [145621.33, 375647.39], nap: 36.6, pixel: [173.0, 354.0], error: 2, margin: 0.15 }
+      - { name: "WwSlt", rd: [145623.82, 375622.81], nap: 31.86, pixel: [1018.0, 523.5], error: 2, margin: 0.15 }
+      - { name: "WwSlb", rd: [145623.82, 375622.81], nap: 29.39, pixel: [1018.0, 617.0], error: 2, margin: 0.15 }
+      - { name: "WwNlb", rd: [145616.79, 375649.03], nap: 29.39, pixel: [12.5, 595.0], error: 2, margin: 0.15 }
+      - { name: "WwNRb", rd: [145618.29, 375643.45], nap: 29.39, pixel: [215.5, 597.0], error: 2, margin: 0.15 }
+      - { name: "WwNRt", rd: [145618.29, 375643.45], nap: 31.86, pixel: [218.5, 508.0], error: 2, margin: 0.15 }
+      - { name: "WwNlt", rd: [145616.79, 375649.03], nap: 31.86, pixel: [17.0, 508.0], error: 2, margin: 0.15 }
+    lines:
+      - { name: "rN-rS", from: [145621.61, 375643.63, 42.33], to: [145626.74, 375624.51, 42.33], pixels: [[330.0, 159.0], [940.0, 152.5]], error: 2, margin: 0.25 }
+      - { name: "eN-eS", from: [145617.55, 375642.55, 37.77], to: [145622.68, 375623.42, 37.77], pixels: [[260.0, 288.5], [970.0, 288.5]], error: 2, margin: 0.25 }
+      - { name: "cN0-cN1", from: [145617.57, 375642.55, 28.5], to: [145617.57, 375642.55, 37.5], pixels: [[240.0, 300.0], [228.0, 600.0]], error: 2, margin: 0.25 }
+      - { name: "cS0-cS1", from: [145622.69, 375623.42, 28.5], to: [145622.69, 375623.42, 37.5], pixels: [[983.0, 300.0], [984.0, 600.0]], error: 2, margin: 0.25 }
+      - { name: "wSm-wSe", from: [145623.17, 375623.55, 32.54], to: [145625.19, 375616.03, 32.54], pixels: [[1000.0, 495.0], [1140.0, 498.0]], error: 2, margin: 0.25 }
+      - { name: "wNe-wNm", from: [145616.0, 375650.33, 32.54], to: [145618.05, 375642.68, 32.54], pixels: [[20.0, 478.5], [200.0, 479.0]], error: 2, margin: 0.25 }
+      - { name: "wNr-wNe", from: [145621.33, 375647.39, 36.6], to: [145616.0, 375650.33, 32.54], pixels: [[110.0, 388.0], [5.0, 451.0]], error: 2, margin: 0.25 }
+      - { name: "wSr-wSe", from: [145628.35, 375621.19, 36.6], to: [145625.19, 375616.03, 32.54], pixels: [[1120.0, 370.0], [1150.0, 392.0]], error: 2, margin: 0.25 }
+      - { name: "wSj-wSr", from: [145627.41, 375624.69, 36.6], to: [145628.35, 375621.19, 36.6], pixels: [[1000.0, 358.5], [1080.0, 357.5]], error: 2, margin: 0.25 }

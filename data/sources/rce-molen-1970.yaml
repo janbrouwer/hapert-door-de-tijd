@@ -1,0 +1,28 @@
+title: "Molen van Hapert, van voren gefotografeerd, juni 1970"
+kind: "photo"
+creator: "Willem Adrianus Korpershoek"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: "1970-06"
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/e10465f8-8224-db02-7ce4-be8b174a3759"
+license: "CC-BY-SA-3.0"
+attribution: "Willem Adrianus Korpershoek, Rijksdienst voor het Cultureel Erfgoed, 135.230"
+image: "rce-molen-1970.jpg"
+note: "Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Korenmolen_-_Hapert_-_20100476_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-25"
+shows:
+  - what: molen-van-hapert
+    text: "In de titel van deze foto in het archief wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145578.5, 375164.7]
+  margin: 4
+  eyeHeight: 30.69
+  bearing: 150.76
+  pitch: 3
+  roll: 2.25
+  size: [3106, 3058]
+  focalLength: 4219
+  center: [1637, 1595]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "Berekend met tien hoekpunten van de daken van vier huizen en met punten op de molen zelf: de muur, de ramen, de balken en de gaten onder de kap. Daarbij zijn ook acht andere foto's gebruikt."

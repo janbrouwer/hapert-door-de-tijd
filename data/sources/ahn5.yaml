@@ -1,0 +1,8 @@
+title: "Actueel Hoogtebestand Nederland 5 (AHN5)"
+kind: "dataset"
+creator: "Rijkswaterstaat, waterschappen en provincies"
+url: "https://www.ahn.nl/dataroom"
+license: "CC-BY-4.0"
+attribution: "AHN5, Actueel Hoogtebestand Nederland"
+note: "Hier gevlogen tussen 14 maart en 14 april 2024. Het Nationaal Georegister noemt CC BY 4.0, de site van AHN noemt geen voorwaarden. We houden de strengste aan. Een kilometervak net buiten de kaart (146000, 368000) komt van Ellipsis Drive, omdat de server van AHN plat lag."
+accessed: "2026-12-25"

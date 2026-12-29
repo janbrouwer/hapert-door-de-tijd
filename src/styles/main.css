@@ -1,0 +1,330 @@
+/* Look of the whole viewer: map controls, story row, cards, photo mode. Quiet gray: the landscape has the color, the controls do not. */
+:root {
+  color-scheme: light;
+  --table: #e9e9eb; --table-light: #f7f7f8;
+  --glass: rgb(255 255 255 / .78); --edge: rgb(0 0 0 / .08);
+  --ink: #1d1d1f; --soft: #5f5f64; --fill: rgb(118 118 128 / .14);
+  --haze: rgb(240 240 242 / .85);
+  --footer: 40px; --time: 100px; --sheet: 0px; --header: 90px; /* measured heights, app/layout.js sets them */
+  --active: #fff; --track: #c4c4c8; --paper: #fff;
+  --accent: #b3341a; --on-accent: #fff; --card: #fff; --faint: rgb(196 196 200 / .4);
+  --grow: .28s cubic-bezier(.3, 0, .1, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--table-light), var(--table) 70%); color: var(--ink); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .3; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.landscape:focus-visible { outline-offset: -4px; }
+a { color: inherit; text-underline-offset: 2px; }
+svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid var(--edge); border-radius: 14px; box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
+
+.landscape { position: fixed; inset: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.landscape.dragging { cursor: grabbing; }
+.landscape canvas { display: block; position: absolute; inset: 0; }
+
+.title { position: fixed; left: 28px; top: 24px; max-width: min(420px, 46vw); pointer-events: none; }
+.title h1 { font-size: 15px; font-weight: 500; color: var(--soft); }
+.year { font-size: 60px; font-weight: 600; line-height: 1.05; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.year.word { font-size: 34px; letter-spacing: -.02em; margin-top: 4px; }
+.story { margin-top: 4px; color: var(--soft); text-wrap: pretty; }
+#change:not(:empty, :has([aria-pressed]))::after { content: '.'; }
+/* 44px to tap, without shifting the lines */
+#change button { color: var(--ink); min-height: 44px; margin: -12px 0; padding: 12px 0; pointer-events: auto; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+#change button[aria-pressed="true"] { margin: 2px 0; padding: 4px 12px; border-radius: 8px; background: var(--paper); text-decoration: none; }
+.loading { margin-top: 6px; font-weight: 500; }
+#follow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-weight: 500; }
+#follow-close { display: flex; align-items: center; gap: 12px; min-height: 44px; max-width: 100%; padding: 4px 16px; border-radius: 22px; text-align: left; pointer-events: auto; } #follow-close b { flex: none; padding-left: 12px; border-left: 1px solid var(--faint); font-weight: 600; }
+
+.icon { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; flex: none; font-size: 15px; font-weight: 600; }
+.round { border-radius: 50%; }
+.button { position: fixed; right: 20px; top: 20px; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 500; }
+.button[aria-expanded="true"] { background: var(--active); }
+.segments button[aria-pressed="true"] { background: var(--active); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+
+/* Below the button, and above the compass and the zoom buttons: 72 + 12 + 194 + 8 */
+.panel { position: fixed; right: 20px; top: 72px; width: 268px; max-height: calc(100dvh - var(--footer) - 286px); overflow-y: auto; overscroll-behavior: contain; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
+.segments { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; background: var(--fill); border-radius: 11px; }
+.segments button { min-height: 44px; border-radius: 9px; font-weight: 500; }
+.card .segments { display: flex; flex-direction: column; } /* the three texts never fit side by side */
+.card .segments button { white-space: nowrap; }
+.row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 80px; align-items: center; gap: 8px; }
+.row button { min-height: 44px; padding: 0; border-radius: 9px; font-weight: 500; }
+.row label { min-height: 44px; align-content: center; }
+.row button[aria-pressed="true"] { background: var(--fill); }
+.legend { display: flex; align-items: flex-start; gap: 9px; font-size: 15px; line-height: 1.4; }
+.legend i { flex: none; margin-top: 4px; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+button.legend { align-items: center; width: 100%; min-height: 44px; padding: 0; border-radius: 6px; text-align: left; }
+button.legend i { margin-top: 0; }
+button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; }
+#legend.two i { width: 24px; border-radius: 4px; }
+#legend i.boundary-line { width: 31px; height: 3px; margin-top: 9px; border-radius: 0; box-shadow: 0 0 0 1.5px #fff; background: repeating-linear-gradient(90deg, #141416 0 7px, #fff 7px 12px); }
+#legend i.boundary-line.municipality { height: 5px; margin-top: 8px; background: repeating-linear-gradient(90deg, #141416 0 11px, #fff 11px 14px, #141416 14px 17px, #fff 17px 20px); }
+#legend:empty { display: none; }
+#parcels-section label { display: flex; justify-content: space-between; align-items: center; min-height: 44px; cursor: pointer; }
+.panel input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.panel output { color: var(--soft); text-align: center; font-variant-numeric: tabular-nums; }
+.explanation { font-size: 15px; color: var(--soft); margin-top: 6px; }
+.panel > .explanation { margin-top: 0; }
+
+.navigation { position: fixed; right: 24px; bottom: calc(var(--footer) + 12px); display: grid; gap: 8px; justify-items: center; }
+.zoom { display: grid; border-radius: 22px; overflow: hidden; }
+.zoom button { width: 44px; height: 44px; display: grid; place-items: center; }
+.zoom button + button { border-top: 1px solid var(--edge); }
+#compass g { transform-origin: 10px 10px; } #compass svg { stroke: none; width: 28px; height: 28px; } .north { fill: var(--ink); } .south { fill: var(--track); }
+
+/* Tab Nu, against the edge of the screen and above the compass. The right side is the line; when open, view/now-tab.js sets right itself */
+/* Top box of the column with the compass: 8px in between, and on a large screen the left side aligned */
+#now { position: fixed; right: 0; bottom: calc(var(--footer) + 214px); width: 69px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 10px 0 0; font-weight: 600; border-radius: 22px 0 0 22px; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 2; }
+#now svg { width: 16px; height: 16px; }
+@media (min-width: 720px) and (min-height: 501px) { main:has(#now:not([hidden])) .panel { max-height: calc(100dvh - var(--footer) - 338px); } } /* keeps the place of the tab free */
+#now-line { position: fixed; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .45); pointer-events: none; z-index: 1; }
+
+/* One bar for stories and time. The row of cards lies in it and grows out of it at the top */
+.time { position: fixed; left: 24px; right: 84px; bottom: calc(var(--footer) + 12px); height: 130px; border-radius: 22px; }
+.time > .icon { position: absolute; top: 66px; } #previous { left: 9px; } #next { right: 9px; }
+.icon .narrow { display: none; }
+.scale { position: absolute; left: 60px; right: 60px; top: 66px; }
+:is(#anchors, #photo-mode .marks) { position: relative; height: 18px; margin: -10px 12px 0; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; pointer-events: none; }
+:is(#anchors, #photo-mode .marks) span { position: absolute; translate: -50% 0; } :is(#anchors, #photo-mode .marks) .start { left: -12px; translate: 0 0; } :is(#anchors, #photo-mode .marks) .end { left: auto; right: -12px; translate: 0 0; }
+:is(#anchors, #photo-mode .marks) i { position: absolute; top: -16px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); }
+:is(#anchors, #photo-mode .marks) i.light { top: -15px; width: 6px; height: 6px; margin-left: -3px; background: var(--soft); }
+#slider { height: 44px; position: relative; }
+#slider::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--faint) var(--from, 0px), var(--track) var(--from, 0px) var(--to, 100%), var(--faint) var(--to, 100%)); }
+#slider::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; }
+#slider::-moz-range-thumb { width: 24px; height: 24px; }
+.story-open #slider::-webkit-slider-thumb { background: radial-gradient(circle, var(--accent) 0 5px, #fff 5.5px); }
+.story-open #slider::-moz-range-thumb { background: radial-gradient(circle, var(--accent) 0 5px, #fff 5.5px); }
+
+/* Only the cards catch the mouse, not the empty space above them: there you drag the map */
+.window { --card-max: calc(100dvh - var(--header) - var(--footer) - 88px); position: absolute; left: 0; right: 0; bottom: 62px; height: calc(var(--card-max) + 8px); min-height: 96px; overflow: auto hidden; overflow-anchor: none; overscroll-behavior-x: contain; pointer-events: none; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent); mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent); }
+.window::-webkit-scrollbar { display: none; }
+.cards { display: flex; align-items: flex-end; gap: 8px; width: max-content; height: 100%; margin: 0; padding: 0 0 6px; list-style: none; }
+.story-tile { flex: none; overflow: hidden; pointer-events: auto; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 2px 8px rgb(0 0 0 / .1); transition: width var(--grow); }
+.story-tile.unknown { border: 1px dashed var(--soft); }
+.story-tile.near { border: 2px solid var(--soft); } .story-tile.near.unknown { border-style: dashed; }
+.story-tile.large { border-radius: 16px; }
+.story-tile.open { border: 0; border-radius: 20px; background: none; overflow: visible; box-shadow: none; }
+.more button { width: 100%; min-height: 52px; padding: 6px 10px; font-size: 15px; font-weight: 600; text-wrap: balance; }
+.small { display: flex; width: 100%; height: 52px; padding: 0; text-align: left; transition: height var(--grow); }
+.story-tile.large .small { height: 86px; }
+.small:focus-visible, .more button:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.small img { flex: none; width: 52px; height: 100%; object-fit: cover; object-position: 50% 31%; }
+.small .text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 10px; }
+.small .text span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; transition: font-size var(--grow); }
+.date-label { font-size: 15px; font-weight: 600; letter-spacing: -.015em; font-variant-numeric: tabular-nums; } .short { font-size: 15px; font-weight: 500; }
+.story-tile.large .text { padding: 0 14px; } .story-tile.large .date-label { font-size: 26px; } .story-tile.large .date-label.long { font-size: 19px; } .story-tile.large .short { font-size: 17px; }
+
+.card { max-height: var(--card-max); overflow: hidden auto; overscroll-behavior: contain; background: var(--card); border: 2px solid var(--accent); border-radius: 20px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); animation: grow var(--grow); }
+@keyframes grow { from { clip-path: inset(calc(100% - 86px) 0 0 0 round 20px); } to { clip-path: inset(0 round 20px); } }
+/* The photo on the card, on its own or in the button that shows it large */
+.card > img, .enlarge img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: 50% 31%; }
+.enlarge { display: block; width: 100%; padding: 0; border-radius: 18px 18px 0 0; }
+.enlarge:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+.body { padding: 4px 18px 6px; line-height: 1.35; display: flow-root; overflow-wrap: break-word; }
+.body .photo-year { font-size: 15px; color: var(--soft); }
+.body .top { display: flex; align-items: center; margin-right: -12px; }
+.top > :first-child { flex: 1; }
+.top strong { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card h2 { font-size: 17px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; } .top h2 { font-size: 22px; }
+.card h2:focus { outline: none; } /* the title gets the focus for the screen reader, but is no button */
+.card p { margin-top: 4px; text-wrap: pretty; } .card.ground-layer p { margin-top: 8px; }
+.card h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 600; }
+.card dl { display: grid; grid-template-columns: 76px 1fr; gap: 6px 8px; margin: 4px 0 0; } .card dt { color: var(--soft); } .card dd { margin: 0; font-weight: 500; }
+.close, .step { flex: none; width: 44px; height: 44px; display: grid; place-items: center; } .close { color: var(--soft); }
+.step { display: none; }
+.see-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: 15px; color: var(--soft); }
+.see-also button { min-width: 44px; min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+.provenance { margin-top: 4px; font-size: 15px; line-height: 1.3; color: var(--soft); } .provenance small { display: block; font-size: 15px; }
+.card summary { padding: 13px 0; cursor: pointer; font-size: 15px; color: var(--soft); } .card summary + p { margin-top: 0; }
+.card blockquote { margin: 0; font-style: italic; }
+.claim { border-top: 1px solid var(--edge); padding: 9px 0; display: grid; grid-template-columns: 78px 1fr; gap: 10px; overflow-wrap: break-word; }
+.images { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .images img { display: block; width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
+.claim b { font-weight: 500; } .claim small { display: block; font-size: 15px; color: var(--soft); }
+
+/* Labels and dots above the map. The layer itself catches no clicks */
+.labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.labels:has(.label-menu:not([hidden])) { z-index: 3; } /* a long list lies on top of the buttons, not behind them */
+.label { position: absolute; left: 0; top: 0; min-width: 44px; min-height: 44px; padding: 7px 0; display: grid; place-items: center; pointer-events: auto; touch-action: none; }
+.label span { display: flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 600; white-space: pre; box-shadow: 0 2px 10px rgb(0 0 0 / .28); }
+.label::after { content: ''; position: absolute; left: 50%; bottom: calc(-8px - var(--post, 0px)); z-index: -1; width: 2px; height: calc(15px + var(--post, 0px)); margin-left: -1px; background: var(--card); } /* --post: how much higher the label stands, on top of another one or clear of a dot. The post runs behind another label */
+.label svg { display: none; } .label.group svg { display: block; width: 16px; height: 16px; margin: 0 5px 0 -3px; }
+/* Two lines: the name and below it the years. The label gets higher towards the top */
+.label.two span { height: 40px; line-height: 16px; text-align: center; }
+/* Gray: the place does not exist in the chosen year. Not see-through, because the text must stay readable */
+.label.muted:not(.active) span { background: var(--table); border: 1px solid var(--soft); box-shadow: none; font-weight: 400; } .label.muted:not(.active)::after { background: var(--soft); }
+.label.active span { background: var(--accent); color: var(--on-accent); } .label.active::after { background: var(--accent); }
+/* Dots where the photographer stood, above the names, so you can always tap them. The cones are one drawing over the whole screen, below the names */
+.labels svg.cones { position: absolute; z-index: -9999; inset: 0; width: 100%; height: 100%; fill: var(--ink); stroke: #fff; stroke-width: 4; paint-order: stroke; }
+.dot { position: absolute; z-index: 1; left: 0; top: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; pointer-events: auto; touch-action: none; }
+.dot span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 0 0 2px #fff, 0 2px 10px rgb(0 0 0 / .28); }
+.dot.active span { width: 32px; height: 32px; background: var(--accent); }
+.dot svg { width: 15px; height: 15px; overflow: visible; stroke-width: 1.2; }
+.label-menu { position: absolute; width: max-content; min-width: 190px; max-width: min(320px, calc(100vw - 16px)); z-index: 2; max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 22px; pointer-events: auto; background: var(--paper); }
+.label-menu button { white-space: pre-line; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 500; text-align: left; }
+.label-menu span { font-size: 15px; color: var(--soft); }
+
+.footer { position: fixed; left: 20px; right: 20px; bottom: 6px; display: flex; align-items: center; font-size: 15px; color: var(--soft); }
+.footer button { flex: none; min-height: 44px; padding: 0 8px; } .footer button:hover { color: var(--ink); }
+.footer p { margin-left: auto; text-align: right; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; background: none; width: 100%; height: 44px; margin: 0; display: block; cursor: pointer; }
+input[type="range"]:disabled { opacity: .35; cursor: default; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .28); }
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .28); }
+
+dialog { width: min(640px, calc(100vw - 24px)); max-height: min(760px, calc(100dvh - 32px)); border: 0; border-radius: 18px; padding: 0 24px 24px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .25); }
+dialog::backdrop { background: rgb(0 0 0 / .3); }
+.dialog-header { position: sticky; top: 0; background: var(--paper); display: flex; justify-content: space-between; align-items: center; padding: 14px 0 6px; }
+.dialog-header h2 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; } .dialog-header button { min-height: 44px; font-weight: 500; }
+dialog h3 { font-size: 17px; font-weight: 600; margin: 20px 0 2px; } dialog h3 ~ p { color: var(--soft); }
+
+.card > .go-to { cursor: pointer; }
+.stand-here, .body .all { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 22px; background: var(--fill); font-weight: 600; }
+.body .all { display: none; } /* only visible on an upright phone, see the @media for that further down */
+
+/* Photo mode: a window without a background of its own over the landscape, always dark */
+body.photo-mode :is(.title, .time, .navigation, #settings, #panel, #now, #now-line, .labels, .footer), body.photo-mode main::before, body.photo-mode main::after { visibility: hidden; }
+#photo-mode { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; box-shadow: none; color: #fff; }
+#photo-mode::backdrop { background: none; }
+#photo-mode :focus-visible { outline-color: #fff; }
+#photo-mode img { position: absolute; }
+#photo-mode .haze { left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(34px) brightness(.62); }
+#photo-mode .photo { -webkit-mask-image: linear-gradient(transparent, #000 16% 84%, transparent); mask-image: linear-gradient(transparent, #000 16% 84%, transparent); }
+#photo-mode .shadow { position: absolute; left: 0; right: 0; top: 0; height: 140px; background: linear-gradient(rgb(0 0 0 / .5), transparent); } /* without a photo the white title is on a light sky */
+#photo-mode header { position: absolute; left: 16px; top: 16px; right: 130px; }
+#photo-mode h2 { font-size: 15px; font-weight: 500; }
+#photo-mode header p { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+#photo-mode :is(.back, .arrow) { position: absolute; background: rgb(255 255 255 / .94); color: #1d1d1f; }
+#photo-mode .back { right: 12px; top: 12px; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 12px; border-radius: 22px; font-weight: 500; }
+#photo-mode .arrow { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border-radius: 50%; box-shadow: 0 2px 6px rgb(0 0 0 / .4); }
+#photo-mode header .counter { font-size: 15px; font-weight: 600; letter-spacing: normal; }
+#photo-mode section { position: absolute; left: 12px; right: 12px; bottom: 24px; padding: 14px 18px 16px; border-radius: 22px; background: rgb(28 28 30 / .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+#photo-mode .ends { display: flex; justify-content: space-between; font-weight: 600; }
+#photo-mode section p { margin-top: 2px; font-size: 15px; color: #d6d6da; }
+#photo-mode input { height: 44px; }
+#photo-mode input::-webkit-slider-runnable-track { background: rgb(255 255 255 / .45); }
+#photo-mode input::-moz-range-track { background: rgb(255 255 255 / .45); }
+#photo-mode input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; box-shadow: 0 2px 6px rgb(0 0 0 / .4); }
+#photo-mode input::-moz-range-thumb { width: 24px; height: 24px; box-shadow: none; }
+/* Only the photo: opaque, whole and without a slider */
+#photo-mode.plain { background: #1c1c1e; }
+#photo-mode.plain :is(.ends, input, .model-year, .marks, .buttons, .viewpoint, .demolished, .loading) { display: none; }
+#photo-mode.plain .photo { -webkit-mask-image: none; mask-image: none; }
+/* With the 3D model: the year slider below the fade, the explanation in a layer above the panel */
+#photo-mode:not(.plain) section { padding-bottom: 4px; }
+#photo-mode section .model-year { margin-top: 7px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 15px; font-weight: 600; color: #fff; }
+#photo-mode .marks { color: #d6d6da; }
+#photo-mode .marks i { background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .4); }
+#photo-mode .buttons { display: flex; justify-content: space-between; }
+#photo-mode .buttons button { height: 44px; padding: 0; color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#photo-mode:not(.plain) .about-photo { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); max-height: calc(100dvh - 304px); overflow: auto; padding: 8px 18px 10px; border-radius: 16px; background: rgb(28 28 30 / .94); line-height: 1.35; } /* 304px: the panel and Terug stay free */
+#photo-mode:not(.plain) .about-photo p:not([hidden]) ~ p { margin-top: 8px; }
+#photo-mode:not(.plain) .about-photo a { padding: 4px 0; }
+/* A photo we may not publish: its source instead of the photo, and no slider to it */
+#photo-mode .at-source b { display: block; font-weight: 600; color: #fff; }
+.not-here a, .wiki-link a, #photo-mode .at-source a { display: inline-flex; align-items: center; min-height: 44px; }
+.not-here a, #photo-mode .at-source a { display: flex; width: fit-content; } /* on its own line: in the sentence it pulls the lines apart */
+#photo-mode .mix[hidden] + .model-year { margin-top: 0; border-top: 0; }
+/* The tapped building: above the panel too, which stays the same size that way */
+#photo-mode .selected { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px 10px 18px; border-radius: 16px; background: rgb(28 28 30 / .94); }
+#photo-mode section .selected p { margin: 0; font-size: 17px; font-weight: 600; color: #fff; }
+#photo-mode .selected button { min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 600; }
+@media (min-aspect-ratio: 1/1) { /* wide: the panel at the bottom left, the photo beside it at full height */
+  #photo-mode section { right: auto; width: 280px; }
+  #photo-mode:not(.plain) .about-photo { max-height: calc(100dvh - 248px); } /* Terug is beside it here */
+  @media (max-height: 500px) { /* phone held sideways */
+    #photo-mode:not(.plain) .about-photo { right: auto; width: min(520px, calc(100vw - 124px)); padding-block: 6px; line-height: 1.25; } /* wider and closer together: then the explanation fits without scrolling */
+    #photo-mode:not(.plain) .about-photo p:not([hidden]) ~ p { margin-top: 4px; }
+    #photo-mode header p { display: inline; } #photo-mode header .counter { margin-left: 10px; white-space: nowrap; } /* counter beside the year: below it, it disappears behind the open explanation */
+    #photo-mode .selected { left: calc(100% + 8px); right: auto; bottom: 0; width: max-content; max-width: 320px; } /* beside the panel: above it, it covers the title */
+  }
+  #photo-mode.plain section { width: 260px; }
+  #photo-mode.plain header { right: auto; width: 260px; } /* beside the photo, not over it */
+  #photo-mode .photo { -webkit-mask-image: linear-gradient(transparent, #000 16% 84%, transparent), linear-gradient(90deg, transparent, #000 6% 94%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 16% 84%, transparent), linear-gradient(90deg, transparent, #000 6% 94%, transparent); mask-composite: intersect; }
+}
+
+/* Soft edge behind title and footer, so they stay readable on a zoomed-in map too. */
+main::before, main::after { content: ''; position: fixed; left: 0; right: 0; z-index: 1; pointer-events: none; }
+main::before { top: 0; right: auto; width: min(660px, 130vw); height: min(360px, 70dvh); background: radial-gradient(farthest-side at 0 0, var(--haze) 55%, transparent); }
+main::after { bottom: 0; height: calc(var(--footer) + 20px); background: linear-gradient(transparent, var(--haze) 20px); }
+.title, .button, .navigation, .time, .footer { z-index: 2; } .panel { z-index: 3; }
+/* Phone, upright and sideways: the same condition as `phone` in app/page.js */
+@media (max-width: 719px), (max-height: 500px) {
+  /* Equally opaque everywhere until below the last line, otherwise the last words cannot be read on the aerial photo. Not lower: the selected building is right below the title here */
+  main::before { width: 480px; height: calc(var(--header) + 32px); background: linear-gradient(var(--haze) calc(100% - 32px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 420px, transparent); mask-image: linear-gradient(90deg, #000 420px, transparent); }
+  #anchors .roomy { display: none; }
+  .title { left: 18px; } .story { color: var(--ink); }
+  .button { right: 12px; top: 8px; }
+  .panel { right: 12px; background: var(--paper); }
+  #now { padding-right: 20px; } /* room to grab beside the swipe-back edge */
+  main:has(:is(.panel:not([hidden]), .story-tile.open)) #now { display: none; }
+  .footer { left: 12px; right: 12px; bottom: 4px; } .footer p { font-size: 12px; line-height: 1.25; }
+  .icon .wide { display: none; } .icon .narrow { display: block; }
+  .step { display: grid; } .card > img, .enlarge img { height: 124px; } .top h2, .top strong { font-size: 19px; }
+  main:has(.story-tile.open) .title :is(#story, .explanation) { display: none; }
+}
+@media (max-width: 719px) and (orientation: portrait), (max-width: 719px) and (min-height: 501px) {
+  .title { top: 16px; max-width: calc(100vw - 168px); } .year { font-size: 48px; } .year.word { font-size: 26px; }
+  /* Below the button the text may be wider, so fewer lines run over the map */
+  #follow-row { width: max-content; max-width: calc(100vw - 36px); }
+  .title :is(.story, .explanation) { width: min(280px, 100vw - 36px); }
+  main:has(.panel:not([hidden])) .title :is(#story, .explanation) { display: none; }
+  /* Measured from the bottom, so it stays above compass and zoom on a short screen too */
+  #now { bottom: calc(var(--footer) + var(--time) + 220px); }
+  .navigation { right: 12px; bottom: calc(var(--footer) + var(--time) + 18px); }
+  .time { left: 12px; right: 12px; bottom: calc(var(--footer) + 10px); }
+  .scale { left: 54px; right: 54px; } #previous { left: 6px; } #next { right: 6px; }
+  /* Room for four lines of sources, so the time bar does not jump while you slide */
+  .footer { min-height: 60px; gap: 8px; } .footer p { flex: 1; }
+  /* Between header and open card a strip of landscape stays, for the place the story is about */
+  .window { --card-max: calc(100dvh - var(--header) - var(--footer) - 188px); }
+  /* One sheet at a time, above the time bar and the large card that sticks out of it, and never over title and year */
+  .panel { left: 12px; top: auto; width: auto; bottom: calc(var(--footer) + var(--time) + 40px); max-height: min(38dvh, 100dvh - var(--header) - var(--footer) - var(--time) - 100px); }
+  /* With the panel open, compass, 2D and zoom are above it in a row; with an open card there is no room for them */
+  main:has(.panel:not([hidden])) .navigation { bottom: calc(var(--footer) + var(--time) + var(--sheet) + 48px); grid-auto-flow: column; }
+  main:has(.story-tile.open) .navigation { display: none; }
+  .body .all { display: block; }
+  main:has(.panel:not([hidden])) .zoom { grid-auto-flow: column; }
+  main:has(.panel:not([hidden])) .zoom button + button { border-top: 0; border-left: 1px solid var(--edge); }
+}
+/* Short phone, upright: compass, 2D and zoom always in a row, so the tab Nu fits below the title and the button "Alleen ..." */
+@media (max-width: 719px) and (max-height: 700px) and (orientation: portrait), (max-width: 719px) and (min-height: 501px) and (max-height: 700px) {
+  .navigation { bottom: calc(var(--footer) + var(--time) + 48px); }
+  .navigation, .zoom { grid-auto-flow: column; } .zoom button + button { border-top: 0; border-left: 1px solid var(--edge); }
+  #now { bottom: calc(var(--footer) + var(--time) + 102px); }
+}
+/* Phone held sideways: panel on the right, only the slider, the open card on the left, compass, 2D and zoom in a row at the top */
+@media (max-height: 500px) and (orientation: landscape) {
+  .title { top: 10px; max-width: min(340px, 100vw - 370px); } .year { font-size: 40px; } .year.word { font-size: 22px; }
+  .button { width: 128px; justify-content: center; }
+  .navigation { right: 148px; top: 8px; bottom: auto; grid-auto-flow: column; }
+  .zoom { grid-auto-flow: column; } .zoom button + button { border-top: 0; border-left: 1px solid var(--edge); }
+  #now { bottom: calc(var(--footer) + 90px); } /* just above the bar, below title and year */
+  .panel { top: 60px; width: 268px; max-height: calc(100dvh - var(--footer) - 72px); }
+  /* Without blur: otherwise the open card would be tied to the bar instead of to the screen */
+  .time { left: 12px; right: 12px; bottom: calc(var(--footer) + 6px); height: 68px; -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
+  .time > .icon { top: 4px; } .scale { top: 4px; }
+  .card > img, .enlarge img { height: 72px; } /* otherwise the first facts are below the edge */
+  .window { --card-max: calc(100dvh - var(--header) - var(--footer) - 16px); position: fixed; right: auto; width: 364px; bottom: var(--footer); -webkit-mask-image: none; mask-image: none; }
+  /* Only the nearest card, on the left where the open card comes, with the bar beside it. app/layout.js counts with the same 12 to 252 px */
+  .story-tile:not(.open, .near), main:has(.story-tile.open) .story-tile.near { display: none; }
+  .time { left: 260px; }
+  main:has(.story-tile.open) .time { left: 364px; }
+  main:has(.panel:not([hidden])) .time { right: 288px; }
+  .footer p { padding-left: 8px; }
+}
+/* Too narrow for card, slider and panel side by side */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 759px) {
+  main:has(.panel:not([hidden])) .story-tile.near { display: none; }
+  main:has(.panel:not([hidden])) .time { left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .story-tile, .small, .small .text span { transition: none; } .card { animation: none; } }

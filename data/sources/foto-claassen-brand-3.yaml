@@ -1,0 +1,48 @@
+title: "Brand in sigarenfabriek Cadena-Claassen, de voorgevel van dichtbij"
+kind: "photo"
+creator: "Onbekend"
+year: "1981-04-27"
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-brand-3.jpg"
+note: "Volgens een krant van 28 april 1981 was de brand op 27 april 1981. Een ander artikel noemt februari 1982."
+accessed: "2026-12-28"
+shows:
+  - what: sigarenfabriek-claassen
+    text: "De gevel met de trapvormige top is de voorgevel van de fabriek"
+    certainty: probable
+viewpoint:
+  rd: [145204.1, 375854.7]
+  margin: 11.9
+  eyeHeight: 29.66
+  bearing: 221.75
+  pitch: 13.62
+  roll: 0.40
+  size: [960, 528]
+  focalLength: 1612.5
+  center: [463.6, 255.2]
+  certainty: possible
+  text: "De platte pilaren tegen de gevel staken in het echt boven de gevel uit, in het 3D-model niet. Het ijzeren gestel op de punt van de gevel en de twee kleine vierkante openingen naast de middelste ramen ontbreken in het model."
+  provenance: "We hebben deze plek berekend met de ramen, de top en de hoeken van de voorgevel. Op de foto staat alleen de fabriek, dus we konden de uitkomst niet met een ander gebouw controleren. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145188, 375836]
+    distances: [6, 30]
+    subjectMargin: 3
+    center: [480, 264, 100]
+    points:
+      - { name: "voorbouw oostelijke pilaster, buitenhoek boven", rd: [145193.64, 375836.47], nap: 37.09, pixel: [164, 92], error: 4, margin: 0.5 }
+      - { name: "voorbouw top, linker schouder", rd: [145190.34, 375837.30], nap: 37.29, pixel: [415, 97], error: 5, margin: 0.5 }
+      - { name: "voorbouw top, punt", rd: [145187.77, 375837.95], nap: 38.39, pixel: [531, 52], error: 4, margin: 0.5 }
+      - { name: "voorbouw top, rechter schouder", rd: [145185.20, 375838.60], nap: 37.29, pixel: [648, 127], error: 5, margin: 0.5 }
+      - { name: "voorbouw westelijke pilaster, buitenhoek boven", rd: [145181.91, 375839.44], nap: 37.09, pixel: [852, 179], error: 4, margin: 0.5 }
+      - { name: "bovenraam oost, midden", rd: [145191.75, 375836.95], nap: 34.54, pixel: [274, 280], error: 5, margin: 0.4 }
+      - { name: "middenraam oost, bovenkant", rd: [145191.75, 375836.95], nap: 32.94, pixel: [264, 402], error: 5, margin: 0.4 }
+      - { name: "bovenraam midden links", rd: [145188.79, 375837.70], nap: 35.27, pixel: [475, 256], error: 5, margin: 0.4 }
+      - { name: "bovenraam midden rechts", rd: [145186.75, 375838.21], nap: 35.27, pixel: [590, 268], error: 5, margin: 0.4 }
+      - { name: "middenraam links, bovenkant", rd: [145188.79, 375837.70], nap: 32.94, pixel: [478, 419], error: 5, margin: 0.4 }
+      - { name: "middenraam rechts, bovenkant", rd: [145186.75, 375838.21], nap: 32.94, pixel: [603, 427], error: 5, margin: 0.4 }
+      - { name: "vleugel derde verdieping raam 3 (zelfde gebouw)", rd: [145177.42, 375837.58], nap: 36.04, pixel: [918, 320], error: 6, margin: 0.4, check: true }
+    lines:
+      - { name: "goot oostgevel", from: [145193.64, 375836.47, 34.39], to: [145187.90, 375813.79, 34.39], pixels: [[27, 353], [132, 272]], error: 6, margin: 0.5 }
+      - { name: "dakrand vleugel onderkant", from: [145181.20, 375836.63, 37.39], to: [145155.12, 375843.23, 37.39], pixels: [[858, 240], [945, 249]], error: 4, margin: 0.4, check: true }

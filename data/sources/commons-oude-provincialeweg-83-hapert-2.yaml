@@ -1,0 +1,47 @@
+title: "Oude Provincialeweg 83, Hapert-2"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Oude_Provincialeweg_83,_Hapert-2.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-oude-provincialeweg-83-hapert-2.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Het jaar is de opnamedatum in de cameragegevens (EXIF DateTimeOriginal) van het bestand op Wikimedia Commons."
+accessed: "2026-12-26"
+shows:
+  - what: "tramstation-de-zwaan"
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: probable
+viewpoint:
+  rd: [145089.4, 375873.5]
+  margin: 3.8
+  eyeHeight: 29.00
+  bearing: 140.71
+  pitch: 5.89
+  roll: 0.53
+  size: [1280, 853]
+  focalLength: 1473.7
+  center: [637.7, 428.7]
+  certainty: probable
+  text: "In het 3D-model ontbreken de schoorsteen en de dakramen."
+  provenance: "We hebben deze plek berekend met het dak, de linkerhoek en de ramen van het gebouw. Waar de ramen precies zitten, weten we van een andere foto die op dezelfde dag is gemaakt. Hoe ver de fotograaf had ingezoomd, heeft de camera zelf bij de foto opgeslagen. Het grijze gebouw links hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145110, 375849]
+    distances: [15, 50]
+    focalLength: [1471, 44]
+    points:
+      - { name: "goothoek voor-oost", rd: [145117.63, 375853.01], nap: 32.55, pixel: [247, 431], error: 4, margin: 0.3 }
+      - { name: "nok oost", rd: [145118.78, 375848.25], nap: 36.70, pixel: [379, 288], error: 4, margin: 0.3 }
+      - { name: "raam 1 rechts, middenregel", rd: [145114.99, 375852.15], nap: 30.46, pixel: [360, 516.5], error: 2, margin: 0.3 }
+      - { name: "raam 2 links, middenregel", rd: [145114.21, 375851.90], nap: 30.44, pixel: [391, 515.1], error: 2, margin: 0.3 }
+      - { name: "raam 2 rechts, middenregel", rd: [145112.40, 375851.32], nap: 30.45, pixel: [467, 514.6], error: 2, margin: 0.3 }
+      - { name: "raam 3 links, middenregel", rd: [145109.94, 375850.52], nap: 30.44, pixel: [572.2, 510.8], error: 2, margin: 0.3 }
+      - { name: "raam 3 rechts, middenregel", rd: [145108.15, 375849.94], nap: 30.45, pixel: [657, 509.6], error: 2, margin: 0.3 }
+    lines:
+      - { name: "goot voorkant", from: [145100.02, 375847.31, 32.52], to: [145117.63, 375853.01, 32.55], pixels: [[320, 429], [1270, 381]], error: 3, margin: 0.25 }
+      - { name: "nok", from: [145101.28, 375842.82, 36.45], to: [145118.78, 375848.25, 36.70], pixels: [[420, 285], [1265, 214]], error: 3, margin: 0.25 }
+      - { name: "muurhoek voor-oost", from: [145117.63, 375853.01, 27.61], to: [145117.63, 375853.01, 32.55], pixels: [[253, 445], [253, 520]], error: 3, margin: 0.2 }
+      - { name: "dakrand grijs gebouw Lindenstraat overkant", from: [145148.70, 375832.09, 34.18], to: [145152.65, 375845.52, 34.18], pixels: [[10, 455], [150, 459]], error: 3, margin: 0.4, check: true }
+      - { name: "regenpijp op de grens met nummer 85", from: [145100.02, 375847.31, 27.61], to: [145100.02, 375847.31, 32.52], pixels: [[1090, 410], [1092, 470]], error: 3, margin: 0.4, check: true }
+      - { name: "stoeprand aan de straat", from: [145098.0, 375868.18, 27.63], to: [145106.0, 375865.71, 27.63], pixels: [[5, 728], [250, 829]], error: 4, margin: 0.3, check: true }

@@ -1,0 +1,45 @@
+name: "Basisschool Het Palet"
+names:
+  - { name: "De Regenboog", to: 1990 }   # we do not know from which year the school was here
+short: "Het Palet"
+kind: building
+locality: Hapert
+location:
+  description: "Bernhardstraat 4"
+bag: "1728100000000084"
+extension: { from: 1999, line: [[145668, 375609.9], [145698, 375617]] }  # right of the line: what is not yet on the map of 1993. The narrow wing in the northeast appears too early this way
+mapOnly: true
+related: [mariaschool, aloysiusschool, severinuskerk, tijnplein]
+wanted: "Vanaf welk jaar zat De Regenboog in dit gebouw? En in welk jaar is het uitgebreid?"
+claims:
+  - about: use
+    when: 1989
+    text: "In Hapert wordt verteld dat De Regenboog in 1989 al in dit gebouw zat, en dat het gebouw toen niet nieuw meer was."
+    heading: "De Regenboog"
+    source: mondeling-het-palet
+    certainty: possible
+  - about: change
+    when: { earliest: 1993, latest: 1999 }
+    text: "Op de kaart van 1993 staat alleen het noordwestelijke deel van de school. Op de kaart van 1999 is het gebouw veel groter. Kaarten lopen soms achter, dus de uitbreiding kan ook al van vóór 1993 zijn."
+    short: "Uitbreiding"
+    source: topotijdreis
+    certainty: possible
+  - about: use
+    when: 1991
+    circa: true
+    text: "In Hapert wordt verteld dat De Regenboog en de Mariaschool rond 1991 samen Het Palet werden. De Regenboog was de vroegere Aloysiusschool."
+    heading: "De Regenboog en de Mariaschool samen"
+    short: "Twee scholen samen"
+    source: [mondeling-het-palet, krant-ed-2017-07-06]
+    certainty: possible
+  - about: use
+    text: "Nu zit Het Palet in het gebouw Hart van Hapert, aan de Oude Provincialeweg."
+    short: "Naar Hart van Hapert"
+    source: [mondeling-het-palet, website-het-palet]
+    certainty: probable
+  - about: end
+    when: { earliest: 2024, latest: 2025 }
+    text: "In december 2024 werd de school gesloopt, in juli 2025 was het gebouw weg. Nu ligt hier het Tijnplein."
+    short: "Sloop"
+    source: [gemeente-centrumplan-hapert, omroep-brabant-2025-07-11, raad-bladel-2025-11-11]
+    certainty: certain

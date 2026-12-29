@@ -1,0 +1,45 @@
+title: "Huize 't Kasteeltje, Oude Provincialeweg: vanuit de boomgaard"
+kind: "photo"
+creator: "Onbekend"
+publisher: "Regionaal Historisch Centrum Eindhoven (RHCe)"
+year: "1962-09"
+url: "https://proxy.archieven.nl/48/F23673171E664661A1548FD3A654D0DE"
+license: "unknown"
+attribution: "RHCe, Collectie 20096 - 147188, fotograaf onbekend"
+image: "rhce-147188.jpg"
+note: "Het archief dateert de foto september 1962. De maker en de rechten staan er niet bij."
+accessed: "2026-12-27"
+shows: [{"what": "kasteeltje-hapert", "text": "Je ziet een begroeid bijgebouw, met daarachter het huis. Waarschijnlijk zie je de korte kant die het verst weg ligt. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
+viewpoint:
+  rd: [145862.9, 375541.8]
+  margin: 8.5
+  eyeHeight: 29.33
+  bearing: 123.03
+  pitch: 9.69
+  roll: -0.39
+  size: [309, 300]
+  focalLength: 417.4
+  center: [154.8, 150.1]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie. De klimop op het bijgebouw, vooraan op de foto, hebben we niet nagemaakt. De deur en de ramen van het bijgebouw zitten in het model misschien een paar decimeter naast de plek waar je ze op de foto ziet."
+  provenance: "We hebben deze plek berekend met het dak, de schoorsteen, een hoek en een raam van het huis en met de randen van het bijgebouw op de foto. Waar het huis stond, weten we van oude kaarten. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond stond. Dat is niet gemeten."
+  evidence:
+    subject: [145886, 375523]
+    distances: [15, 30]
+    subjectMargin: 7
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "nok, verre eind", rd: [145883.953, 375527.597], nap: 41.68, pixel: [163.5, 29], error: 2, margin: 0.3 }
+      - { name: "schoorsteen, hoek boven", rd: [145885.783, 375522.791], nap: 42.834, pixel: [201.8, 38], error: 1.5, margin: 0.4 }
+      - { name: "wolfseind, hoek", rd: [145879.84, 375528.809], nap: 38.425, pixel: [184, 50.5], error: 4, margin: 0.4 }
+      - { name: "raam verdieping, bij de hoek, boven", rd: [145878.763, 375526.593], nap: 35.789, pixel: [233, 101], error: 2, margin: 0.3 }
+      - { name: "raam verdieping, andere kant, boven", rd: [145879.337, 375525.304], nap: 35.789, pixel: [239.8, 104], error: 2, margin: 0.3 }
+      - { name: "bijgebouw, goot aan de huiskant", rd: [145876.429, 375531.834], nap: 32.173, pixel: [178, 157], error: 4, margin: 0.5 }
+      - { name: "deur, boven rechts", rd: [145874.201, 375536.84], nap: 30.628, pixel: [84, 182], error: 1, margin: 0.3, check: true }
+      - { name: "raam achter, boven rechts", rd: [145874.766, 375535.57], nap: 30.783, pixel: [113, 179.5], error: 1, margin: 0.3, check: true }
+      - { name: "raam achter, onder rechts", rd: [145874.766, 375535.57], nap: 30.165, pixel: [112.5, 198.5], error: 1, margin: 0.3, check: true }
+      - { name: "raam opzij, onder links", rd: [145874.757, 375538.757], nap: 30.072, pixel: [11.5, 196.5], error: 1, margin: 0.4, check: true }
+    lines:
+      - { name: "staande hoek huis", from: [145878.118, 375528.042, 28.877], to: [145878.118, 375528.042, 36.087], pixels: [[222, 95], [221, 130], [220, 165]], error: 1.5, margin: 0.2 }
+      - { name: "bijgebouw, verre hoek", from: [145873.58, 375538.233, 28.362], to: [145873.58, 375538.233, 32.173], pixels: [[48.5, 125], [46, 170], [43, 228]], error: 1, margin: 0.5 }
+      - { name: "bijgebouw, schuine dakrand", from: [145876.429, 375531.834, 32.173], to: [145875.005, 375535.034, 36.087], pixels: [[147, 64], [158, 92], [169, 120]], error: 2.5, margin: 0.5 }

@@ -1,0 +1,18 @@
+name: "Hapert"
+kind: area
+locality: Hapert
+photo: gotha-memb-i-71-037v
+location:
+  description: "Het hele dorp. In 710 werd in Hapert grond weggeschonken, maar waar die precies lag, is niet bekend."
+  rd: [145605, 375572]   # Markt, the centre of the village today (PDOK Locatieserver, 2026-12-28)
+claims:
+  - about: feature
+    when: "0710-07-29"
+    heading: "Hapert voor het eerst genoemd"
+    short: "Eerste vermelding"
+    photo: gotha-memb-i-71-heopurdum
+    source: [obnb-710, gotha-memb-i-71-037v, wiki-hapert]
+    certainty: probable
+    text: "Bertilindis schenkt grond en bossen in Hapert aan bisschop Willibrord. Ze had dat bezit van haar moeder geërfd. In de oorkonde, de akte van die schenking, heet Hapert nog Heopurdum. De oorkonde zelf is verloren gegaan. De oudste kopie die we kennen, is eind 12e eeuw gemaakt in de abdij van Echternach."
+    quote: "et in alio loco dicto Heopurdum terras et silvas et quicquid ex matre mea ibi possidere visa sum"
+    translation: "en op een andere plaats, Heopurdum genaamd, grond en bossen en alles wat ik daar via mijn moeder bezit"

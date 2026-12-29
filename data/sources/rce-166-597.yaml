@@ -1,0 +1,46 @@
+title: "achtergevel, 166.597"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1975
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/d8f45579-4a56-0297-b807-8b1ade51d2d2/media/ca428843-e7af-a784-7a74-ea34d8bc49e7"
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 166.597"
+image: "rce-166-597.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Achtergevel_-_Hapert_-_20100456_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - what: "belhuis"
+    text: "In de titel van deze foto in het archief wordt dit gebouw genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145715.8, 375467.4]
+  margin: 4.1
+  eyeHeight: 29.57
+  bearing: 239.06
+  pitch: 0.42
+  roll: -0.51
+  size: [3070, 3082]
+  focalLength: 2977.2
+  center: [1549.1, 1542.6]
+  certainty: possible
+  text: "In het 3D-model ontbreken het torentje met het klokje, de schoorstenen en het puntgeveltje boven het hoge raam."
+  provenance: "We hebben deze plek berekend met de hoeken en daken van het Belhuis en het linker zijgebouw, die er nog staan. Er staat geen ander gebouw op de foto waarmee we de plek goed kunnen controleren. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond was, omdat fotografen een camera voor vierkante foto's vroeger vaak voor hun buik hielden."
+  evidence:
+    subject: [145695, 375457]
+    distances: [15, 45]
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "goothoek zuidgevel zijvleugel zuid", rd: [145704.17, 375450.41], nap: 34.11, pixel: [186, 815], error: 5, margin: 0.35 }
+      - { name: "goothoek hoofdhuis zuid", rd: [145695.29, 375451.81], nap: 36.05, pixel: [1228, 815], error: 5, margin: 0.35 }
+      - { name: "zuideinde nok hoofdhuis", rd: [145689.94, 375449.67], nap: 39.80, pixel: [1377, 587], error: 6, margin: 0.35 }
+      - { name: "noordeinde nok hoofdhuis", rd: [145685.25, 375461.10], nap: 39.84, pixel: [2592, 540], error: 6, margin: 0.35 }
+      - { name: "punt dak zijgevel zuid (achter de schoorsteen)", rd: [145703.20, 375452.76], nap: 36.41, pixel: [571, 437], error: 10, margin: 0.35, check: true }
+    lines:
+      - { name: "zuidhoek zijgevel zuid", from: [145704.17, 375450.41, 28.48], to: [145704.17, 375450.41, 34.11], pixels: [[185, 835], [186, 995]], error: 3, margin: 0.2 }
+      - { name: "noordhoek zijgevel zuid", from: [145702.25, 375455.06, 28.48], to: [145702.25, 375455.06, 34.15], pixels: [[950, 970], [949, 1550]], error: 5, margin: 0.2 }
+      - { name: "zuidhoek muur hoofdhuis", from: [145695.29, 375451.81, 28.48], to: [145695.29, 375451.81, 36.05], pixels: [[1231, 850], [1229, 960]], error: 4, margin: 0.3 }
+      - { name: "goot hoofdhuis", from: [145695.29, 375451.81, 36.05], to: [145690.88, 375463.12, 36.09], pixels: [[1240, 815], [2600, 765]], error: 4, margin: 0.35 }
+      - { name: "nok hoofdhuis", from: [145689.94, 375449.67, 39.80], to: [145685.25, 375461.10, 39.84], pixels: [[1450, 585], [2500, 539]], error: 4, margin: 0.3 }
+      - { name: "goot zijvleugel zuid", from: [145702.25, 375455.06, 34.15], to: [145698.18, 375453.38, 34.17], pixels: [[990, 843], [1190, 983]], error: 5, margin: 0.35 }
+      - { name: "hoek zijgevel noord", from: [145697.66, 375466.22, 28.48], to: [145697.66, 375466.22, 34.38], pixels: [[3032, 910], [3036, 1420]], error: 10, margin: 0.3, check: true }

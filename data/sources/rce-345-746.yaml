@@ -1,0 +1,52 @@
+title: "Voorgevel voormalige smidse met woonhuis, 345.746"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/19990747-60ff-033b-3369-8d48398edee7/media/84ac3989-85ff-bf4a-102a-c939f40dd4e1"
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.746"
+image: "rce-345-746.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten . Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Overzicht_ligging_-_Hapert_-_20332661_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - location: { description: "Oude Provincialeweg 34 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: smidse
+    text: "De hoeken en het dak van nummer 34 komen overeen met de foto"
+    certainty: certain
+  - what: "1728100000003411"
+    text: "De hoeken en het dak van nummer 32 komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145765.3, 375745.3]
+  margin: 4.5
+  eyeHeight: 29.77
+  bearing: 354.02
+  pitch: 0.11
+  roll: -0.16
+  size: [1280, 1302]
+  focalLength: 923.5
+  center: [653.3, 645.5]
+  certainty: possible
+  text: "Het dak heeft in het echt een knik en de dakgoot zit lager dan in het 3D-model. In het 3D-model loopt het dak recht en ontbreken de schoorstenen en de dakkapel."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het huis, met de garage rechts en met de huizen links en rechts ervan. Een dak ver achter de garage hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto, maar het zegt weinig over hoe ver de fotograaf van het huis stond. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145759, 375773]
+    distances: [15, 35]
+    points:
+      - { name: "punt van het dak, westgevel", rd: [145751.15, 375776.55], nap: 36.75, pixel: [343.5, 445.5], error: 2, margin: 0.3 }
+      - { name: "punt dak garage", rd: [145772.27, 375775.93], nap: 34.17, pixel: [972.3, 513], error: 2, margin: 0.3 }
+      - { name: "onderkant dak garage links", rd: [145769.88, 375776.30], nap: 31.48, pixel: [890, 600], error: 4, margin: 0.3 }
+      - { name: "punt dak buurhuis oost", rd: [145779.69, 375772.87], nap: 37.18, pixel: [1246.5, 382], error: 2, margin: 0.5 }
+      - { name: "goothoek achterste buurhuis west", rd: [145739.96, 375786.12], nap: 32.47, pixel: [207, 594], error: 4, margin: 0.4 }
+    lines:
+      - { name: "hoek achter-oost", from: [145768.23, 375778.43, 28.4], to: [145768.23, 375778.43, 33.8], pixels: [[831.5, 580], [831.5, 650]], error: 3, margin: 0.3 }
+      - { name: "hoek garage links", from: [145769.88, 375776.30, 28.4], to: [145769.88, 375776.30, 31.4], pixels: [[891, 620], [891, 665]], error: 3, margin: 0.3 }
+      - { name: "hoek buurhuis oost, achterkant", from: [145780.36, 375776.80, 28.5], to: [145780.36, 375776.80, 34.3], pixels: [[1220, 525], [1220.5, 570]], error: 4, margin: 0.3 }
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.4], to: [145750.44, 375772.08, 33.6], pixels: [[260, 600], [260, 660]], error: 2, margin: 0.2 }
+      - { name: "hoek voor-oost", from: [145766.92, 375769.49, 28.4], to: [145766.92, 375769.49, 33.7], pixels: [[813.5, 580], [813.5, 660]], error: 3, margin: 0.2 }
+      - { name: "nok van het huis", from: [145751.15, 375776.55, 36.75], to: [145767.63, 375773.97, 36.82], pixels: [[420, 441.5], [700, 424.5]], error: 2, margin: 0.3 }
+      - { name: "dakrand huis west (no. 36)", from: [145734.37, 375778.71, 36.82], to: [145734.91, 375782.47, 34.23], pixels: [[8, 503], [50, 543]], error: 3, margin: 0.5 }
+      - { name: "nok huizen ver achter de garage", from: [145768.83, 375843.09, 36.33], to: [145781.48, 375840.60, 36.24], pixels: [[845, 577.5], [882, 577]], error: 3, margin: 0.3, check: true }

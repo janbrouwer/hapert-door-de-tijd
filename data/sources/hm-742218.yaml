@@ -1,0 +1,48 @@
+title: "1898, overzicht (742218)"
+kind: "photo"
+yearEstimate:
+  year: 1998
+  earliest: 1988
+  latest: 2008
+  text: "De muur, de heg en de huizen lijken op die op een foto uit 1999. Het jaar 1898 in de titel is waarschijnlijk het bouwjaar."
+publisher: "Vereniging De Hollandsche Molen (via Europeana)"
+url: "https://hetverledenvan.nl/hapert/collectie/1898-overzicht-742218"
+license: "CC-BY-SA-3.0-NL"
+attribution: "Vereniging De Hollandsche Molen"
+image: "hm-742218.jpg"
+note: "Beeld is de kopie van een doorgeefsite, het origineel is niet bereikbaar. Die noemt CC BY-SA 3.0 NL en als jaar \"1898\" (onbetrouwbaar). De licentie staat ook bij Europeana, nagekeken op 28 december 2026: https://www.europeana.eu/nl/item/2021626/AtlantisPubliek_detail_aspx_xmldescid_98742218"
+accessed: "2026-12-26"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel van deze foto wordt de molen van Hapert genoemd"
+    certainty: possible
+viewpoint:
+  rd: [145593.8, 375026.8]
+  margin: 5.9
+  eyeHeight: 30.65
+  bearing: 18.76
+  pitch: 11.40
+  roll: -0.38
+  size: [400, 394]
+  focalLength: 569.4
+  center: [200.0, 197.3]
+  certainty: possible
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen en de deur van de molen en met de daken van huizen op de achtergrond die er nog staan. Drie andere huizen hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [40]
+    points:
+      - { name: "raam ZW midden, boven", rd: [145609.0, 375076.63], nap: 35.52, pixel: [181.5, 258], error: 1, margin: 0.15 }
+      - { name: "raam ZW midden, onder", rd: [145608.9, 375076.51], nap: 34.47, pixel: [181.5, 268], error: 1, margin: 0.15 }
+      - { name: "raam W laag, boven", rd: [145607.63, 375077.74], nap: 32.39, pixel: [163.5, 292], error: 1.2, margin: 0.15 }
+      - { name: "raam W laag, onder", rd: [145607.49, 375077.68], nap: 31.34, pixel: [163.5, 303], error: 1.2, margin: 0.15 }
+      - { name: "deur ZO boven", rd: [145613.59, 375076.6], nap: 32.59, pixel: [228.5, 290.5], error: 1.5, margin: 0.15 }
+      - { name: "9826 nok", rd: [145635.33, 375118.06], nap: 38.39, pixel: [256.5, 267], error: 1.2, margin: 0.3 }
+      - { name: "9826 goot links", rd: [145633.05, 375120.99], nap: 35.12, pixel: [238.5, 286], error: 1.2, margin: 0.3 }
+      - { name: "9826 goot rechts", rd: [145637.64, 375115.08], nap: 35.08, pixel: [278.5, 288], error: 1.5, margin: 0.3 }
+      - { name: "10076 nok", rd: [145649.68, 375129.22], nap: 38.36, pixel: [299, 274], error: 1, margin: 0.3 }
+      - { name: "6764 nok", rd: [145601.16, 375161.03], nap: 36.62, pixel: [38.5, 284.5], error: 1.2, margin: 0.3 }
+      - { name: "8615 nok", rd: [145615.8, 375172.32], nap: 36.68, pixel: [96, 287], error: 1.2, margin: 0.3, check: true }
+      - { name: "6922 nok", rd: [145663.97, 375140.33], nap: 38.29, pixel: [330.5, 279.5], error: 1.2, margin: 0.3, check: true }
+      - { name: "4850 nok", rd: [145620.02, 375136.54], nap: 36.66, pixel: [147, 281], error: 1.2, margin: 0.5, check: true }

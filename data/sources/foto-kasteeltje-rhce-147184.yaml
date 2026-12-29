@@ -1,0 +1,25 @@
+title: "Huize 't Kasteeltje, Oude Provincialeweg: schuin op de hoek"
+kind: "photo"
+creator: "Onbekend"
+publisher: "Regionaal Historisch Centrum Eindhoven (RHCe)"
+year: "1962-09"
+url: "https://proxy.archieven.nl/48/7F06BF32030C408C990E031A80591C9B"
+license: "unknown"
+attribution: "RHCe, Collectie 20096 - 147184, fotograaf onbekend"
+image: "rhce-147184.jpg"
+note: "Het archief dateert de foto september 1962. De maker en de rechten staan er niet bij."
+accessed: "2026-12-27"
+shows: [{"what": "kasteeltje-hapert", "text": "Je ziet de korte kant met de deur en een lange kant. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
+viewpoint:
+  rd: [145913.8, 375511.1]
+  margin: 9
+  eyeHeight: 29.29
+  bearing: 287.72
+  pitch: 10.22
+  roll: 1.17
+  size: [316, 300]
+  focalLength: 480.2
+  center: [132.2, 153.3]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de ramen en hoeken van het huis op de foto. Waar het huis stond, weten we van oude kaarten. We gaan ervan uit dat de camera ongeveer 0,9 meter boven de grond stond. Dat is niet gemeten."

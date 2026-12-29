@@ -1,0 +1,31 @@
+title: "Overzicht, reproductie, 39.671"
+kind: "photo"
+yearEstimate:
+  year: 1945
+  earliest: 1937
+  latest: 1954
+  text: "De tramrails zijn weg, dus waarschijnlijk is het na 1937. De kerk staat er nog, en die is in 1950 of 1954 gesloopt."
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/55f7a491-7ec7-3a56-319c-aca94e01919a/media/0e450655-d49e-2339-08af-5d1a9e4d25db"
+license: "copyright"
+attribution: "Rijksdienst voor het Cultureel Erfgoed, 39.671"
+image: "rce-39-671.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"Copyright\". Alleen het voorbeeld van de recordpagina (640x480)."
+accessed: "2026-12-26"
+shows:
+  - what: protestantse-kerk
+    text: "In de titel van deze foto in het archief wordt deze kerk genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145245.8, 375821.3]
+  margin: 12.8
+  eyeHeight: 29.77
+  bearing: 50.71
+  pitch: 4.91
+  roll: -0.16
+  size: [640, 464]
+  focalLength: 933.4
+  center: [318.9, 239.7]
+  certainty: possible
+  text: "Op de foto is de zijkant van de kerk goed te zien. De bomen en de haag van de foto staan niet in het 3D-model."
+  provenance: "We hebben deze plek berekend aan de hand van de hoeken, het dak, de zijramen en het torentje van de kerk. We gaan ervan uit dat de fotograaf op straat stond, voor het huis aan de Oude Provincialeweg 71, dat er toen al stond. Op de foto staat geen gebouw dat er nu nog is. De echte plek van de kerk kan ook ongeveer 6 meter afwijken van die in het 3D-model."

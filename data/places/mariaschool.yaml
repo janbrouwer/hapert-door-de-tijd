@@ -1,0 +1,242 @@
+name: "Mariaschool"
+kind: building
+locality: Hapert
+location:
+  description: "Kerkstraat, waar nu de Kloostertuin is. Waar de school ongeveer stond, weten we van oude kaarten."
+  rd: [145624, 375634]
+  margin: 4
+wanted: "Wie zat er op de Mariaschool, en wie gaf er les? Wie heeft de Mariaschool gebouwd, en waar stond de school precies?"
+shape:
+  model: wings
+  ownColor: true
+  facing: 255
+  parts:
+    firstSchool:
+      outline: [[-4, 9.9], [-4, -9.9], [4.35, -9.9], [4.35, 9.9]]
+      eaves: 4.5
+      ridge: 9
+      ridgeLine: [[0.2, 9.9], [0.2, -9.9]]
+      years: { to: 1929 }
+      text: "In het begin had de school alleen een begane grond. Hoe ze er toen uitzag, weten we niet. Daarom tekenen we een eenvoudig gebouw met een puntdak en zonder ramen, op dezelfde plek en even breed en diep als het latere hoofdgebouw. De hoogte is geschat."
+      source: [visitdekempen-scholengeschiedenis, topotijdreis]
+      certainty: possible
+    mainBuilding:
+      outline: [[-4, 9.9], [-4, -9.9], [4.35, -9.9], [4.35, 9.9]]
+      eaves: 9.25
+      ridge: 13.8
+      roof: orange-tiles
+      wall: brown-brick
+      ridgeLine: [[0.2, 9.9], [0.2, -9.9]]
+      years: { from: 1930 }
+      text: "Het hoofdgebouw had een begane grond, een verdieping en een puntdak met oranje pannen. De muren waren van bruine baksteen. De kleuren kennen we van een kleurenfoto. We weten niet wie die foto maakte en in welk jaar. De maten hebben we op drie foto's gemeten."
+      source: [visitdekempen-scholengeschiedenis, bhic-mariaschool-1990, foto-mariaschool-kleur, rhc-eindhoven-147072, topotijdreis]
+      certainty: probable
+    centerSection:
+      outline: [[-4.55, -3.5], [0.2, -3.5], [0.2, 3.5], [-4.55, 3.5]]
+      eaves: 9.6
+      ridge: 13.65
+      ridgeLine: [[-4.55, 0], [0.2, 0]]
+      raisedGable: { sideNumber: 3, thickness: 0.3, edge: [[0, 10.15], [0.4, 10.2], [0.7, 10.4], [0.93, 10.78], [2.87, 13.7], [4.13, 13.7], [6.07, 10.78], [6.3, 10.4], [6.6, 10.2], [7, 10.15]] }
+      roof: orange-tiles
+      wall: brown-brick
+      years: { from: 1930 }
+      text: "In het midden stak de voorgevel ongeveer een halve meter naar voren. Dat deel had een eigen puntgevel met gebogen zijkanten. Achter die puntgevel zat een eigen dakje. De maten hebben we op drie foto's gemeten."
+      source: [bhic-mariaschool-1990, foto-mariaschool-kleur, rhc-eindhoven-147072]
+      certainty: probable
+    northChimney:
+      outline: [[-0.4, 9.5], [0.8, 9.5], [0.8, 9.85], [-0.4, 9.85]]
+      eaves: 14.8
+      wall: brown-brick
+      years: { from: 1930 }
+      text: "Boven op het dak stond aan het linkeruiteinde een schoorsteen."
+      source: [bhic-mariaschool-1990]
+      certainty: probable
+    southChimney:
+      outline: [[-0.4, -9.85], [0.8, -9.85], [0.8, -9.5], [-0.4, -9.5]]
+      eaves: 14.8
+      wall: brown-brick
+      years: { from: 1930 }
+      text: "Ook aan het rechteruiteinde stond boven op het dak een schoorsteen."
+      source: [rhc-eindhoven-147072, foto-mariaschool-kleur]
+      certainty: probable
+    gableChimney:
+      outline: [[-4.5, -0.7], [-3.9, -0.7], [-3.9, 0.7], [-4.5, 0.7]]
+      eaves: 14.65
+      wall: brown-brick
+      years: { from: 1930 }
+      text: "Op de punt van de puntgevel in het midden stond een brede gemetselde schoorsteen."
+      source: [bhic-mariaschool-1990]
+      certainty: probable
+    northWing:
+      outline: [[-3.05, 17.4], [-3.05, 9.9], [4.85, 9.9], [4.85, 17.4]]
+      eaves: 4.4
+      ridge: 8.1
+      ridgeLine: [[0.9, 13.6], [0.9, 9.9]]
+      overhang: [0.4, 0, 0.4, 0]
+      roof: orange-tiles
+      wall: brown-brick
+      years: { from: 1959 }
+      text: "Links van het hoofdgebouw stond een vleugel met alleen een begane grond. Het dak liep ook aan de buitenste zijkant schuin af. De breedte en hoogte hebben we op foto's gemeten."
+      source: [visitdekempen-scholengeschiedenis, bhic-mariaschool-1990, rhc-eindhoven-147072, topotijdreis]
+      certainty: probable
+    southWing:
+      outline: [[-3.05, -9.9], [-3.05, -17.25], [4.85, -17.25], [4.85, -9.9]]
+      eaves: 4.4
+      ridge: 8.1
+      ridgeLine: [[0.9, -9.9], [0.9, -13.5]]
+      overhang: [0.4, 0, 0.4, 0]
+      roof: orange-tiles
+      wall: brown-brick
+      years: { from: 1959 }
+      text: "Rechts van het hoofdgebouw stond een vleugel met alleen een begane grond. Het dak liep ook aan de buitenste zijkant schuin af. De breedte en hoogte hebben we op foto's gemeten."
+      source: [visitdekempen-scholengeschiedenis, bhic-mariaschool-1990, rhc-eindhoven-147072, topotijdreis]
+      certainty: probable
+    northWingRear:
+      outline: [[1.5, 10], [14, 10], [14, 17.25], [1.5, 17.25]]
+      eaves: 4.4
+      ridge: 7.85
+      ridgeLine: [[1.5, 13.625], [10.4, 13.625]]
+      overhang: [0.4, 0, 0.4, 0]
+      roof: orange-tiles
+      wall: brown-brick
+      years: { from: 1959 }
+      text: "De linkervleugel liep aan de achterkant nog een stukje door. Dat zien we alleen op oude kaarten. Daarop hebben we ook de lengte gemeten. Hoe steil het dak daar was, weten we niet. We hebben dezelfde helling genomen als aan de voorkant."
+      source: [topotijdreis]
+      certainty: possible
+    southWingRear:
+      outline: [[1.5, -17.1], [22, -17.1], [22, -10], [1.5, -10]]
+      eaves: 4.4
+      ridge: 7.85
+      ridgeLine: [[1.5, -13.55], [18.4, -13.55]]
+      overhang: [0.4, 0, 0.4, 0]
+      roof: orange-tiles
+      wall: brown-brick
+      years: { from: 1959 }
+      text: "De rechtervleugel liep aan de achterkant ver door, langs een pad. De lengte hebben we op oude kaarten gemeten. Hoe steil het dak daar was, weten we niet. We hebben dezelfde helling genomen als aan de voorkant. Ramen hebben we hier niet getekend, omdat we niet precies weten waar ze zaten."
+      source: [bhic-mariaschool-1990, topotijdreis]
+      certainty: possible
+    frontWindows:
+      attachedTo: mainBuilding
+      openings: [[0, 2.34, 2.21, 5.3, 8.2, left], [0, 4.65, 2.21, 5.3, 8.2, right], [0, 15.11, 2.21, 5.3, 8.2, left], [0, 17.44, 2.21, 5.3, 8.2, right], [0, 2.29, 2.28, 1.15, 3.95, left], [0, 4.67, 2.28, 1.15, 3.95, right], [0, 15.06, 2.3, 1.15, 3.95, left], [0, 17.48, 2.3, 1.15, 3.95, right]]
+      glazingBarsFrom: 1980
+      text: "Aan de voorkant van het hoofdgebouw zaten links en rechts van het midden grote ramen, beneden en boven. We hebben ze op foto's gemeten. Op een foto die het archief op 1954 dateert, hebben de ramen andere, kleinere ruitjes. Later waren de ruiten groter. Wanneer de ramen zijn veranderd, weten we niet. We tekenen de grotere ruiten vanaf 1980, omdat de kleurenfoto waarop je ze ziet op zijn vroegst uit dat jaar komt."
+      source: [bhic-mariaschool-1990, rhc-eindhoven-147072, foto-mariaschool-kleur]
+      certainty: probable
+    centerSectionWindows:
+      attachedTo: centerSection
+      openings: [[3, 2.3, 2.21, 5.3, 8.2, left], [3, 4.62, 2.21, 5.3, 8.2, right], [3, 2.27, 2.3, 1.15, 3.95, left], [3, 4.69, 2.3, 1.15, 3.95, right]]
+      glazingBarsFrom: 1980
+      text: "Ook in het middenstuk zaten beneden en boven grote ramen. Eerst hadden ze kleine ruitjes, later grotere ruiten. Wanneer de ramen zijn veranderd, weten we niet. We tekenen de grotere ruiten vanaf 1980, omdat de kleurenfoto waarop je ze ziet op zijn vroegst uit dat jaar komt."
+      source: [bhic-mariaschool-1990, rhc-eindhoven-147072, foto-mariaschool-kleur]
+      certainty: probable
+    gableEndWindows:
+      attachedTo: mainBuilding
+      openings: [[1, 3.32, 0.9, 9.65, 10.85], [1, 4.84, 0.95, 9.65, 10.85]]
+      text: "Boven in de rechterzijkant van het hoofdgebouw zaten twee kleine ramen. We hebben ze gemeten op een foto die volgens het archief in Eindhoven uit 1954 komt."
+      source: [rhc-eindhoven-147072]
+      certainty: probable
+    statueOfMary:
+      attachedTo: centerSection
+      flatShapes:
+        - [3, stone, [[2.72, 9.55], [4.15, 9.55], [4.15, 9.65], [4.06, 9.65], [4.06, 11.12], [2.78, 11.12], [2.78, 9.65], [2.72, 9.65]]]
+        - [3, reveal, [[3.07, 9.65], [3.81, 9.65], [3.81, 11.05], [3.78, 11.18], [3.7, 11.28], [3.58, 11.35], [3.44, 11.38], [3.3, 11.35], [3.18, 11.28], [3.1, 11.18], [3.07, 11.05]]]
+        - [3, cornice, [[3.19, 9.67], [3.64, 9.67], [3.63, 9.85], [3.58, 10], [3.61, 10.5], [3.66, 10.6], [3.66, 10.72], [3.65, 10.84], [3.61, 10.91], [3.55, 10.91], [3.51, 10.86], [3.5, 10.95], [3.45, 11.02], [3.38, 11.02], [3.34, 10.95], [3.34, 10.8], [3.27, 10.68], [3.26, 10.55], [3.3, 10.47], [3.28, 10.1], [3.25, 9.9]]]
+      text: "In de top van de voorgevel stond in een nis met een lichte rand een wit beeld van Maria met haar kind op de arm. We tekenen het beeld vereenvoudigd en plat op de muur, met maten van de kleurenfoto."
+      source: [visitdekempen-scholengeschiedenis, bhic-mariaschool-1990, foto-mariaschool-kleur]
+      certainty: probable
+    northWingWindows:
+      attachedTo: northWing
+      openings: [[0, 2.04, 2.24, 0.87, 3.28, left], [0, 3.83, 1.1, 0.87, 3.28, center], [0, 5.61, 2.24, 0.87, 3.28, right]]
+      glazingBarsFrom: 1980
+      text: "De linkervleugel had aan de voorkant een breed raam in drie delen. Eerst had dat raam andere, kleinere ruitjes. Wanneer het raam is veranderd, weten we niet. We tekenen de grotere ruiten vanaf 1980, omdat de kleurenfoto waarop je ze ziet op zijn vroegst uit dat jaar komt. Of er in de zijkant ramen zaten, weten we niet."
+      source: [bhic-mariaschool-1990, rhc-eindhoven-147072, foto-mariaschool-kleur]
+      certainty: probable
+    southWingWindows:
+      attachedTo: southWing
+      openings: [[0, 1.98, 2.24, 0.87, 3.28, left], [0, 3.78, 1.11, 0.87, 3.28, center], [0, 5.57, 2.24, 0.87, 3.28, right]]
+      glazingBarsFrom: 1980
+      text: "De rechtervleugel had aan de voorkant een breed raam in drie delen. Het rechterdeel staat niet helemaal op de kleurenfoto. Daarvoor hebben we de foto van 1990 gebruikt. Eerst had dat raam andere, kleinere ruitjes. Wanneer het raam is veranderd, weten we niet. We tekenen de grotere ruiten vanaf 1980, omdat de kleurenfoto waarop je ze ziet op zijn vroegst uit dat jaar komt. De ramen aan de zijkant hebben we niet getekend, omdat we niet precies weten waar ze zaten."
+      source: [bhic-mariaschool-1990, rhc-eindhoven-147072, foto-mariaschool-kleur]
+      certainty: probable
+claims:
+  - about: start
+    when: 1922
+    text: "De school werd in 1922 gebouwd, op de plek waar nu de Kloostertuin is."
+    heading: "De Mariaschool wordt gebouwd"
+    short: "School gebouwd"
+    source: visitdekempen-scholengeschiedenis
+    certainty: probable
+  - about: start
+    when: 1925
+    circa: true
+    text: "In 1990 is een overzicht van monumenten gemaakt. Volgens dat overzicht is de school rond 1925 gebouwd."
+    short: "Ook genoemd: 1925"
+    photo: bhic-mariaschool-1990
+    source: bhic-mariaschool-1990
+    certainty: possible
+  - about: use
+    when: 1923-01-04
+    text: "Op 4 januari 1923 werd de school officieel in gebruik genomen. Ze had toen alleen een begane grond."
+    heading: "De school gaat open"
+    source: visitdekempen-scholengeschiedenis
+    certainty: probable
+  - about: change
+    when: 1930
+    circa: true
+    text: "Rond 1930 kreeg de school er een verdieping bij."
+    heading: "Een verdieping erbij"
+    short: "Verdieping erbij"
+    source: visitdekempen-scholengeschiedenis
+    certainty: probable
+  - about: change
+    when: 1959
+    text: "In 1959 kreeg de school aan beide zijkanten een vleugel. Een foto die het archief op 1954 dateert, laat al beide vleugels zien. Welk jaar klopt, weten we niet."
+    heading: "Twee vleugels erbij"
+    short: "Vleugels erbij"
+    source: [visitdekempen-scholengeschiedenis, rhc-eindhoven-147072]
+    certainty: probable
+    wanted: "Stonden de twee vleugels van de Mariaschool er in 1954 al, of kwamen ze er pas in 1959?"
+  - about: feature
+    text: "De school aan de Kerkstraat heette de Mariaschool."
+    source: mondeling-mariaschool
+    underHeading: "De Mariaschool wordt gebouwd"
+    certainty: possible
+  - about: feature
+    text: "De school werd ook wel Meisjesschool genoemd."
+    source: [visitdekempen-scholengeschiedenis, rhc-eindhoven-12167, rhc-eindhoven-147072]
+    certainty: probable
+    underHeading: "De Mariaschool wordt gebouwd"
+  - about: shape
+    when: 1990
+    text: "De school was van baksteen, met een begane grond, een verdieping erboven en lage zijvleugels. In de puntgevel stond een Mariabeeld in een nis."
+    short: "Bakstenen school"
+    source: bhic-mariaschool-1990
+    certainty: certain
+  - about: change
+    when: 1991
+    circa: true
+    text: "In Hapert wordt verteld dat de Mariaschool en De Regenboog, de vroegere Aloysiusschool, rond 1991 samen Het Palet werden."
+    heading: "Samen Het Palet"
+    source: [mondeling-het-palet, krant-ed-2017-07-06]
+    certainty: possible
+  - about: end
+    when: 1991
+    text: "De school is in 1991 gesloopt. Op de kaarten van 1993 en 1995 staat ze nog, maar kaarten lopen soms achter."
+    heading: "De school wordt gesloopt"
+    short: "Sloop"
+    source: [visitdekempen-scholengeschiedenis, topotijdreis]
+    certainty: probable
+  - about: feature
+    text: "In 1990 stond de school er nog, op Kerkstraat 11. Dat huisnummer hoort nu bij een ander gebouw, uit 2002, dat iets noordelijker staat."
+    source: [bhic-mariaschool-1990, bag]
+    certainty: possible
+  - about: feature
+    text: "Na de sloop is het Mariabeeld uit de voorgevel naar de kapel aan de Ganzestraat gebracht, volgens Wikipedia in 1996."
+    source: [visitdekempen-scholengeschiedenis, wiki-hapert-plaats]
+    certainty: probable
+    underHeading: "De school wordt gesloopt"
+  - about: feature
+    text: "Volgens het erfgoedregister van de gemeente komt het Mariabeeld in de kapel uit de Mariaschool. Het register vermeldt niet of het in de voorgevel stond."
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+    underHeading: "De school wordt gesloopt"

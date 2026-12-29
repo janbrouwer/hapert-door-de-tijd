@@ -1,0 +1,216 @@
+name: "Marnixschool"
+kind: building
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 17"
+bag: "1728100000000414"
+related: [severinuskerk]
+shape:
+  model: wings
+  ownColor: true
+  facing: 278.4
+  anchor: [145680, 375725]
+  parts:
+    mainWing:
+      outline: [[-10.9, 2.9], [24.8, 2.9], [24.8, 13.4], [-10.9, 13.4]]
+      eaves: [4.4, 3.8]
+      ridge: 7.9
+      ridgeLine: [[-10.9, 6.2], [24.8, 6.2]]
+      overhang: [0.4, 0.4, 0.4, 0.4]
+      roof: slate
+      wall: red-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Het hoofdgebouw van de school was van rode baksteen en had een lang puntdak met donkere pannen. Later zijn de muren wit geschilderd. Wanneer dat was, weten we niet. Op beelden van 2010 is de muur aan de straat wit. In Hapert wordt verteld dat alle muren van de school toen wit waren. Daarom zie je ze vanaf 2010 wit. De maten komen uit de landelijke hoogtemetingen en van de kaart van het Kadaster. Aan de andere kanten zie je geen ramen, omdat we niet weten waar ze zaten."
+      source: [bag, ahn2, ahn3, topotijdreis, ed-marnix-sluit, mondeling-marnixschool, straatbeeld-marnixschool-2010-10]
+      certainty: certain
+    entranceSection:
+      outline: [[24.8, 7.5], [33.7, 7.5], [33.7, 14.5], [24.8, 14.5]]
+      eaves: 3.1
+      ridge: 5.1
+      ridgeLine: [[24.8, 11.05], [33.7, 11.05]]
+      overhang: [0.4, 0.4, 0.4, 0]
+      roof: slate
+      wall: red-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Aan de oostkant zat de ingang, in een lager deel met een eigen puntdak. Ook dit deel was van rode baksteen. Op beelden van 2010 zijn de muren hier wit, daarom zie je ze vanaf dat jaar wit."
+      source: [bag, ahn2, ahn3, topotijdreis, ed-marnix-sluit, mondeling-marnixschool, straatbeeld-marnixschool-2010-10]
+      certainty: certain
+    entranceRear:
+      outline: [[24.8, 2.7], [36.2, 2.7], [36.2, 3.3], [35.7, 3.2], [35.3, 4.4], [35.5, 4.7], [34.7, 6.7], [33.5, 6.4], [33.2, 6.9], [33.7, 6.9], [33.7, 7.5], [24.8, 7.5]]
+      eaves: 2.8
+      wall: red-brick
+      whiteSides: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      whiteFrom: 2010
+      text: "Achter de ingang lag een laag deel met een plat dak."
+      source: [bag, ahn2, ahn3, topotijdreis, mondeling-marnixschool, straatbeeld-marnixschool-2010-10]
+      certainty: certain
+    northwestWing:
+      outline: [[4.8, 7.2], [4.8, 20.9], [-4.1, 20.9], [-4.1, 7.2]]
+      eaves: [3.5, 3.7]
+      ridge: 7.3
+      ridgeLine: [[0.35, 7.2], [0.35, 18.1]]
+      roof: slate
+      years: { from: 2004 }
+      whiteSides: [0, 1, 2, 3]
+      text: "Aan de westkant kreeg de school deze aanbouw aan de straat. Op de kaart van 2001 staat de aanbouw nog niet, op die van 2004 wel. Daarom zie je hem vanaf 2004, al kan hij iets eerder zijn gebouwd. Op beelden van 2010 zijn de muren wit. Of ze dat vanaf het begin waren, weten we niet. We hebben ze wel zo getekend."
+      source: [bag, ahn2, ahn3, topotijdreis, straatbeeld-marnixschool-2010-10]
+      certainty: certain
+    kindergartenWing:
+      outline: [[-10.9, -15.7], [-2.7, -15.7], [-2.7, -0.7], [-10.9, -0.7]]
+      eaves: 4.1
+      years: { from: 1984 }
+      wall: light-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Achter de school, aan de westkant, kwam een vleugel met een plat dak. In Hapert wordt verteld dat hier de kleuterschool zat. Op de kaart van 1980 staat de vleugel nog niet, op die van 1984 wel. Daarom zie je hem vanaf 1984. Ook wordt verteld dat de muren van deze vleugel niet van rode baksteen waren, anders dan bij het hoofdgebouw. Welke kleur ze eerst hadden, weten we niet. Daarom hebben we zelf voor een lichte steen gekozen. In 2010 zouden ook deze muren wit zijn geweest."
+      source: [bag, ahn2, ahn3, topotijdreis, mondeling-marnixschool]
+      certainty: certain
+    kindergartenCorridor:
+      outline: [[-10.9, -0.7], [-2.7, -0.7], [-2.7, 2.9], [-10.9, 2.9]]
+      eaves: 3.4
+      years: { from: 1984 }
+      wall: light-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Een lager stuk met een plat dak verbond de vleugel van de kleuterschool met het hoofdgebouw."
+      source: [bag, ahn2, ahn3, topotijdreis, mondeling-marnixschool]
+      certainty: certain
+    southExtension:
+      outline: [[-2.7, -15.7], [3.8, -15.7], [3.8, 2.9], [-2.7, 2.9]]
+      eaves: 3.4
+      years: { from: 2004 }
+      wall: light-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Later is naast de vleugel van de kleuterschool een laag deel met een plat dak gebouwd. Op de kaart van 2001 staat dat deel nog niet, op die van 2004 wel. Daarom zie je het vanaf 2004, al kan het iets eerder zijn gebouwd."
+      source: [bag, ahn2, ahn3, topotijdreis, mondeling-marnixschool]
+      certainty: certain
+    southeastExtension:
+      outline: [[3.8, -15.7], [12.3, -15.7], [12.3, -8], [3.8, -8]]
+      eaves: 4.1
+      years: { from: 2004 }
+      wall: light-brick
+      whiteSides: [0, 1, 2, 3]
+      whiteFrom: 2010
+      text: "Helemaal achteraan is nog een deel met een plat dak bijgebouwd, iets hoger dan het lage deel ernaast. Op de kaart van 2001 staat het nog niet, op die van 2004 wel. Daarom zie je het vanaf 2004, al kan het iets eerder zijn gebouwd."
+      source: [bag, ahn2, ahn3, topotijdreis, mondeling-marnixschool]
+      certainty: certain
+    gym:
+      outline: [[25, -12], [22, -12], [22, -22.5], [36, -22.5], [36, 2.7], [25, 2.7]]
+      eaves: 5.3
+      years: { to: 1992 }
+      wall: red-brick
+      text: "Achter de school, aan de oostkant, stond de gymzaal van rode baksteen. De plek komt van oude kaarten. De hoogte en het platte dak hebben we geschat. In Hapert wordt verteld dat de gymzaal er in 1992 nog stond. In 1995 kwam er een sporthal voor in de plaats. Wanneer de gymzaal precies is gesloopt, weten we niet. Je ziet hem tot en met 1992. Op de kaart van 1995 staat hij nog, maar kaarten lopen soms achter."
+      source: [topotijdreis, mondeling-marnixschool, bag]
+      certainty: possible
+    streetWindows:
+      attachedTo: mainWing
+      openings: [[2, 2.7, 1.7, 1.1, 2.9], [2, 6.8, 1.7, 1.1, 2.9], [2, 11.0, 1.7, 1.1, 2.9], [2, 15.1, 1.7, 1.1, 2.9]]
+      text: "Aan de straatkant zaten vier grote ramen met witte kozijnen. We hebben ze op een foto uit de krant gemeten, dus plek en maat kunnen iets afwijken."
+      source: [ed-marnix-sluit]
+      certainty: probable
+    entranceDoor:
+      attachedTo: entranceSection
+      openings: [[2, 5.7, 1.95, 0, 2.4], [2, 2.7, 1.95, 0.84, 2.5]]
+      text: "Bij de ingang zaten een dubbele deur en een raam ernaast. We hebben ze op een foto uit de krant gemeten, dus plek en maat kunnen iets afwijken."
+      source: [ed-marnix-sluit]
+      certainty: probable
+claims:
+  - about: use
+    when: 1940-01-06
+    wanted: "Waar stond de Marnixschool in 1940?"
+    text: "Op 6 januari 1940 ging de Marnixschool open. Een openbare school werd toen een protestantse school voor kinderen uit Hoogeloon, Bladel, Eersel en Hapert. De school zat toen nog niet in dit gebouw."
+    heading: "De Marnixschool begint"
+    short: "Marnix begint"
+    source: [krant-marnixschool-1940, topotijdreis]
+    certainty: certain
+  - about: feature
+    text: "De school is genoemd naar Marnix van Sint Aldegonde en kreeg die naam bij de opening."
+    short: "Herkomst van de naam"
+    source: krant-marnixschool-1940
+    certainty: probable
+  - about: feature
+    text: "De school werd ook De Streekschool genoemd."
+    short: "De Streekschool"
+    source: [krant-marnixschool-1940, mondeling-marnixschool]
+    certainty: probable
+  - about: start
+    when: { earliest: 1953, latest: 1963 }
+    text: "Op de kaart van 1953 is deze plek nog leeg. Op de kaart van 1963 staat er een gebouw."
+    heading: "Het schoolgebouw komt er"
+    short: "Schoolgebouw"
+    source: topotijdreis
+    certainty: probable
+  - about: start
+    when: 1976
+    text: "In de BAG, het landelijke register van gebouwen, staat 1976 als bouwjaar. Maar op de kaart van 1963 staat hier al een gebouw."
+    short: "Ander bouwjaar: 1976"
+    source: [bag, topotijdreis]
+    certainty: possible
+  - about: use
+    text: "Het gebouw was eerst bedoeld voor voortgezet gewoon lager onderwijs (vglo): extra schooljaren na de lagere school. Ook de jongensschool heeft het gebouw een paar jaar gebruikt."
+    short: "Eerst andere scholen"
+    source: dorpsquiz-hapert-2018
+    certainty: probable
+  - about: use
+    when: 1976
+    text: "In 1976 verhuisde de Marnixschool naar dit gebouw."
+    heading: "De Marnixschool verhuist"
+    short: "Marnix verhuist"
+    source: dorpsquiz-hapert-2018
+    certainty: probable
+  - about: change
+    when: { earliest: 1980, latest: 1984 }
+    text: "Op de kaart van 1984 staat achter de school, aan de westkant, een vleugel die op de kaart van 1980 nog ontbreekt."
+    short: "Westvleugel erbij"
+    source: topotijdreis
+    certainty: probable
+  - about: feature
+    text: "In de vleugel achter de school aan de westkant zat de kleuterschool."
+    short: "De kleuterschool"
+    source: mondeling-marnixschool
+    certainty: possible
+  - about: feature
+    text: "Achter de school, aan de oostkant, was de gymzaal."
+    short: "De gymzaal"
+    source: mondeling-marnixschool
+    certainty: possible
+  - about: change
+    when: { earliest: 1995, latest: 1999 }
+    text: "De gymzaal achter de school staat nog op de kaart van 1995, maar niet meer op die van 1999."
+    short: "Gymzaal weg"
+    source: [topotijdreis, mondeling-marnixschool]
+    certainty: probable
+  - about: change
+    when: { earliest: 2001, latest: 2004 }
+    text: "Aan de straat kreeg de westkant van de school een aanbouw. Die staat niet op de kaart van 2001, wel op die van 2004."
+    short: "Aanbouw straatkant"
+    source: topotijdreis
+    certainty: probable
+  - about: status
+    text: "Het Eindhovens Dagblad berichtte dat de school ging sluiten, onder de kop “Basisschool De Marnix in Hapert sluit”."
+    short: "Krant over sluiting"
+    source: ed-marnix-sluit
+    certainty: probable
+  - about: status
+    when: 2013
+    text: "Volgens Wikipedia sloot de school op 1 augustus 2013. Wikipedia noemt daar geen bron bij."
+    heading: "De school sluit"
+    short: "School sluit"
+    source: wiki-filips-van-marnix
+    certainty: possible
+  - about: status
+    when: 2020
+    text: "De gemeente wilde de school nog voor de zomer van 2020 slopen, om plaats te maken voor de nieuwbouw van Hart van Hapert."
+    short: "Plan voor sloop"
+    source: gmb-2020-120921
+    certainty: certain
+  - about: end
+    when: 2020
+    text: "Op de luchtfoto van 2020 wordt de school gesloopt: de dakbedekking is er grotendeels al af."
+    heading: "De school wordt gesloopt"
+    short: "Sloop"
+    source: luchtfoto-pdok
+    certainty: certain

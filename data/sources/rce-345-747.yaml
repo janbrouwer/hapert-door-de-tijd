@@ -1,0 +1,47 @@
+title: "Overzicht voorgevel en linker zijgevel, 345.747"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/1951d43d-477a-a2d6-1014-e07a1ef1b625/media/e6d8384c-8616-c99e-b070-828a6f01b824"
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.747"
+image: "rce-345-747.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Overzicht_voorgevel_en_linkerzijgevel_van_nummer_32_-_Hapert_-_20332662_-_RCE.jpg . Alleen het voorbeeld van de recordpagina (640x480)."
+accessed: "2026-12-26"
+shows:
+  - location: { description: "Oude Provincialeweg 32 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: smidse
+    text: "De hoeken en de nok van nummer 34 komen overeen met de foto"
+    certainty: certain
+  - what: "1728100000003411"
+    text: "De nok van nummer 32 komt overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145744.7, 375766.2]
+  margin: 3.1
+  eyeHeight: 29.73
+  bearing: 43.72
+  pitch: -0.08
+  roll: -0.34
+  size: [472, 480]
+  focalLength: 320.7
+  center: [235.9, 238.4]
+  certainty: possible
+  text: "Het dak heeft in het echt een knik en begint aan de voorkant veel lager dan in het 3D-model. In het 3D-model ontbreken ook de schoorstenen, de dakkapel, het dakraam en de ijzeren balk aan de zijgevel."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het huis en met de regenpijp tussen de twee woningen. De huizen aan het Mosveld op de achtergrond en een hoek van het huis op nummer 34A hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto, maar ze staan te ver opzij of te ver weg om de plek goed mee te controleren. Daarom is de plek niet zeker. We hebben alleen een kleine scan van de foto, dus we konden minder precies meten. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145755, 375776]
+    distances: [8, 30]
+    points:
+      - { name: "punt van het dak, westgevel", rd: [145751.15, 375776.55], nap: 36.75, pixel: [170.8, 48.3], error: 2, margin: 0.3 }
+      - { name: "voet voorste westhoek", rd: [145750.44, 375772.08], nap: 28.33, pixel: [239.8, 288.5], error: 2, margin: 0.2 }
+    lines:
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.33], to: [145750.44, 375772.08, 33.65], pixels: [[240.4, 160], [239.9, 280]], error: 1.5, margin: 0.2 }
+      - { name: "hoek achter-west", from: [145751.84, 375780.97, 28.33], to: [145751.84, 375780.97, 33.72], pixels: [[133, 192], [132.3, 250]], error: 1.5, margin: 0.2 }
+      - { name: "regenpijp tussen de twee huizen", from: [145756.70, 375771.10, 28.33], to: [145756.70, 375771.10, 33.66], pixels: [[382.5, 185], [382.3, 255]], error: 1.5, margin: 0.3 }
+      - { name: "nok van het huis", from: [145751.15, 375776.55, 36.75], to: [145767.63, 375773.97, 36.82], pixels: [[250, 79], [445, 149]], error: 1.5, margin: 0.3 }
+      - { name: "nok huizen Mosveld", from: [145750.37, 375823.60, 36.53], to: [145767.69, 375821.12, 36.53], pixels: [[35, 194.8], [125, 199.5]], error: 1.5, margin: 0.3, check: true }
+      - { name: "muurhoek met regenpijp van huis 34A, links", from: [145747.63, 375787.32, 28.49], to: [145747.63, 375787.32, 32.40], pixels: [[3.6, 197], [3.6, 208]], error: 1.5, margin: 0.3, check: true }

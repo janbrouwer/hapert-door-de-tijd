@@ -1,0 +1,34 @@
+name: "Oude Severinuskerk"
+kind: building
+locality: Hapert
+location:
+  description: "Aan de Kerkstraat, bij het kerkhof en naast het Belhuis"
+  rd: [145673.1, 375475.6]   # behind the tower (move it along if the tower moves), as far as on the map of 1901. On that map itself: [145671, 375493]
+  margin: 20
+wanted: "Wie heeft een foto van de hele kerk, van voor 1924?"
+claims:
+  - about: start
+    when: { earliest: 1857, latest: 1858 }
+    text: "De eerste steen werd gelegd op 8 januari 1857. In oktober 1858 ging de kerk open. De middeleeuwse kerk op het Kerkeneind was te klein geworden. De nieuwe kerk had nog geen toren: die kwam er pas in 1901."
+    heading: "Een nieuwe kerk aan de Kerkstraat"
+    short: "Nieuwe kerk"
+    source: [wiki-hapert-plaats, wiki-belhuis]
+    certainty: probable
+  - about: end
+    when: 1924
+    text: "De kerk werd afgebroken, een jaar nadat de huidige Severinuskerk was ingezegend. De toren bleef alleen achter, tot 1956."
+    heading: "De kerk gaat weg, de toren blijft"
+    short: "Kerk afgebroken"
+    source: [wiki-hapert-plaats, wiki-belhuis]
+    certainty: probable
+  - about: end
+    when: 1923
+    text: "Volgens de landelijke monumentenlijst uit 1931 werd de kerk al in 1923 afgebroken. De toren stond er toen nog."
+    short: "Of al in 1923"
+    source: monumentenlijst-1931
+    certainty: probable
+  - about: feature
+    text: "De kerk stond achter de toren. Waar de toren stond, hebben we gemeten vanaf de ingang van het kerkhof. Op de kaart van 1901 staat de kerk ongeveer 17 meter noordelijker."
+    short: "Berekende plek"
+    source: [topotijdreis, bag, commons-oude-kerktoren-hapert, luchtfoto-pdok]
+    certainty: possible

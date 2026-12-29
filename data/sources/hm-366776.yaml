@@ -1,0 +1,43 @@
+title: "Rond stenen grond korenmolen Molen van Hapert te Hapert (366776)"
+kind: "photo"
+year: "1977-05"
+publisher: "Vereniging De Hollandsche Molen (via Europeana)"
+url: "https://hetverledenvan.nl/hapert/collectie/rond-stenen-grond-korenmolen-molen-van-hapert-te-hapert-gezi-366776"
+license: "CC-BY-SA-3.0-NL"
+attribution: "Vereniging De Hollandsche Molen"
+image: "hm-366776.jpg"
+note: "Beeld is de kopie van een doorgeefsite, het origineel is niet bereikbaar. Die noemt CC BY-SA 3.0 NL. Het jaar komt uit de beschrijving van De Hollandsche Molen op die site: 'Foto mei 1977'. De licentie staat ook bij Europeana, nagekeken op 28 december 2026: https://www.europeana.eu/nl/item/2021626/AtlantisPubliek_detail_aspx_xmldescid_2366776"
+accessed: "2026-12-26"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel van deze foto wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145594.0, 375012.6]
+  margin: 7.5
+  eyeHeight: 30.67
+  bearing: 13.40
+  pitch: 7.31
+  roll: 0.33
+  size: [255, 400]
+  focalLength: 742.4
+  center: [127.4, 199.9]
+  certainty: possible
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen van de molen en met de daken van huizen op de achtergrond die er nog staan. Twee andere huizen hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [40]
+    points:
+      - { name: "raam ZW midden, boven", rd: [145609.0, 375076.63], nap: 35.52, pixel: [124.2, 240.3], error: 1, margin: 0.15 }
+      - { name: "raam ZW midden, onder", rd: [145608.9, 375076.51], nap: 34.47, pixel: [124.2, 251], error: 1, margin: 0.15 }
+      - { name: "raam W laag, boven", rd: [145607.63, 375077.74], nap: 32.39, pixel: [106.5, 275.4], error: 1.2, margin: 0.15 }
+      - { name: "raam W laag, onder", rd: [145607.49, 375077.68], nap: 31.34, pixel: [106.2, 288.6], error: 1.2, margin: 0.15 }
+      - { name: "raam ZO midden, boven", rd: [145613.17, 375076.77], nap: 35.52, pixel: [168.8, 240.5], error: 1, margin: 0.15 }
+      - { name: "raam ZO midden, onder", rd: [145613.27, 375076.66], nap: 34.47, pixel: [169.5, 251], error: 1, margin: 0.15 }
+      - { name: "9826 nok", rd: [145635.33, 375118.06], nap: 38.39, pixel: [232.2, 243.5], error: 1, margin: 0.3 }
+      - { name: "9826 goot links", rd: [145633.05, 375120.99], nap: 35.12, pixel: [211, 266], error: 1.2, margin: 0.3 }
+      - { name: "8615 nok", rd: [145615.8, 375172.32], nap: 36.68, pixel: [54, 267.5], error: 1, margin: 0.3 }
+      - { name: "4850 goot links", rd: [145618.03, 375139.38], nap: 34.77, pixel: [92, 272], error: 1.2, margin: 0.4, check: true }
+    lines:
+      - { name: "nok 4371", from: [145639.90, 375151.97, 36.66], to: [145645.06, 375155.95, 36.63], pixels: [[196, 263], [204, 264]], error: 1, margin: 0.3, check: true }

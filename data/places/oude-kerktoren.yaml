@@ -1,0 +1,101 @@
+name: "Oude kerktoren"
+kind: building
+locality: Hapert
+location:
+  description: "Aan de Kerkstraat, naast het Belhuis, aan de straatkant van de oude kerk"
+  rd: [145658.1, 375467.6]   # measured from the old churchyard gate. Always move tower, gate and viewpoint of the photo together. On the maps of 1901 and 1920: [145656, 375485]
+  margin: 20
+shape:
+  model: church-tower
+  # assumptions and certainty: docs/models.md
+  parts:
+    shaft:
+      text: "De muren aan de voorkant en rechts, met drie lijsten en met schuine steunberen (uitstekende stukken muur die de toren stevig houden) op de voorhoeken. De vorm komt van de foto, de maten zijn geschat."
+      source: commons-oude-kerktoren-hapert
+      certainty: probable
+      stringCourses: [1.33, 2.57, 3.74]
+      top: 4.65
+      upperWidth: 0.96         # width of the wall at the belfry openings. Below that the wall is straight
+      buttresses: [0.12, 0.105, 0.035, 0.01] # thickness, and per storey how far they stick out from the corner
+    blindWalls:
+      text: "De achterkant en de linkerkant zijn niet te zien op de foto. We hebben ze even breed getekend als de voorkant."
+      source: commons-oude-kerktoren-hapert
+      certainty: possible
+    front:
+      text: "De voorkant: een deur met een spitse boog, een beeld in een nis, vijf kleine bogen, een wijzerplaat en twee galmgaten, de openingen waardoor je de klok hoort. De vorm komt van de foto, de maten zijn geschat."
+      source: commons-oude-kerktoren-hapert
+      certainty: probable
+      portal: [0.44, 1.17, 0.81]         # width, top, top of the door
+      niche: [0.235, 1.59, 2.24]            # width, bottom, top
+      arches: [0.10, 0.135, 2.605, 2.93, 5]   # width, centre to centre, bottom, top, number
+      panel: [0.44, 3.06, 3.69]             # width, bottom, top
+      clockFace: [3.50, 0.175]         # height of the middle, radius
+      bellOpening: [0.17, 0.14, 3.785, 4.38]  # width, middle from the middle of the wall, bottom, top
+    spire:
+      text: "Een steile spits die onderaan breder uitloopt. Op de foto zie je hem vallen. De hoogte is geschat."
+      source: commons-oude-kerktoren-hapert
+      certainty: possible
+      height: 2.38
+      overhang: 0.05
+      foot: [0.355, 0.377]    # half width and height where the foot turns into the point
+    guessedBellOpenings:
+      text: "De galmgaten opzij en achter hebben we zelf bedacht, naar het voorbeeld van de voorkant. Ook alle kleuren zijn ons eigen idee."
+      source: commons-oude-kerktoren-hapert
+      certainty: reconstruction
+  dimensions:
+    width:
+      number: 3.8
+      unit: m
+      text: "De breedte aan de voet, geschat aan de hand van een foto. Twee mannen op die foto dienden als maat. De breedte ligt tussen 3,5 en 4,2 meter. Alle andere maten van de toren zijn van deze breedte afgeleid."
+      source: commons-oude-kerktoren-hapert
+      certainty: possible
+    facing:
+      number: 251
+      unit: deg
+      text: "De kompasrichting waar de voorkant naar kijkt. Die volgt de lengterichting van de kerk op de kaart van 1901."
+      source: topotijdreis
+      certainty: possible
+wanted: "Wie heeft een foto van de zijkant of de achterkant van de toren? En wie weet of hij echt vlak naast de ingang van het kerkhof stond?"
+claims:
+  - about: start
+    when: 1901
+    text: "De kerk kreeg een toren, mede betaald uit het fonds voor de verering van de heilige Donatus. Bij hem zochten mensen bescherming tegen de bliksem."
+    heading: "De kerk krijgt een toren"
+    short: "Kerktoren gebouwd"
+    photo: commons-oude-kerktoren-hapert
+    source: [krant-1901-07-21-kerktoren, wiki-hapert-plaats]
+    certainty: probable
+  - about: feature
+    when: 1900
+    text: "De gemeenteraad gaf duizend gulden voor de bouw van de toren. Het kerkbestuur had om drieduizend gevraagd."
+    short: "Geld voor de toren"
+    source: krant-1900-09-24-kerktoren
+    certainty: probable
+  - about: end
+    when: 1956
+    text: "De toren was slecht onderhouden en werd gesloopt. Op de foto valt de spits naar beneden."
+    heading: "De oude kerktoren valt"
+    short: "Kerktoren gesloopt"
+    photo: commons-oude-kerktoren-hapert
+    source: [commons-oude-kerktoren-hapert, wiki-hapert-plaats, wiki-belhuis]
+    certainty: probable
+  - about: shape
+    text: "Het was een bakstenen toren met een spitse kap en een wijzerplaat. Boven de deur stond een beeld in een nis."
+    short: "Bakstenen toren"
+    source: commons-oude-kerktoren-hapert
+    certainty: certain
+  - about: feature
+    text: "Boven op de spits stond een stang met een bol. Een krant uit 1901 noemt ook een kruis, maar dat is op de foto niet goed te zien. In 3D laten we ze weg."
+    short: "Stang en kruis"
+    source: [commons-oude-kerktoren-hapert, krant-1901-07-21-kerktoren]
+    certainty: probable
+  - about: feature
+    text: "Op de sloopfoto staat de toren rechts van de kerkhofpoort. We nemen aan dat die poort bij de ingang van nu stond, en hebben de toren vanaf daar gemeten. Daarna hebben we ze samen 3,5 meter naar het oosten geschoven. Anders zou een huis uit 1928 de poort verbergen, en op de foto is die goed te zien. Op de kaarten van 1901 en 1920 staat de toren ongeveer 17 meter noordelijker."
+    short: "Berekende plek"
+    source: [commons-oude-kerktoren-hapert, luchtfoto-pdok, topotijdreis, bag]
+    certainty: possible
+  - about: feature
+    text: "In de toren hing een klok uit 1746. De Duitsers eisten die in 1943 op. In 1948 kwamen er twee nieuwe klokken, Severinus en Donatus. Die hangen nu in de klokkenstoel van de huidige kerk."
+    short: "Klok uit 1746"
+    source: [monumentenlijst-1931, wiki-hapert-plaats]
+    certainty: probable

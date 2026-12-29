@@ -1,0 +1,49 @@
+title: "overzicht, 160.298"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1974
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/a95c5b7d-10a3-8cb6-3126-a62e684b8059/media/76fbcb4a-72b4-3dcc-523e-c6ebe8449052"
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 160.298"
+image: "rce-160-298.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Overzicht_-_Hapert_-_20100466_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - what: tramstation-de-zwaan
+    text: "In het archief heet deze plek Provincialeweg 57. Op de foto staat De Zwaan, nu Oude Provincialeweg 83. Dat zien we aan het straatnaambord, waarop Lindenstraat staat, en aan de ramen, die nog hetzelfde zijn"
+    certainty: certain
+viewpoint:
+  rd: [145132.4, 375873.2]
+  margin: 17.4
+  eyeHeight: 28.83
+  bearing: 218.99
+  pitch: 0.37
+  roll: -0.34
+  size: [1580, 1600]
+  focalLength: 1624.5
+  center: [789.6, 800.2]
+  certainty: possible
+  text: "In het 3D-model ontbreekt de schoorsteen."
+  provenance: "We hebben deze plek berekend met de ramen en de hoeken van café De Zwaan. Waar de ramen precies zitten, hebben we afgeleid uit twee foto's uit 2021. Een hoek van het huis aan de Lindenstraat, links op de foto, hebben we niet gebruikt voor de berekening, maar om die te controleren. Die hoek komt op de goede plaats in de foto uit. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond was. Vooral de afstand tot het café is onzeker."
+  evidence:
+    subject: [145118, 375848]
+    distances: [10, 45]
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "voor raam 1 links, middenkalf", rd: [145116.82, 375852.75], nap: 30.45, pixel: [738.8, 712], error: 3, margin: 0.3 }
+      - { name: "voor raam 1 rechts, middenkalf", rd: [145114.92, 375852.14], nap: 30.46, pixel: [807.8, 713], error: 3, margin: 0.3 }
+      - { name: "voor raam 1 boog top", rd: [145115.90, 375852.45], nap: 31.08, pixel: [773, 669], error: 3, margin: 0.3 }
+      - { name: "voor raam 2 links, middenkalf", rd: [145114.18, 375851.89], nap: 30.46, pixel: [833, 719], error: 3, margin: 0.3 }
+      - { name: "voor raam 3 links, middenkalf", rd: [145109.97, 375850.53], nap: 30.45, pixel: [955.7, 731], error: 4, margin: 0.3 }
+      - { name: "zij boograam links, middenkalf", rd: [145118.49, 375849.47], nap: 30.46, pixel: [538, 712.5], error: 5, margin: 0.3 }
+      - { name: "zij boograam rechts, middenkalf", rd: [145118.06, 375851.23], nap: 30.39, pixel: [623, 712.5], error: 3, margin: 0.3 }
+      - { name: "zij boograam top", rd: [145118.28, 375850.32], nap: 31.08, pixel: [578, 672], error: 5, margin: 0.3 }
+      - { name: "zij klein raam links, bovenhoek links", rd: [145119.84, 375843.86], nap: 30.83, pixel: [328, 701], error: 3, margin: 0.4 }
+      - { name: "zij klein raam links, bovenhoek rechts", rd: [145119.64, 375844.69], nap: 30.83, pixel: [365.6, 701], error: 3, margin: 0.4 }
+      - { name: "zij klein raam rechts, bovenhoek links", rd: [145119.33, 375845.97], nap: 30.83, pixel: [401, 696], error: 3, margin: 0.4 }
+      - { name: "zij klein raam rechts, bovenhoek rechts", rd: [145119.15, 375846.74], nap: 30.83, pixel: [441, 695], error: 3, margin: 0.4 }
+    lines:
+      - { name: "muurhoek voor-oost", from: [145117.63, 375853.01, 27.61], to: [145117.63, 375853.01, 32.58], pixels: [[715, 860], [718, 600]], error: 6, margin: 0.25 }
+      - { name: "muurhoek voor-west (nr 85, achter de bomen)", from: [145090.19, 375844.13, 27.61], to: [145090.19, 375844.13, 32.57], pixels: [[1270.5, 750], [1269.5, 825]], error: 4, margin: 0.3 }
+      - { name: "muurhoek Lindenstraat 2", from: [145122.18, 375840.60, 27.80], to: [145122.18, 375840.60, 31.67], pixels: [[154.5, 690], [153.5, 830]], error: 3, margin: 0.3, check: true }

@@ -1,0 +1,57 @@
+title: "Kerkeneind-Hapert"
+kind: "photo"
+creator: "Kempenmen"
+publisher: "Wikimedia Commons"
+yearEstimate:
+  year: 1945
+  earliest: 1937
+  latest: 1954
+  text: "De tramrails zijn weg, dus de foto is waarschijnlijk van na 1937. De kerk staat er nog, en die is in 1950 of 1954 gesloopt."
+url: "https://commons.wikimedia.org/wiki/File:Kerkeneind-Hapert.jpg"
+license: "unknown"
+attribution: "Geplaatst door Kempenmen op Wikimedia Commons"
+image: "commons-kerkeneind-hapert.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Commons geeft als jaar 2018, waarschijnlijk het jaar van uploaden. Het is dezelfde foto als RCE 39.670, en de Rijksdienst voor het Cultureel Erfgoed vermeldt daarbij \"Copyright\"."
+accessed: "2026-12-26"
+shows:
+  - what: protestantse-kerk
+    text: "In het archief van de Rijksdienst voor het Cultureel Erfgoed staat bij dezelfde foto: de Protestantse kerk"
+    certainty: probable
+viewpoint:
+  rd: [145316.5, 375806.6]
+  margin: 15.7
+  eyeHeight: 29.36
+  bearing: 296.07
+  pitch: 5.55
+  roll: 1.86
+  size: [1280, 894]
+  focalLength: 1447.0
+  center: [545.9, 452.4]
+  certainty: possible
+  text: "Het witte huis links van de kerk is het latere restaurant Poort van Brabant. De bomen, de haag en de boerderij rechts staan niet in het 3D-model."
+  provenance: "We hebben deze plek berekend met de kerk en twee panden die er nog staan: Oude Provincialeweg 82, het latere restaurant Poort van Brabant, en Oude Provincialeweg 71. De serre van nummer 82 hebben we niet meegerekend, maar die ligt in het 3D-model wel op dezelfde plek als op de foto. De rechterkant van het dak van nummer 82 komt minder goed overeen met de foto. De plek van de fotograaf kan ongeveer 16 meter afwijken en die van de kerk ongeveer 6 meter. We hebben deze foto ook gebruikt om te bepalen waar de kerk stond."
+  evidence:
+    subject: [145277, 375843]
+    distances: [20, 40, 70]
+    subjectMargin: 6
+    points:
+      - { name: "lijst toren links", rd: [145276.46, 375841.13], nap: 37.78, pixel: [919.5, 341], error: 1.5, margin: 0.15 }
+      - { name: "lijst toren rechts", rd: [145276.9, 375842.77], nap: 37.78, pixel: [960, 338], error: 1.5, margin: 0.15 }
+      - { name: "top helm", rd: [145276.68, 375841.95], nap: 39.16, pixel: [937.5, 301], error: 2, margin: 0.15 }
+      - { name: "toren open onder links", rd: [145276.52, 375841.35], nap: 36.86, pixel: [922, 372], error: 2.5, margin: 0.15 }
+      - { name: "toren open onder rechts", rd: [145276.84, 375842.55], nap: 36.86, pixel: [958.5, 370], error: 2.5, margin: 0.15 }
+      - { name: "nok achter", rd: [145277.96, 375846.16], nap: 36.76, pixel: [1064, 373], error: 2.5, margin: 0.15 }
+      - { name: "PvB goothoek zuidwest", rd: [145232.94, 375846.27], nap: 34.52, pixel: [525, 511], error: 2.5, margin: 0.35 }
+      - { name: "PvB goothoek zuidoost", rd: [145247.2, 375841.95], nap: 34.5, pixel: [578, 499], error: 4, margin: 0.35 }
+      - { name: "71 voet schoorsteen", rd: [145253.9, 375812.24], nap: 36.28, pixel: [11, 448], error: 4, margin: 0.4 }
+    lines:
+      - { name: "PvB muurhoek zuidwest", from: [145232.94, 375846.27, 30.5], to: [145232.94, 375846.27, 34.3], pixels: [[529.5, 520], [529.5, 550]], error: 2, margin: 0.3 }
+      - { name: "PvB hoekkeper zuidoost", from: [145247.2, 375841.95, 34.5], to: [145244.13, 375848.11, 38.99], pixels: [[603, 468], [614, 457], [626, 445], [638, 433]], error: 2.5, margin: 0.35 }
+      - { name: "PvB hoekkeper zuidwest", from: [145232.94, 375846.27, 34.52], to: [145239.23, 375849.58, 38.99], pixels: [[540, 497], [555, 484]], error: 3, margin: 0.35 }
+      - { name: "71 nok", from: [145254.59, 375812.03, 36.28], to: [145226.64, 375820.58, 36.21], pixels: [[14, 449.5], [24, 456]], error: 3, margin: 0.3 }
+      - { name: "PvB hoekkeper noordoost", from: [145250.23, 375851.54, 34.55], to: [145244.13, 375848.11, 38.99], pixels: [[729, 456], [747, 467], [774, 493]], error: 6, margin: 0.35, check: true }
+      - { name: "nok", from: [145276.68, 375841.95, 36.76], to: [145277.96, 375846.16, 36.76], pixels: [[975, 375.5], [1010, 374.5], [1045, 373.5]], error: 2, margin: 0.15 }
+      - { name: "toren stijl links", from: [145276.52, 375841.35, 36.86], to: [145276.52, 375841.35, 37.66], pixels: [[922.3, 348], [922.8, 366]], error: 1.5, margin: 0.15 }
+      - { name: "toren stijl rechts", from: [145276.84, 375842.55, 36.86], to: [145276.84, 375842.55, 37.66], pixels: [[957, 346], [958.5, 366]], error: 1.5, margin: 0.15 }
+      - { name: "schuine rand voorkant oost", from: [145278.54, 375837.77, 33.81], to: [145276.55, 375841.54, 36.76], pixels: [[919, 385], [910, 406], [900, 421], [890, 438]], error: 3, margin: 0.15 }
+      - { name: "schuine rand voorkant west", from: [145272.8, 375839.53, 33.81], to: [145276.55, 375841.54, 36.76], pixels: [[916, 384], [902, 398], [887, 414]], error: 3, margin: 0.15 }
