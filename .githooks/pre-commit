@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stops a commit that holds something the repository check refuses.
+set -e
+node scripts/check-repo.mjs
+# The repository check reads the disk, so also refuse a staged binary file that is gone or changed there
+if git diff --cached --numstat --diff-filter=d -- . ':!public' ':!docs/viewer.jpg' | grep "^-"; then echo "commit refused: binary file outside public/" >&2; exit 1; fi

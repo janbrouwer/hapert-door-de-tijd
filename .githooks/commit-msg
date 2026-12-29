@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuses a commit message (or a pull request title and body) with AI attribution, dashes or a bad first line.
+# Every line counts: a "#" line or a scissors line can still end up in the commit.
+message=$(tr -d "\r" < "$1")
+first=$(printf "%s\n" "$message" | sed -n "/[^[:space:]]/{p;q;}")
+# Characters, not bytes: dash on CI counts bytes, so UTF-8 continuation bytes are dropped first
+length=$(printf "%s" "$first" | LC_ALL=C tr -d "\200-\277" | wc -c)
+refuse() { echo "commit message refused: $1" >&2; exit 1; }
+printf "%s" "$message" | grep -qi "co-authored-by" && refuse "no co-author line"
+printf "%s" "$message" | grep -q "Generated with" && refuse "no generated-with footer"
+printf "%s" "$message" | grep -qF -e "$(printf "\342\200\223")" -e "$(printf "\342\200\224")" && refuse "no em or en dash"
+[ "$length" -gt 100 ] && refuse "first line over 100 characters"
+case $first in *.) refuse "first line ends in a full stop" ;; esac
+exit 0

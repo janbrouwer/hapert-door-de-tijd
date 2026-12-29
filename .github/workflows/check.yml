@@ -1,0 +1,43 @@
+# Checks tests and repository rules on every pull request, on main and before a deploy.
+name: Check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn test
+      - run: node scripts/check-repo.mjs
+
+  pr-message:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Title and body together are the squash commit message
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf "%s\n\n%s\n" "$TITLE" "$BODY" > "$RUNNER_TEMP/message"
+          .githooks/commit-msg "$RUNNER_TEMP/message"
+
+  ci-ok:
+    needs: [check, pr-message]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CHECK: ${{ needs.check.result }}
+          MESSAGE: ${{ needs.pr-message.result }}
+        run: test "$CHECK" = success && { test "$MESSAGE" = success || test "$MESSAGE" = skipped; }
