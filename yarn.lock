@@ -270,7 +270,7 @@ __metadata:
   resolution: "hapert-door-de-tijd@workspace:."
   dependencies:
     3d-tiles-renderer: "npm:0.5.5"
-    three: "npm:0.186.1"
+    three: "npm:0.188.0"
     vite: "npm:8.4.6"
     yaml: "npm:2.9.1"
   languageName: unknown
@@ -602,10 +602,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"three@npm:0.186.1":
-  version: 0.186.1
-  resolution: "three@npm:0.186.1"
-  checksum: 10c0/8c8ed2d421da7cb4459bf3ad2961770d35173ef80885a594cb22fb44d275a9ba534b7ae92e93c99f50691b67febb913363ec5b64105fb7647289771d2bd32bc8
+"three@npm:0.188.0":
+  version: 0.188.0
+  resolution: "three@npm:0.188.0"
+  checksum: 10c0/a0ef2e7eb06e086d131eb6ba0a4e18f88c4dca6edb2f8a5ffeb599b5905af8ba40a13d0697fba830476adc62347545c5c763369400fc84563710a56f5fffb77a
   languageName: node
   linkType: hard
 
