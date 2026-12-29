@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a push when the repository check fails.
+set -e
+node scripts/check-repo.mjs
