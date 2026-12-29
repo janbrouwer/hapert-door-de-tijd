@@ -1,0 +1,34 @@
+# Moments from before the cadastre. Rule: a moment may only be listed
+# if something visibly changes and there is a source for it.
+# `landscape` sets how the reconstruction is drawn without GeoTOP: `river`, `sand`, `open` or `fields`.
+# With GeoTOP the ground gets the colour of the top layer of that time.
+- year: -800000
+  title: "Grote rivieren"
+  text: "De Rijn stroomt door de Centrale Slenk en laat daar zand en grind achter. Het jaartal geeft alleen ongeveer de tijd aan."
+  landscape: river
+  source: bodemkaart-50-51
+- year: -10000
+  title: "Einde van de ijstijd"
+  text: "De wind heeft zand gelegd over wat de rivieren hier hadden achtergelaten. Dat zand heet dekzand."
+  landscape: sand
+  source: arc-2010-212
+- year: -1510
+  title: "Bronstijd"
+  landscape: open
+  source: raap-2480
+  place: erven-de-pan
+- year: 150
+  title: "Romeinse tijd"
+  landscape: open
+  source: rijksmonument-45708
+  place: romeinse-bewoning
+- year: 710
+  title: "Eerste vermelding"
+  landscape: fields
+  source: obnb-710
+  place: hapert
+- year: 1100
+  title: "Nieuw boerenland"
+  landscape: fields
+  source: raap-2480
+  place: erven-de-pan

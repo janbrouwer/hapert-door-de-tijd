@@ -1,0 +1,45 @@
+title: "achtergevel, 166.598"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1975
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/3308a75e-bf5f-a391-f835-08c814c69822/media/3444b8df-e540-a807-5f01-a05ff9c68bb0"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Achtergevel_-_Hapert_-_20100457_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 166.598"
+image: "rce-166-598.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Achtergevel_-_Hapert_-_20100457_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - what: "belhuis"
+    text: "In de titel van deze foto in het archief wordt dit gebouw genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145716.7, 375467.7]
+  margin: 8.8
+  eyeHeight: 29.52
+  bearing: 247.29
+  pitch: 0.34
+  roll: 0.26
+  size: [3052, 3081]
+  focalLength: 2890.5
+  center: [1530.1, 1538.1]
+  certainty: possible
+  text: "In het 3D-model ontbreken het torentje met het klokje, de schoorstenen en het puntgeveltje boven het hoge raam."
+  provenance: "We hebben deze plek berekend met de goten, de schuine dakranden en de hoeken van het Belhuis en de twee zijgebouwen, die er nog staan. De nok van het middelste dak hebben we niet meegerekend, maar gebruikt als controle. Ook die past op de foto, maar dat zegt minder, omdat die nok bij hetzelfde huis hoort. Er staat geen ander gebouw op de foto waarmee we de plek kunnen controleren. Vooral hoe ver de fotograaf van het huis stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond was, omdat fotografen een camera voor vierkante foto's vroeger vaak voor hun buik hielden."
+  evidence:
+    subject: [145693, 375458]
+    distances: [20, 45]
+    eyeAboveGround: [1.1, 0.3]
+    lines:
+      - { name: "schuine dakrand rechter zijgebouw, links", from: [145696.79, 375468.33, 36.32], to: [145697.66, 375466.22, 34.38], pixels: [[2710, 552], [2790, 477]], error: 6, margin: 0.3 }
+      - { name: "schuine dakrand rechter zijgebouw, rechts", from: [145696.79, 375468.33, 36.32], to: [145695.85, 375470.62, 34.2], pixels: [[2854, 476], [3041, 641]], error: 6, margin: 0.3 }
+      - { name: "schuine dakrand linker zijgebouw", from: [145703.2, 375452.76, 36.41], to: [145702.25, 375455.06, 34.15], pixels: [[294, 572], [544, 797]], error: 6, margin: 0.3 }
+      - { name: "goot zijkant linker zijgebouw", from: [145702.25, 375455.06, 34.15], to: [145698.18, 375453.38, 34.17], pixels: [[601, 873], [798, 1002]], error: 5, margin: 0.3 }
+      - { name: "goot zijkant rechter zijgebouw", from: [145697.43, 375465.83, 34.15], to: [145691.21, 375463.26, 34.15], pixels: [[2394, 873], [2322, 925]], error: 6, margin: 0.3 }
+      - { name: "muurhoek rechter zijgebouw", from: [145697.43, 375465.83, 29.5], to: [145697.43, 375465.83, 33.5], pixels: [[2422, 1260], [2426, 1500]], error: 4, margin: 0.3 }
+      - { name: "muurhoek linker zijgebouw", from: [145702.25, 375455.06, 29.5], to: [145702.25, 375455.06, 33.5], pixels: [[563, 1215], [564, 1500]], error: 4, margin: 0.3 }
+      - { name: "goot hoofdhuis links", from: [145695.29, 375451.81, 36.05], to: [145690.88, 375463.12, 36.09], pixels: [[830, 825], [1200, 821]], error: 4, margin: 0.3 }
+      - { name: "goot hoofdhuis rechts", from: [145695.29, 375451.81, 36.05], to: [145690.88, 375463.12, 36.09], pixels: [[1720, 822], [2080, 822]], error: 4, margin: 0.3 }
+      - { name: "nok hoofdhuis", from: [145689.94, 375449.67, 39.8], to: [145685.25, 375461.1, 39.84], pixels: [[1070, 611], [1330, 613]], error: 4, margin: 0.3, check: true }

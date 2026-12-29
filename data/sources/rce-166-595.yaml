@@ -1,0 +1,43 @@
+title: "voormalige pastorie \"Het Belhuis\", overzicht, 166.595"
+kind: "photo"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1975
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/49d193c7-51a2-244b-3f50-eb9f418efc27/media/5231784f-86f7-9272-9afa-4ff9726c38be"
+license: "CC-BY-SA-3.0"
+attribution: "Rijksdienst voor het Cultureel Erfgoed, 166.595"
+image: "rce-166-595.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Alleen het voorbeeld van de recordpagina (640x480)."
+accessed: "2026-12-26"
+shows:
+  - what: "belhuis"
+    text: "In de titel van deze foto in het archief wordt dit gebouw genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145641.6, 375440.4]
+  margin: 9.7
+  eyeHeight: 29.91
+  bearing: 75.60
+  pitch: 0.69
+  roll: -0.28
+  size: [479, 480]
+  focalLength: 444.9
+  center: [241.2, 239.4]
+  certainty: possible
+  text: "In het 3D-model ontbreken het torentje met het klokje en de schoorstenen."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het Belhuis, met het bijgebouw links en met de daken van twee huizen aan de Wilhelminastraat op de achtergrond. Het dak van een huis aan de Kerkstraat, helemaal rechts op de foto, hebben we niet meegerekend, maar gebruikt als controle. Eerst paste dat dak niet op de foto, omdat we de verkeerde rand hadden gebruikt. Met de juiste rand klopte het wel. Omdat we de controle zelf hebben moeten verbeteren, is de plek niet helemaal zeker. Vooral hoe ver de fotograaf van het Belhuis stond, is onzeker. We gaan ervan uit dat de camera vrij laag was, omdat fotografen een camera voor vierkante foto's vroeger vaak voor hun buik hielden. Volgens de berekening was dat ongeveer 1,3 meter boven de grond."
+  evidence:
+    subject: [145684, 375453]
+    distances: [30]
+    eyeAboveGround: [1.2, 0.35]
+    points:
+      - { name: "topje voorgevel boven de deur", rd: [145682.12, 375453.23], nap: 37.17, pixel: [217, 171], error: 2, margin: 0.4 }
+      - { name: "punt zijbouw", rd: [145687.08, 375464.38], nap: 36.37, pixel: [137.5, 184.5], error: 1.5, margin: 0.35 }
+      - { name: "nokeinde Wilhelminastraat 11", rd: [145741.45, 375444.9], nap: 36.36, pixel: [336, 215.2], error: 1.5, margin: 0.4 }
+      - { name: "nokeinde Wilhelminastraat 9", rd: [145744.15, 375440.61], nap: 36.61, pixel: [353, 215.5], error: 1.5, margin: 0.4 }
+    lines:
+      - { name: "schuine dakrand zijbouw links", from: [145687.08, 375464.38, 36.37], to: [145686.16, 375466.64, 34.28], pixels: [[135, 186.5], [125, 195.5]], error: 1.5, margin: 0.35 }
+      - { name: "nok voorhuis", from: [145685.25, 375461.10, 39.84], to: [145689.94, 375449.67, 39.80], pixels: [[168, 152.5], [252, 154.5]], error: 1.5, margin: 0.3 }
+      - { name: "goot voorgevel", from: [145679.81, 375458.86, 34.65], to: [145684.50, 375447.44, 34.61], pixels: [[156, 196], [278, 198]], error: 2, margin: 0.3 }
+      - { name: "hoek voorgevel links", from: [145679.81, 375458.86, 28.48], to: [145679.81, 375458.86, 34.65], pixels: [[151.5, 205], [151.5, 238]], error: 1.5, margin: 0.25 }
+      - { name: "hoek voorgevel rechts", from: [145684.50, 375447.44, 28.48], to: [145684.50, 375447.44, 34.61], pixels: [[281.5, 205], [281.5, 243]], error: 1.5, margin: 0.25 }
+      - { name: "schuine dakrand Kerkstraat 35", from: [145684.16, 375431.78, 32.45], to: [145682.39, 375427.60, 35.68], pixels: [[453, 217.5], [478, 201.5]], error: 2, margin: 0.35, check: true }

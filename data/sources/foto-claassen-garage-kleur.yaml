@@ -1,0 +1,44 @@
+title: "Garage Van de Ven, met rechts sigarenfabriek Claassen, in kleur"
+kind: "photo"
+creator: "Onbekend"
+yearEstimate:
+  year: 1965
+  earliest: 1961
+  latest: 1969
+  text: "De garage is volgens een reactie geopend op 1 september 1961. Wie de foto plaatste, denkt vanwege de auto's dat hij uit de jaren zestig is."
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-garage-kleur.jpg"
+note: "De lange vleugel heeft al drie verdiepingen en een plat dak."
+accessed: "2026-12-28"
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Rechts van de garage staat de fabriek"
+    certainty: probable
+viewpoint:
+  rd: [145084.0, 375914.4]
+  margin: 26.7
+  eyeHeight: 29.32
+  bearing: 125.43
+  pitch: 1.71
+  roll: 0.89
+  size: [782, 604]
+  focalLength: 1182.6
+  center: [390.8, 302.0]
+  certainty: possible
+  text: "Vooraan zie je de weg, links garage Van de Ven en rechts de sigarenfabriek met drie verdiepingen. De foto is ingekleurd."
+  provenance: "We hebben deze plek berekend met de hoeken van het dak van de garagetoren, die er nog staat, en met de voorgevel en de dakrand van de fabriek uit ons 3D-model. Naast de garage en de fabriek was er geen gebouw waarmee we de uitkomst konden controleren. Vooral de afstand is onzeker."
+  evidence:
+    subject: [145155, 375862]
+    distances: [30, 150]
+    subjectMargin: 3
+    points:
+      - { name: "dakhoek toren noordwest", rd: [145146.56, 375881.73], nap: 37.39, pixel: [225, 205], error: 3, margin: 0.3 }
+      - { name: "dakhoek toren zuidwest", rd: [145144.57, 375874.95], nap: 37.38, pixel: [342, 206], error: 3, margin: 0.3 }
+      - { name: "dakhoek toren noordoost", rd: [145153.02, 375879.89], nap: 37.39, pixel: [205, 217], error: 4, margin: 0.5 }
+      - { name: "top van de voorgevel van de voorbouw", rd: [145187.77, 375837.95], nap: 38.30, pixel: [408, 249], error: 3, margin: 1.5 }
+      - { name: "hoek voorgevel voorbouw links", rd: [145193.64, 375836.47], nap: 37.00, pixel: [390, 265], error: 3, margin: 1.5 }
+      - { name: "hoek voorgevel voorbouw rechts", rd: [145181.91, 375839.44], nap: 37.00, pixel: [432, 259], error: 4, margin: 1.5, check: true }
+    lines:
+      - { name: "dakrand van de vleugel", from: [145179.35, 375837.09, 37.9], to: [145155.12, 375843.23, 37.9], pixels: [[455, 257], [560, 235]], error: 3, margin: 1.0 }

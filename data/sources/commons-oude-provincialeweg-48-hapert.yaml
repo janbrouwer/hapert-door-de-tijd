@@ -1,0 +1,46 @@
+title: "Oude Provincialeweg 48, Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Oude_Provincialeweg_48,_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-oude-provincialeweg-48-hapert.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Het jaar is de opnamedatum in de cameragegevens (EXIF DateTimeOriginal) van het bestand op Wikimedia Commons."
+accessed: "2026-12-26"
+shows:
+  - location: { description: "Oude Provincialeweg 48, Hapert" }
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: probable
+  - what: "1728100000002872"
+    text: "De hoeken en het dak van dit huis komen overeen met de foto. Het adres is nu Claassenpark 33"
+    certainty: certain
+viewpoint:
+  rd: [145545.4, 375816.7]
+  margin: 3.6
+  eyeHeight: 29.62
+  bearing: 342.68
+  pitch: 8.75
+  roll: -1.03
+  size: [1280, 853]
+  focalLength: 1581.5
+  center: [643.3, 427.3]
+  certainty: probable
+  text: "In het 3D-model ontbreken de schoorsteen en de dakkapel aan de rechterkant. De aanbouw links is in het model hoger dan op de foto."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het huis en met het huis rechts ervan. Hoe ver de fotograaf had ingezoomd, heeft de camera zelf bij de foto opgeslagen. Het dak van het witte huis links hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145539, 375842]
+    distances: [12, 35]
+    focalLength: [1580, 47]
+    points:
+      - { name: "top voorste dakschild", rd: [145539.45, 375843.9], nap: 40.82, pixel: [789, 62], error: 5, margin: 0.4 }
+      - { name: "goothoek voor-west", rd: [145534.7, 375840.3], nap: 34.7, pixel: [454, 343], error: 5, margin: 0.4 }
+      - { name: "goothoek voor-oost", rd: [145543.4, 375839.8], nap: 34.95, pixel: [974, 318], error: 5, margin: 0.4 }
+      - { name: "dakhoek rechterhuis, goot west", rd: [145545.8, 375841.6], nap: 32.2, pixel: [1148, 508], error: 5, margin: 0.4 }
+      - { name: "nokpunt rechterhuis west", rd: [145545.4, 375844.9], nap: 36.5, pixel: [1133, 282], error: 6, margin: 0.4 }
+    lines:
+      - { name: "nok wit huis links", from: [145519.3, 375847.8, 36.4], to: [145522.1, 375847.9, 36.36], pixels: [[5, 390], [95, 387]], error: 4, margin: 0.4, check: true }
+      - { name: "hoek voor-west", from: [145534.65, 375840.2, 28.5], to: [145534.65, 375840.2, 34.6], pixels: [[440.5, 420], [437.5, 690]], error: 3, margin: 0.2 }
+      - { name: "hoek voor-oost", from: [145543.6, 375839.65, 28.5], to: [145543.6, 375839.65, 34.5], pixels: [[1005, 420], [1003.5, 640]], error: 3, margin: 0.2 }
+      - { name: "muurhoek rechterhuis", from: [145545.8, 375841.6, 28.2], to: [145545.8, 375841.6, 32.2], pixels: [[1164, 540], [1166, 640]], error: 4, margin: 0.3 }

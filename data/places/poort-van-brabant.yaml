@@ -1,0 +1,39 @@
+name: "Poort van Brabant"
+kind: building
+icon: gate
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 82"
+bag: "1728100000000794"
+mapOnly: true
+extension: { from: 2011, line: [[145249.6, 375840], [145251.9, 375865]] }  # right of the line, from the first to the second point: the wing
+wanted: "Wie weet wanneer dit pand is gebouwd of vergroot? En wie heeft er nog een oude foto van?"
+claims:
+  - about: use
+    text: "In dit pand zat restaurant Poort van Brabant."
+    short: "Restaurant"
+    source: wiki-hervormde-kerk-hapert
+    certainty: probable
+  - about: change
+    when: { latest: 2011 }
+    text: "De vleugel aan de oostkant staat wel op de kaart van 2011, maar nog niet op die van 2009. De Protestantse kerk, die in 1954 is gesloopt, stond iets verder naar het oosten."
+    short: "Vleugel erbij"
+    source: [topotijdreis, hesperdum-haperts-kerkje, minuutplan-hapert-c03, commons-kerkeneind-hapert]
+    certainty: probable
+  - about: change
+    when: { latest: 1972 }
+    text: "Op de kaart van 1971 staan hier nog twee kleine gebouwen. Op de kaart van 1972 staat er één groot gebouw, dat lijkt op het pand van nu. Het huis aan de weg, dat nu bij het pand hoort, stond er al rond 1945."
+    short: "Eén groot gebouw"
+    source: [topotijdreis, commons-kerkeneind-hapert]
+    certainty: probable
+  - about: shape
+    text: "Op een foto van rond 1945 zie je dat het huis toen al een bovenverdieping had, en een serre aan de straatkant. Het deel dat je op de foto ziet, heeft nog steeds dezelfde vorm."
+    short: "Zelfde vorm als nu"
+    source: commons-kerkeneind-hapert
+    certainty: probable
+  - about: use
+    when: 2020
+    text: "Het restaurant is in 2020 gestopt. Nu zit er een cateringbedrijf en worden er feesten en bijeenkomsten gehouden."
+    short: "Restaurant gestopt"
+    source: henrcatering-poort-van-brabant
+    certainty: probable

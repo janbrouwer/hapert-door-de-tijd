@@ -1,0 +1,14 @@
+name: "Woonhuis"
+kind: building
+partOf: medisch-centrum
+locality: Hapert
+mapOnly: true
+location:
+  description: "Lindenstraat 1"
+bag: "1728100000003661"
+claims:
+  - about: shape
+    text: "Het woonhuis achter de praktijken hoort bij hetzelfde ontwerp. Net als het medisch centrum heeft het opvallend lage ramen."
+    short: "Huis met lage ramen"
+    source: architectuurgids-medisch-centrum
+    certainty: probable

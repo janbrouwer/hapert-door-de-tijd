@@ -1,4 +1,4 @@
-# Checks tests and repository rules on every pull request, on main and before a deploy.
+# Checks data, tests, build and repository rules on every pull request, on main and before a deploy.
 name: Check
 on:
   pull_request:
@@ -16,8 +16,12 @@ jobs:
           node-version-file: .node-version
       - run: corepack enable
       - run: yarn install --immutable
+      - run: yarn check
       - run: yarn test
+      - run: yarn build
       - run: node scripts/check-repo.mjs
+      # The build does not notice a missing file: without the landscape files the site shows the made-up demo landscape
+      - run: ls dist/data.json dist/landscape/meta.json dist/subsurface/meta.json
 
   pr-message:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'

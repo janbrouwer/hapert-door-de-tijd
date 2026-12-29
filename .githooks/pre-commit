@@ -1,6 +1,19 @@
 #!/bin/sh
-# Stops a commit that holds something the repository check refuses.
+# Stops a commit that holds something the repository check or the data check refuses.
 set -e
+git diff --quiet -- data public SOURCES.md || { echo "commit refused: data/, public/ or SOURCES.md differs from what is staged; stage or restore it first" >&2; exit 1; }
+# The data check reads the disk, so also refuse a file there that is not staged
+untracked=$(git ls-files --others --exclude-standard -- data public)
+[ -z "$untracked" ] || { echo "commit refused: data/ or public/ holds files that are not staged; stage or remove them first:" >&2; echo "$untracked" >&2; exit 1; }
 node scripts/check-repo.mjs
 # The repository check reads the disk, so also refuse a staged binary file that is gone or changed there
 if git diff --cached --numstat --diff-filter=d -- . ':!public' ':!docs/viewer.jpg' | grep "^-"; then echo "commit refused: binary file outside public/" >&2; exit 1; fi
+# The data check needs the packages, which a checkout without yarn install lacks
+if [ -d node_modules/yaml ]; then
+  node scripts/data.mjs --check
+elif git diff --cached --quiet -- data public; then
+  echo "data check skipped: run yarn install first" >&2
+else
+  echo "commit refused: data/ or public/ changed and the data check needs yarn install first" >&2
+  exit 1
+fi

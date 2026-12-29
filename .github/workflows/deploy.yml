@@ -1,6 +1,8 @@
 # Publishes the site to GitHub Pages, after the same checks as a pull request.
 name: Deploy
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn build
+      # The build does not notice a missing file: without the landscape files the site shows the made-up demo landscape
+      - run: ls dist/data.json dist/landscape/meta.json dist/subsurface/meta.json
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

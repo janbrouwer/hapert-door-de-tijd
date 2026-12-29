@@ -1,0 +1,22 @@
+name: "Het bouwland van Dalem"
+short: "Bouwland van Dalem"
+kind: area
+locality: Dalem
+location:
+  description: "Bolle akkers tussen Dalem en Hapert. De grens is niet precies bekend."
+  rd: [146000, 374300]
+  margin: 350
+wanted: "Wanneer is de nieuwe weg tussen Hapert en Dalem aangelegd? Tot waar liep het bouwland van Dalem precies?"
+claims:
+  - about: change
+    when: { earliest: 1901, latest: 2000 }
+    text: "Het bouwland is opnieuw ingedeeld. Er kwam ook een nieuwe verbindingsweg tussen Hapert en Dalem."
+    short: "Akkers heringedeeld"
+    source: memo-dalem-2-4
+    certainty: probable
+  - about: feature
+    when: 1929
+    text: "In 1929 was dit de nieuwste topografische kaart. Daarop staat de naam Bouwland van Dalem."
+    short: "Naam op de kaart"
+    source: topotijdreis
+    certainty: certain

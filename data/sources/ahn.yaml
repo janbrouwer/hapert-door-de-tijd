@@ -1,0 +1,7 @@
+title: "Actueel Hoogtebestand Nederland (AHN)"
+kind: "dataset"
+creator: "Rijkswaterstaat, waterschappen en provincies"
+url: "https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&request=GetCapabilities"
+license: "CC0-1.0"
+attribution: "AHN"
+accessed: "2026-12-25"

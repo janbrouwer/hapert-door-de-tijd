@@ -1,0 +1,45 @@
+title: "Provincialeweg met garage Van de Ven en sigarenfabriek Claassen"
+kind: "photo"
+creator: "Onbekend"
+yearEstimate:
+  year: 1971
+  earliest: 1961
+  latest: 1981
+  text: "De garage is volgens een reactie geopend op 1 september 1961. De foto is dus van na de opening en waarschijnlijk van voor de brand in 1981. Het precieze jaar is onbekend."
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-garage-provincialeweg.jpg"
+note: "Bomen staan voor de fabriek. Het aantal verdiepingen is niet te zien."
+accessed: "2026-12-28"
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Rechts achter de bomen staat de fabriek"
+    certainty: probable
+viewpoint:
+  rd: [145111.4, 375865.9]
+  margin: 13.8
+  eyeHeight: 29.08
+  bearing: 95.67
+  pitch: 9.28
+  roll: -0.26
+  size: [1329, 857]
+  focalLength: 1242.4
+  center: [666.7, 434.8]
+  certainty: possible
+  text: "Links staat garage Van de Ven, rechts achter de bomen de sigarenfabriek. De fabriek is door de bomen maar voor een klein deel te zien."
+  provenance: "We hebben deze plek berekend met de hoeken en dakranden van de garagetoren, die er nog staat, en met de ramen in de zijgevel van de fabriek uit ons 3D-model. Naast de garage en de fabriek was er geen gebouw waarmee we de uitkomst konden controleren. Vooral de afstand is onzeker."
+  evidence:
+    subject: [145155, 375872]
+    distances: [20, 80]
+    subjectMargin: 3
+    points:
+      - { name: "dakhoek toren zuidwest", rd: [145144.57, 375874.95], nap: 37.38, pixel: [199.5, 319], error: 2, margin: 0.3 }
+      - { name: "dakhoek toren zuidoost", rd: [145154.87, 375872.17], nap: 37.39, pixel: [366.5, 395], error: 2.5, margin: 0.3 }
+      - { name: "kopgevel fabriek, bovenraam 1, bovenkant", rd: [145154.77, 375841.87], nap: 32.75, pixel: [1204, 546], error: 4, margin: 1.5 }
+      - { name: "kopgevel fabriek, bovenraam 2, bovenkant", rd: [145154.31, 375840.03], nap: 32.75, pixel: [1261, 546], error: 4, margin: 1.5, check: true }
+      - { name: "kopgevel fabriek, bovenraam 1, onderkant", rd: [145154.77, 375841.87], nap: 30.85, pixel: [1204, 600], error: 4, margin: 1.5 }
+      - { name: "kopgevel fabriek, onderraam 1, onderkant", rd: [145154.77, 375841.87], nap: 28.70, pixel: [1199, 658], error: 4, margin: 1.5 }
+    lines:
+      - { name: "dakrand toren westkant", from: [145146.56, 375881.73, 37.39], to: [145144.57, 375874.95, 37.38], pixels: [[5, 328], [150, 321]], error: 2, margin: 0.3 }
+      - { name: "hoek toren zuidwest", from: [145144.57, 375874.95, 27.86], to: [145144.57, 375874.95, 37.38], pixels: [[199.5, 340], [199.5, 520]], error: 3, margin: 0.3 }

@@ -1,0 +1,26 @@
+name: "Sporthal Eureka"
+kind: building
+partOf: severinuskerk
+locality: Hapert
+location:
+  description: "Kerkstraat 23"
+bag: "1728100000000132"
+claims:
+  - about: start
+    when: 1995
+    text: "De sporthal is in 1995 gebouwd."
+    heading: "Een nieuwe sporthal"
+    short: "Sporthal"
+    source: bag
+    certainty: probable
+  - about: feature
+    text: "De sporthal heet Eureka en kwam in de plaats van de gymzaal van de Marnixschool."
+    short: "Vervangt de gymzaal"
+    source: mondeling-marnixschool
+    certainty: possible
+  - about: use
+    when: 2022
+    text: "Sinds 2022 hoort de sporthal bij Hart van Hapert."
+    short: "Bij Hart van Hapert"
+    source: [archimedes-hart-van-hapert, regioonline-hart-van-hapert]
+    certainty: probable

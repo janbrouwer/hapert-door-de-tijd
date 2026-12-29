@@ -1,0 +1,52 @@
+title: "Overzicht voorgevels, 345.745"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/f335dbd5-190f-cd98-2156-968c9519d97c/media/0ac170d4-eaf0-daa1-35a4-36d41a2e1cce"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Overzicht_voorgevels_-_Hapert_-_20332660_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.745"
+image: "rce-345-745.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Overzicht_voorgevels_-_Hapert_-_20332660_-_RCE.jpg . Alleen het voorbeeld van de recordpagina (640x480)."
+accessed: "2026-12-26"
+shows:
+  - location: { description: "Oude Provincialeweg 34 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: smidse
+    text: "De hoeken en de nok van nummer 34 komen overeen met de foto"
+    certainty: certain
+  - what: "1728100000003411"
+    text: "De hoeken en de nok van nummer 32 komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145743.2, 375757.3]
+  margin: 2.2
+  eyeHeight: 29.68
+  bearing: 41.37
+  pitch: 0.36
+  roll: -0.20
+  size: [477, 480]
+  focalLength: 331.4
+  center: [232.3, 239.1]
+  certainty: probable
+  text: "Het dak heeft in het echt een knik en loopt daaronder steil door tot de goot. In het 3D-model loopt de muur door tot aan de knik. Ook ontbreken in het model de schoorstenen, de dakkapel en het dakraam."
+  provenance: "We hebben deze plek berekend met de hoeken en de nok van het huis en met de huizen links en rechts ervan. Een huis verder naar rechts, een achterhoek van het huis en een dak aan het Mosveld hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. De goot aan de voorkant hebben we weggelaten, omdat die in het echt lager zit dan in het 3D-model. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145759, 375776]
+    distances: [15, 30]
+    points:
+      - { name: "punt van het dak, westgevel", rd: [145751.15, 375776.55], nap: 36.75, pixel: [118.4, 121], error: 1.5, margin: 0.3 }
+      - { name: "voet voorste westhoek", rd: [145750.44, 375772.08], nap: 28.33, pixel: [140.7, 265.5], error: 2, margin: 0.2 }
+      - { name: "punt dak buurhuis oost (30)", rd: [145779.69, 375772.87], nap: 37.18, pixel: [387.8, 171.6], error: 1.5, margin: 0.3 }
+      - { name: "goothoek voor-oost buurhuis oost (30)", rd: [145787.46, 375767.62], nap: 34.31, pixel: [469.3, 202], error: 2, margin: 0.3 }
+      - { name: "goothoek buurhuis west (34A)", rd: [145747.63, 375787.32], nap: 32.40, pixel: [17.3, 207], error: 1.5, margin: 0.3 }
+      - { name: "punt dak huis 28", rd: [145795.18, 375770.47], nap: 37.86, pixel: [457.7, 181.3], error: 1.5, margin: 0.3, check: true }
+    lines:
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.33], to: [145750.44, 375772.08, 33.65], pixels: [[141.6, 195], [140.8, 255]], error: 1.2 }
+      - { name: "hoek voor-oost", from: [145766.92, 375769.49, 28.38], to: [145766.92, 375769.49, 33.78], pixels: [[361.8, 212], [361.8, 240]], error: 1.5 }
+      - { name: "nok", from: [145751.15, 375776.55, 36.75], to: [145767.63, 375773.97, 36.82], pixels: [[150, 128], [290, 154.5]], error: 1.5, margin: 0.3 }
+      - { name: "hoek achter-west", from: [145751.84, 375780.97, 28.33], to: [145751.84, 375780.97, 33.72], pixels: [[102, 203], [100.7, 232]], error: 1.5, check: true }
+      - { name: "nok huizen Mosveld", from: [145750.37, 375823.60, 36.53], to: [145767.69, 375821.12, 36.53], pixels: [[45, 202], [99, 202.8]], error: 1.5, margin: 0.3, check: true }

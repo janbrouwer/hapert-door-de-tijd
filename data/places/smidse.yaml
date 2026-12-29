@@ -1,0 +1,47 @@
+name: "Smidse"
+kind: building
+icon: house
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 34"
+bag: "1728100000008710"
+wanted: "Wie was hier de smid, en tot wanneer werd er gewerkt? Heb je een foto uit die tijd?"
+claims:
+  - about: start
+    when: 1915
+    circa: true
+    text: "De Smidse is gebouwd als smederij met een woonhuis. Het jaartal 1915 is afgeleid uit bouwtekeningen."
+    short: "Smederij met huis"
+    photo: rce-343-383
+    source: rce-kenmerken-514904
+    certainty: probable
+  - about: start
+    when: 1905
+    circa: true
+    text: "In de beschrijving van het rijksmonument staat dat de smidse rond 1905 is gebouwd. De Rijksdienst voor het Cultureel Erfgoed noemt nu 1915, op basis van bouwtekeningen."
+    short: "Ander bouwjaar"
+    source: rijksmonument-514904
+    certainty: possible
+  - about: start
+    when: 1930
+    text: "In het landelijke register van gebouwen (de BAG) staat 1930 als bouwjaar. Dat is later dan in de andere bronnen."
+    short: "Ander bouwjaar"
+    source: bag
+    certainty: possible
+  - about: status
+    when: 2006-05-22
+    text: "De smidse is een rijksmonument geworden, het woonhuis niet. Smederijen als deze zijn zeldzaam, en deze is van binnen en van buiten goed bewaard gebleven."
+    short: "Rijksmonument"
+    source: rijksmonument-514904
+    certainty: certain
+  - about: use
+    when: 2006
+    text: "De smidse werd toen gebruikt als hobbyruimte. De stookplaats van de smid was er nog."
+    short: "Hobbyruimte"
+    source: rijksmonument-514904
+    certainty: probable
+  - about: feature
+    text: "Aan de korte kant van het gebouw zit op zolder een hoge laaddeur, voor spullen die naar binnen of naar buiten moesten. De ramen van de smidse zijn van ijzer."
+    short: "Deur op zolder"
+    source: [rijksmonument-514904, rce-343-383]
+    certainty: probable

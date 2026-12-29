@@ -1,0 +1,45 @@
+title: "zijgevel, 160.300"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1974
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/07c92a82-be40-1a2f-cc92-be58c5e45057/media/6a11d687-e578-d801-d9d4-09b1e7b1a2df"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Zijgevel_-_Hapert_-_20100468_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 160.300"
+image: "rce-160-300.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten . Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Zijgevel_-_Hapert_-_20100468_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - what: tramstation-de-zwaan
+    text: "In het archief heet deze plek Provincialeweg 57. Op de foto staat De Zwaan, nu Oude Provincialeweg 83. Dat zien we aan de daken en hoeken, die passen bij het gebouw van nu, en aan het huis rechts, Lindenstraat 2"
+    certainty: probable
+viewpoint:
+  rd: [145089.4, 375817.8]
+  margin: 15.3
+  eyeHeight: 28.22
+  bearing: 33.87
+  pitch: 1.29
+  roll: -0.06
+  size: [1590, 1600]
+  focalLength: 1705.4
+  center: [795.8, 800.2]
+  certainty: possible
+  text: "Op de foto staan een notenboom, een afdak op houten palen en een tuinmuur. Die staan niet in het 3D-model. Rechts staat in het 3D-model een groot grijs gebouw dat niet op de foto staat."
+  provenance: "We hebben deze plek berekend met de hoeken en dakgoten van De Zwaan zoals die er nu nog staat. Het huis rechts, Lindenstraat 2, hebben we niet gebruikt voor de berekening, maar om die te controleren. Het huis komt op de goede plaats in de foto uit. Vooral de afstand tot het gebouw is onzeker. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond was."
+  evidence:
+    subject: [145103, 375837]
+    distances: [10, 40]
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "foot south-west corner barn", rd: [145093.69, 375832.95], nap: 27.44, pixel: [234, 928], error: 5, margin: 0.3 }
+      - { name: "annex south-west eave corner", rd: [145114.70, 375838.19], nap: 30.43, pixel: [1322, 718], error: 6, margin: 0.4 }
+      - { name: "main eave at annex, inner corner", rd: [145113.91, 375840.71], nap: 31.83, pixel: [1191, 652], error: 8, margin: 0.4 }
+      - { name: "Lindenstraat 2, gable top", rd: [145119.03, 375837.86], nap: 34.77, pixel: [1471, 500], error: 5, margin: 0.4, check: true }
+      - { name: "Lindenstraat 2, gable south eave corner", rd: [145116.01, 375835.23], nap: 31.76, pixel: [1512, 636], error: 5, margin: 0.4, check: true }
+    lines:
+      - { name: "south-west wall corner barn", from: [145093.69, 375832.95, 27.44], to: [145093.69, 375832.95, 30.19], pixels: [[236, 690], [234, 900]], error: 4, margin: 0.3 }
+      - { name: "south gutter of barn", from: [145093.69, 375832.95, 30.19], to: [145103.22, 375835.86, 30.14], pixels: [[320, 627], [890, 687]], error: 5, margin: 0.3 }
+      - { name: "south gutter of main roof", from: [145107.07, 375838.57, 31.72], to: [145113.91, 375840.71, 31.83], pixels: [[880, 599], [1140, 647]], error: 5, margin: 0.4 }
+      - { name: "annex wall corner", from: [145114.70, 375838.19, 27.85], to: [145114.70, 375838.19, 30.43], pixels: [[1322, 730], [1322, 825]], error: 4, margin: 0.4 }

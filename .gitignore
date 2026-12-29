@@ -1,7 +1,11 @@
 node_modules/
 .yarn/
+dist/
 .DS_Store
 package-lock.json
+
+# Made by the build
+public/data.json
 
 # Never public: local private files and raw downloads
 private/

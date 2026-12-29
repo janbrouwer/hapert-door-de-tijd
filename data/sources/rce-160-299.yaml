@@ -1,0 +1,49 @@
+title: "voorgevel, 160.299"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1974
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/2c504c98-16db-868b-5e2e-8175f9a64f49/media/5d7a7bc4-7e2d-cbca-a56e-02fd4097a389"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Voorgevel_-_Hapert_-_20100467_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 160.299"
+image: "rce-160-299.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten . Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Voorgevel_-_Hapert_-_20100467_-_RCE.jpg . Beeld van Wikimedia Commons (verkleind)."
+accessed: "2026-12-26"
+shows:
+  - what: tramstation-de-zwaan
+    text: "In het archief heet deze plek Provincialeweg 57. Op de foto staat De Zwaan, nu Oude Provincialeweg 83. Dat zien we aan de ramen, die nog hetzelfde zijn"
+    certainty: certain
+viewpoint:
+  rd: [145096.7, 375857.9]
+  margin: 8.0
+  eyeHeight: 28.70
+  bearing: 121.03
+  pitch: 0.58
+  roll: -0.41
+  size: [1597, 1600]
+  focalLength: 1658.1
+  center: [798.7, 799.6]
+  certainty: possible
+  text: "In het 3D-model ontbreekt het kleine luik in het dak."
+  provenance: "We hebben deze plek berekend met de ramen, de deur, de hoek en het dak van café De Zwaan. Waar de ramen precies zitten, hebben we afgeleid uit twee foto's uit 2021. Op de foto staat geen ander huis dat we als controle konden gebruiken. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond was."
+  evidence:
+    subject: [145110, 375850]
+    distances: [6, 35]
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "raam 1 links, middenkalf", rd: [145116.82, 375852.75], nap: 30.45, pixel: [304.7, 664.5], error: 3, margin: 0.3 }
+      - { name: "raam 1 rechts, middenkalf", rd: [145114.92, 375852.14], nap: 30.46, pixel: [400, 657], error: 3, margin: 0.25 }
+      - { name: "raam 1 boog top", rd: [145115.90, 375852.45], nap: 31.08, pixel: [351.5, 602], error: 4, margin: 0.25 }
+      - { name: "raam 2 links, middenkalf", rd: [145114.18, 375851.89], nap: 30.46, pixel: [441, 653], error: 3, margin: 0.25 }
+      - { name: "raam 2 rechts, middenkalf", rd: [145112.36, 375851.30], nap: 30.45, pixel: [557, 644], error: 3, margin: 0.25 }
+      - { name: "deur links, kalf boven de deur", rd: [145111.67, 375851.08], nap: 30.41, pixel: [606.3, 642], error: 3, margin: 0.35 }
+      - { name: "deur rechts, kalf boven de deur", rd: [145110.74, 375850.78], nap: 30.41, pixel: [681.3, 636], error: 3, margin: 0.35 }
+      - { name: "raam 3 links, middenkalf", rd: [145109.97, 375850.53], nap: 30.45, pixel: [736.5, 628], error: 3, margin: 0.25 }
+      - { name: "raam 3 rechts, middenkalf", rd: [145108.15, 375849.94], nap: 30.44, pixel: [914.5, 614], error: 3, margin: 0.25 }
+      - { name: "klein stalraam, linkerbovenhoek", rd: [145106.88, 375849.53], nap: 29.83, pixel: [1061, 676], error: 3, margin: 0.3, check: true }
+    lines:
+      - { name: "muurhoek voor-oost", from: [145117.63, 375853.01, 27.61], to: [145117.63, 375853.01, 32.58], pixels: [[263, 830], [263, 560]], error: 5, margin: 0.25 }
+      - { name: "goot voor", from: [145117.63, 375853.01, 32.55], to: [145100.02, 375847.31, 32.52], pixels: [[340, 490], [1199, 296], [1566, 214]], error: 6, margin: 0.35 }
+      - { name: "nok", from: [145101.28, 375842.82, 36.45], to: [145118.78, 375848.25, 36.70], pixels: [[1249, 61], [1411, 6]], error: 4, margin: 0.35 }

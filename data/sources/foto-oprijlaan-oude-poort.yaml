@@ -1,0 +1,33 @@
+title: "Ansichtkaart 'Hapert Oprijlaan naar 't Kasteelke', met de oude toegangspoort"
+kind: "photo"
+yearEstimate:
+  year: 1935
+  earliest: 1921
+  latest: 1945
+  text: "Het archief in Eindhoven schat deze ansichtkaart op ongeveer 1940. Een kaart met dezelfde letters is uitgegeven door het pension in het kasteeltje. Die schat het archief op ongeveer 1935."
+creator: "Onbekend"
+url: "https://www.facebook.com/groups/1247145362005654/"
+versions:
+  - { name: "De Rosdoek 145", url: "https://kkd4-7.synology.me/rosdoek/rosdoek-variant/68-rosdoek-145-2013-03/file" }
+  - { name: "Visit De Kempen", url: "https://www.visitdekempen.com/nl/locaties/1752457421/toegangspoort-naar-t-kasteeltje" }
+  - { name: "RHC Eindhoven", url: "https://proxy.archieven.nl/48/E8EC81CA04AB4BAFA8F941D4610891DF" }
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: ["poort-oud-facebook.png", "poort-oud-ansichtkaart-rosdoek.jpg", "poort-oud-visitdekempen.jpg"]
+note: "Dezelfde foto in vier versies: de uitsnede uit de Facebookgroep 'Hapert zoals het was', de complete ansichtkaart met bijschrift uit De Rosdoek 145 (maart 2013, blz. 18), de bewerkte versie van Visit De Kempen en de versie van het RHC Eindhoven. Jaar, fotograaf en eigenaar zijn onbekend."
+shows: [{"what": "kasteeltje-hapert", "text": "In het bijschrift van de ansichtkaart wordt de oprijlaan naar het kasteeltje genoemd", "certainty": "probable"}, {"what": "toegangspoort-oud", "text": "In het bijschrift wordt de oprijlaan naar het kasteeltje genoemd, en je ziet de poort op de foto", "certainty": "probable"}]
+license: "unknown"
+accessed: "2026-12-26"
+# Measured on the postcard from De Rosdoek (666x425) and converted to the crop from Facebook: facebook = 1.3698 x postcard - (199.3; 69.9)
+viewpoint:
+  rd: [146095.28, 375700.29]
+  margin: 10
+  eyeHeight: 30.27
+  bearing: 228.30
+  pitch: -0.83
+  roll: 0.37
+  size: [512, 372]
+  focalLength: 758.5
+  center: [256.9, 209.5]
+  certainty: possible
+  text: "Ook de maten van de poort in het 3D-model zijn geschat."
+  provenance: "We hebben deze plek berekend aan de hand van de randen van de laan, de twee palen van de poort en de weg die de laan kruist. Daarbij hebben we ook oude kaarten en een foto uit 1962 gebruikt. Daarna hebben we de plek van de fotograaf een klein beetje opzij geschoven, in een boog om de poort, en de kijkrichting meegedraaid. Dat deden we omdat we aannemen dat de laan, vanaf de poort gezien, links langs het kasteeltje liep. Waar de poort precies stond, weten we niet zeker. Stond hij ergens anders, dan stond de fotograaf ook ergens anders."

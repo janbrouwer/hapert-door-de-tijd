@@ -10,6 +10,11 @@
     "node": ">=24"
   },
   "scripts": {
+    "data": "node scripts/data.mjs",
+    "check": "node scripts/data.mjs --check",
+    "dev": "yarn data && vite",
+    "build": "yarn data && vite build",
+    "preview": "vite preview",
     "test": "node --test \"test/**/*.test.mjs\""
   },
   "dependencies": {

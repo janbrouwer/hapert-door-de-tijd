@@ -1,0 +1,34 @@
+name: "Vroegere bewoning op De Pan"
+kind: findspot
+icon: house
+locality: Hapert
+location:
+  description: "De Pan in Hapert, op het terrein waar archeologen in 2010 en 2011 onderzoek deden"
+  rd: [146458, 374021]
+  margin: 150
+wanted: "Wie heeft het hele RAAP-rapport 2480 over de opgraving van 2011? Liepen de erven op De Pan nog verder door naar het zuiden?"
+claims:
+  - about: feature
+    text: "In proefsleuven, smalle geulen om naar sporen van vroeger te zoeken, zijn sporen gevonden uit de bronstijd en de middeleeuwen."
+    short: "Sporen in de grond"
+    source: arc-2010-212
+    certainty: probable
+  - about: feature
+    text: "De bodem bestaat uit dekzand: zand dat de wind hier heeft neergelegd. Daaronder liggen oudere lagen die rivieren hebben achtergelaten."
+    short: "Zand van de wind"
+    source: arc-2010-212
+    certainty: probable
+  - about: use
+    when: { earliest: -1510, latest: -1210 }
+    heading: "Mensen wonen op De Pan"
+    short: "Wonen op De Pan"
+    text: "In de bronstijd woonden hier boeren. Archeologen vonden in 2011 veel kuilen waarin houten palen hadden gestaan. Daaruit konden ze opmaken waar drie gebouwen stonden. Misschien lagen hier drie of meer erven, elk met een boerderij. Waarschijnlijk groeide er graan in de buurt. De mensen plukten ook eikels en frambozen. De jaartallen geven alleen ongeveer de tijd aan."
+    source: [raap-2480, arc-2010-212]
+    certainty: probable
+  - about: use
+    when: { earliest: 1100, latest: 1500 }
+    heading: "Nieuw boerenland op De Pan"
+    short: "Nieuw boerenland"
+    text: "Waarschijnlijk begonnen boeren uit het vroegere Dalem hier rond 1100 bos te kappen om er akkers van te maken. Archeologen vonden sporen van een schaapskooi. Misschien liep er een pad waarover de schapen naar de Hapertse heide konden. Misschien stond er ook een boerderij in de buurt, maar die is niet gevonden. De middeleeuwse scherven komen vooral uit de 12e tot en met de 15e eeuw. Later hoorde deze grond bij het bouwland van Dalem. De jaartallen geven alleen ongeveer de tijd aan."
+    source: [raap-2480, arc-2010-212]
+    certainty: probable

@@ -1,0 +1,29 @@
+name: "Het Groene Kruis"
+kind: building
+icon: house
+locality: Hapert
+location:
+  description: "Bernhardstraat, op de plek van de appartementen op nummer 2"
+  rd: [145723, 375666]   # read from the map of 1984
+  margin: 10
+mapOnly: true
+wanted: "In welk jaar kwam het Groene Kruis in dit gebouw, en tot wanneer zat het er? En wie heeft er een foto van?"
+claims:
+  - about: start
+    when: { earliest: 1963, latest: 1972 }
+    text: "Op de kaart van 1963 is het hier nog leeg. Op de kaart van 1972 staat er een gebouw."
+    short: "Op de kaart"
+    source: topotijdreis
+    certainty: probable
+  - about: use
+    when: { earliest: 1980, latest: 1989 }
+    text: "In Hapert wordt verteld dat hier in de jaren 80 het gebouwtje van het Groene Kruis stond."
+    heading: "Het Groene Kruis"
+    source: mondeling-groene-kruis
+    certainty: possible
+  - about: end
+    when: { earliest: 1993, latest: 2002 }
+    text: "Op de kaart van 1993 staat het gebouw er nog. De appartementen die er nu staan, zijn volgens het landelijke register van gebouwen (de BAG) uit 2002."
+    short: "Nu appartementen"
+    source: [topotijdreis, bag]
+    certainty: probable

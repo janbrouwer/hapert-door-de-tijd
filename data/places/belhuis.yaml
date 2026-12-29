@@ -1,0 +1,52 @@
+name: "Het Belhuis"
+kind: building
+icon: bell
+locality: Hapert
+location:
+  description: "Kerkstraat 31, naast het kerkhof"
+bag: "1728100000001211"
+wanted: "Wie woonden er na de pastoor in het Belhuis, en sinds wanneer heet het zo? Wat voor boom stond er links van de oprit, en wanneer is die verdwenen?"
+claims:
+  - about: start
+    when: 1883
+    text: "Het Belhuis is gebouwd als pastorie, het huis van de pastoor, naast de kerk die hier toen stond. De oude pastorie op deze plek ging eerst weg."
+    heading: "Het Belhuis wordt gebouwd"
+    short: "Belhuis gebouwd"
+    photo: rce-166-595
+    source: [bag, wiki-hapert-plaats, wiki-belhuis]
+    certainty: probable
+  - about: use
+    when: 1926
+    text: "De nieuwe kerk kreeg een eigen pastorie. Het Belhuis was daarna geen pastorie meer."
+    short: "Geen pastorie meer"
+    source: wiki-belhuis
+    certainty: probable
+  - about: feature
+    text: "In het torentje op het dak hangt een klokje uit 1712. Dat is ouder dan het huis zelf."
+    short: "Klokje uit 1712"
+    source: rijksmonument-22248
+    certainty: probable
+  - about: feature
+    when: 1975
+    text: "Op een foto uit 1975 staat links van de oprit een grote boom. Die staat er nu niet meer."
+    short: "Grote boom, nu weg"
+    source: rce-166-595
+    certainty: possible
+  - about: status
+    when: 1977-08-23
+    text: "Het Belhuis werd ingeschreven als rijksmonument."
+    short: "Rijksmonument"
+    source: rijksmonument-22248
+    certainty: certain
+  - about: feature
+    when: { earliest: 1880, latest: 1890 }
+    text: "In de tuin werden twee bruine beuken geplant. Ze zijn ongeveer even oud als het huis."
+    short: "Twee bruine beuken"
+    source: [bomenstichting-1682879, ahn5]
+    certainty: probable
+  - about: feature
+    when: 2020
+    text: "Op de beuken groeiden zwammen. Iemand die de bomen controleerde, dacht dat ze nog ongeveer vijf tot tien jaar te leven hadden."
+    short: "Zwammen op de beuken"
+    source: bomenstichting-1682879
+    certainty: probable

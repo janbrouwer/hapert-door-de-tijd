@@ -1,0 +1,45 @@
+title: "Kerkstraat 25, Hapert-2"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Kerkstraat_25,_Hapert-2.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-kerkstraat-25-hapert-2.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Het jaar is de opnamedatum in de cameragegevens (EXIF DateTimeOriginal) van het bestand op Wikimedia Commons."
+accessed: "2026-12-26"
+shows:
+  - what: aloysiusschool
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons, en het dak op de foto komt overeen met het dak van dit pand"
+    certainty: probable
+viewpoint:
+  rd: [145638.3, 375486.8]
+  margin: 6.1
+  eyeHeight: 30.32
+  bearing: 44.43
+  pitch: 8.83
+  roll: -0.21
+  size: [1280, 853]
+  focalLength: 1314.3
+  center: [627.7, 434.1]
+  certainty: possible
+  text: "Rechts van de lange dakgoot, boven de ingang, loopt het dak op de foto verder naar beneden dan in het 3D-model."
+  provenance: "We hebben deze plek berekend met het dak, de goot en een hoek van het gebouw. Hoe ver de fotograaf had ingezoomd, heeft de camera zelf bij de foto opgeslagen. De hoek van de muur rechts hebben we niet meegerekend, maar gebruikt als controle. Ook die past op de foto, maar dat zegt minder, omdat die hoek bij hetzelfde gebouw hoort. Er staat geen ander gebouw op de foto waarmee we de plek kunnen controleren. Vooral hoe ver de fotograaf van het gebouw stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145668, 375512]
+    distances: [20, 60]
+    focalLength: [1307, 40]
+    points:
+      - { name: "nok links, bij het schuine eind", rd: [145664.1, 375523.08], nap: 38.76, pixel: [415.5, 380.5], error: 3, margin: 0.3 }
+      - { name: "punt van de gevel rechts", rd: [145667.47, 375505.71], nap: 38.76, pixel: [917, 319], error: 3, margin: 0.3 }
+      - { name: "goothoek gevel links", rd: [145665.76, 375509.15], nap: 34.22, pixel: [757, 511], error: 6, margin: 0.4 }
+      - { name: "goothoek gevel rechts", rd: [145669.27, 375502.08], nap: 33.98, pixel: [1090, 496], error: 6, margin: 0.4 }
+    lines:
+      - { name: "schuine dakrand links", from: [145664.1, 375523.08, 38.76], to: [145659.27, 375524.76, 34.55], pixels: [[260, 507], [390, 405]], error: 3, margin: 0.3 }
+      - { name: "goot lange voorkant", from: [145658.98, 375524.62, 34.17], to: [145666.37, 375509.54, 34.11], pixels: [[262, 525.5], [690, 514]], error: 3, margin: 0.4 }
+      - { name: "nok lange dak", from: [145664.1, 375523.08, 38.76], to: [145671.4, 375508.33, 38.77], pixels: [[440, 379], [860, 356]], error: 2, margin: 0.3 }
+      - { name: "rechte muurhoek gevel rechts", from: [145669.27, 375502.08, 28.91], to: [145669.27, 375502.08, 33.98], pixels: [[1076.5, 530], [1077, 558]], error: 4, margin: 0.2, check: true }
+      - { name: "muurhoek lange voorkant links", from: [145658.98, 375524.62, 28.91], to: [145658.98, 375524.62, 34.17], pixels: [[256, 600], [256, 620]], error: 4, margin: 0.2 }
+      - { name: "schuine dakrand gevel, links van de punt", from: [145667.47, 375505.71, 38.76], to: [145665.76, 375509.15, 34.22], pixels: [[800, 462], [900, 334]], error: 3, margin: 0.3 }
+      - { name: "schuine dakrand gevel, rechts van de punt", from: [145667.47, 375505.71, 38.76], to: [145669.27, 375502.08, 33.98], pixels: [[950, 348], [1060, 463]], error: 3, margin: 0.3 }

@@ -1,0 +1,325 @@
+name: "Het kasteeltje"
+kind: building
+icon: house
+locality: Hapert
+photo: foto-oprijlaan-oude-poort
+location:
+  description: "Tussen de Nieuwstraat, de Oude Provincialeweg en de Kerkstraat. De Kasteellaan was de oprijlaan."
+  rd: [145886, 375523]   # middle of the main house
+  margin: 7
+shape:
+  model: mansion
+  dimensions:
+    width:
+      number: 10.3
+      unit: m
+      text: "De breedte van de korte kant, geschat aan de hand van foto's. Alle andere maten zijn van deze breedte afgeleid. De hoogtes tellen vanaf de bovenkant van de plint, de onderste rand van de buitenmuur."
+      source: [foto-kasteeltje-hapert, foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+      certainty: possible
+    facing:
+      number: 156
+      unit: deg
+      text: "De kompasrichting waar de korte kant met de ronde hoeken naar keek."
+      source: [topotijdreis, foto-kasteeltje-hapert-hoek]
+      certainty: possible
+  parts:
+    body:
+      text: "De muren, het dak, de kroonlijst (een rand die onder het dak uitsteekt) en de schoorsteen. De vorm komt van foto's, de maten zijn geschat. De kleuren van het hele huis hebben we zelf gekozen."
+      source: [foto-kasteeltje-hapert, foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+      certainty: probable
+      length: 1.517
+      plinth: 0.058
+      eaves: 0.707
+      ridge: 1.243
+      overhang: 0.037
+      cornice: [0.913, 0.992]
+      shoulder: 0.144
+      hip: { front: [0.992, 0.211], back: [0.927, 0.270] }   # height where it starts, distance from the ridge end to the gable
+      chimney: { position: 0.721, size: 0.055, top: 1.355 }
+    gableEnd:
+      text: "De korte kant met de ronde hoeken bovenaan (de schouders). De ramen zijn nagetekend van foto's."
+      source: [foto-kasteeltje-hapert, foto-kasteeltje-hapert-hoek, pc55-krant-2026-12]
+      certainty: probable
+      openings:          # kind, from, to (from the corner with the long side), bottom, top
+        - [window, 0.150, 0.284, 0.075, 0.339]
+        - [window, 0.717, 0.850, 0.075, 0.339]
+        - [window, 0.150, 0.284, 0.417, 0.678]
+        - [window, 0.436, 0.569, 0.417, 0.678]
+        - [window, 0.717, 0.850, 0.417, 0.678]
+        - [window, 0.302, 0.421, 0.719, 0.889]
+        - [window, 0.583, 0.702, 0.719, 0.889]
+    gableEndDoor:
+      text: "De deur in de korte kant, nagetekend van foto's."
+      source: [foto-kasteeltje-rhce-147183, foto-kasteeltje-rhce-147184, pc55-krant-2026-12]
+      certainty: probable
+      openings:
+        - [door, 0.436, 0.569, 0, 0.339]
+    doorSide:
+      text: "De lange kant met de deur, nagetekend van foto's."
+      source: [foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+      certainty: probable
+      openings:
+        - [window, 0.190, 0.333, 0.070, 0.334]
+        - [window, 0.580, 0.729, 0.070, 0.334]
+        - [door, 0.936, 1.057, 0, 0.334]
+        - [window, 1.268, 1.397, 0.070, 0.334]
+        - [window, 0.190, 0.333, 0.422, 0.679]
+        - [window, 0.580, 0.729, 0.422, 0.679]
+        - [window, 0.936, 1.057, 0.422, 0.679]
+        - [window, 1.268, 1.397, 0.422, 0.679]
+    backSide:
+      text: "De achterkant, met drie ramen beneden en drie boven, nagetekend van foto's uit 1962. Een deel van de muur is daarop niet te zien door bomen en struiken."
+      source: [foto-kasteeltje-rhce-147182, foto-kasteeltje-rhce-147187]
+      certainty: probable
+      openings:          # from the corner with the short gable that has the door
+        - [window, 0.296, 0.447, 0.077, 0.343]
+        - [window, 0.808, 0.944, 0.077, 0.343]
+        - [window, 1.226, 1.363, 0.077, 0.343]
+        - [window, 0.296, 0.447, 0.427, 0.671]
+        - [window, 0.808, 0.944, 0.427, 0.671]
+        - [window, 1.226, 1.363, 0.427, 0.671]
+    blindWalls:
+      text: "De korte kant bij het bijgebouw. Op een foto uit 1962 staat een deel van deze muur, vol klimop. Er is geen raam te zien, maar achter de klimop of het bijgebouw kan er wel een hebben gezeten."
+      source: foto-kasteeltje-rhce-147188
+      certainty: possible
+    gardenWall:
+      text: "Een lage muur met een boog, nagetekend van foto's."
+      source: [foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+      certainty: probable
+      from: 1.517
+      to: 1.92                     # up to the outbuilding
+      height: 0.269
+      arch: [1.658, 1.731, 0.121]   # from, to, top
+      thickness: 0.05                     # estimated: about half a metre
+    outbuilding:
+      text: "De plek, de vorm en de grootte van het bijgebouw zijn geschat aan de hand van foto's. Het kan ongeveer een meter dichter bij het huis of verder ervandaan hebben gestaan. Op de kaart van 1963 staat het ongeveer 5 meter verderop."
+      source: [foto-kasteeltje-hapert-hoek, foto-kasteeltje-rhce-147187, foto-kasteeltje-rhce-147188, topotijdreis]
+      certainty: possible
+      along: [1.92, 2.60]     # from the visible corner, along the long side
+      depth: [-0.08, 1.00]     # from the door side towards the back, minus is in front of it
+      eaves: 0.32
+      ridge: 0.70
+    connectingWall:
+      text: "De muur met een doorgang tussen het huis en het bijgebouw, nagetekend van foto's uit 1962. De dikte, ongeveer een halve meter, is geschat."
+      source: [foto-kasteeltje-rhce-147188, foto-kasteeltje-rhce-147185]
+      certainty: probable
+      from: 1.517
+      to: 1.92                     # up to the outbuilding
+      depth: [0.95, 1.00]
+      height: 0.28
+      passage: [1.65, 1.735, 0, 0.178]   # from, to, threshold, top
+    # possible, like the outbuilding itself: a more certain door or window would be left floating when you hide the outbuilding
+    outbuildingOpenings:
+      text: "Een deur van planken en drie ramen in het bijgebouw, nagetekend van foto's uit 1962. Een deel van de deur zit achter een boom, dus de breedte hebben we geschat."
+      source: [foto-kasteeltje-rhce-147188, foto-kasteeltje-rhce-147185]
+      certainty: possible
+      openings:          # kind, from, to, bottom, top. `back`: from the visible corner of the house; `side` and `yard`: from the door side
+        back:
+          - [plank-door, 2.455, 2.535, 0, 0.16]
+          - [window, 2.325, 2.395, 0.12, 0.178]
+        side:            # the long side that faces away from the house
+          - [window, 0.87, 0.925, 0.11, 0.175]
+        yard:              # the long side on the side of the house
+          - [window, 0.77, 0.85, 0.045, 0.17]
+    outbuildingLaneSide:
+      text: "Op een oude foto zie je in het bijgebouw, aan de kant van de laan, glas in een licht kozijn. Takken en struiken bedekken een deel ervan. Het kan een raam zijn of een glazen deur. We tekenen alleen wat te zien is, als raam."
+      source: foto-kasteeltje-hapert-hoek
+      certainty: possible
+      openings:
+        lane:
+          - [window, 1.935, 2.06, 0.045, 0.178]
+wanted: "Wie heeft een foto van de korte kant van het kasteeltje bij het bijgebouw? Op de foto die wij kennen, staat maar een deel van die muur, en dat zit vol klimop. En wie weet in welk jaar het kasteeltje is gesloopt? Uit welke jaren zijn de foto's van het kasteeltje waar geen jaartal bij staat?"
+claims:
+  - about: feature
+    text: "De plek is berekend uit oude topografische kaarten, vooral die van 1963. Het huis kan tot ongeveer 7 meter verderop hebben gestaan."
+    source: topotijdreis
+    certainty: probable
+  - about: feature
+    text: "Mogelijk keek de korte kant met de ronde hoeken bovenaan naar het zuidzuidoosten en de lange kant met de deur naar de Kasteellaan. Dat leiden we af uit de kaart en de foto's samen."
+    source: [topotijdreis, foto-kasteeltje-hapert-hoek]
+    certainty: possible
+  - about: shape
+    text: "Schatting uit foto's: het huis was ongeveer 16 bij 10 meter, en de lange kant was ongeveer anderhalf keer zo lang als de korte. De goot zat op 8 meter hoogte en de nok op 13 meter. De maten kunnen een meter of twee afwijken."
+    source: [foto-kasteeltje-hapert, foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+    certainty: possible
+  - about: start
+    when: { earliest: 1854, latest: 1857 }
+    text: "Panken zag op 27 augustus 1854 dat de bouw die zomer was begonnen. In 1857 kwam er een dienstmeid bij in huis."
+    heading: "Kasteeltje gebouwd"
+    photo: foto-kasteeltje-hapert-hoek
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: use
+    when: { earliest: 1857, latest: 1865 }
+    text: "Hier woonde de priester en baron J.J.H. Schenck van Nijdeggen. Hij had het huis laten bouwen."
+    underHeading: "Kasteeltje gebouwd"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: start
+    when: 1858
+    text: "In 1899 noemde de Commissaris van de Koningin 1858 als bouwjaar."
+    underHeading: "Kasteeltje gebouwd"
+    source: rosdoek-145-kasteelke
+    certainty: possible
+  - about: use
+    when: 1899
+    text: "Het huis was verhuurd aan de burgemeester."
+    short: "Burgemeester huurt"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: feature
+    when: 1920
+    text: "Het kasteeltje werd geveild als landgoed van 1,6679 hectare. Het was een herenhuis met 12 kamers, een stalling, bijgebouwen, een tuin, bouwland en een laan met bomen."
+    heading: "Kasteeltje geveild"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: use
+    when: 1920
+    text: "Sigarenfabrikant H.A. van de Water kocht het huis. In dat jaar zat hier ook pension De Acht Zaligheden."
+    underHeading: "Kasteeltje geveild"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: status
+    when: 1962
+    text: "De gemeente kocht het huis voor 45.000 gulden, met de bedoeling het te slopen."
+    heading: "De gemeente koopt het kasteeltje"
+    short: "Kasteeltje verkocht"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: end
+    when: { earliest: 1962, latest: 1969 }
+    text: "Na de aankoop door de gemeente is het kasteeltje gesloopt. Het artikel in De Rosdoek noemt de jaren zestig, maar geen jaartal."
+    underHeading: "Kasteeltje gesloopt"
+    source: rosdoek-145-kasteelke
+    certainty: possible
+  - about: shape
+    text: "De witte voorgevel was drie ramen breed, met twee hoge woonlagen en twee zolderramen. De gevel had ronde hoeken bovenaan. Het huis had een kroonlijst (een rand die onder het dak uitsteekt) en een pannendak."
+    source: foto-kasteeltje-hapert
+    certainty: probable
+  - about: shape
+    text: "Of het hoofddak pannen had, is niet zeker. Rijen pannen zijn maar op één foto goed te zien, en die is waarschijnlijk bewerkt."
+    source: [foto-kasteeltje-hapert, rosdoek-145-kasteelke]
+    certainty: possible
+  - about: feature
+    text: "Volgens de overlevering stond het kasteeltje op het grasveld aan de Kasteellaan."
+    source: mondeling-plek-kasteeltje
+    certainty: possible
+  - about: feature
+    text: "Het kasteeltje stond naast het voormalige gemeentehuis. Dat ligt volgens een plan uit 2004 in het park ten zuiden van de Burg. Van Woenseldreef."
+    source: dorpenplan-bladel
+    certainty: probable
+  - about: use
+    when: 1865
+    text: "Schenck van Nijdeggen overleed eind augustus 1865 in zijn huis in Hapert."
+    short: "De baron overlijdt"
+    source: krant-tijd-1865-09-05
+    certainty: probable
+  - about: feature
+    when: 1912
+    text: "In een advertentie stond Huize Rustoord te koop. Mogelijk was dat het kasteeltje. Volgens de advertentie was het een groot herenhuis met een tuin, een boomgaard en een laan met eiken. Met het land erbij was het 4,35 hectare. De advertentie noemt het kasteeltje niet, maar de plek past wel: aan de provinciale weg, bij De Kuil en de katholieke kerk. Ook de laan past."
+    short: "Mogelijk te koop"
+    source: krant-tilburgsche-1912-07-27
+    certainty: possible
+  - about: feature
+    when: 1920
+    text: "Het huis stond te koop als Kasteel van Hapert. Het had 12 kamers, een keuken, een kelder en een zolder, met een stalling, een tuin, land en een laan met bomen. Het lag aan de provinciale weg, tegenover tramstation Hapert-Kuil."
+    underHeading: "Kasteeltje geveild"
+    source: krant-tilburgsche-1920-03-13
+    certainty: probable
+  - about: use
+    when: { earliest: 1921, latest: 1929 }
+    text: "In het huis zat rusthuis en pension 't Hapert's Kasteeltje, voor mensen die rust nodig hadden of moesten herstellen. In 1929 is het pension uit het handelsregister geschrapt."
+    short: "Rusthuis en pension"
+    source: [krant-arnhemsche-1921-09-03, krant-noordbrabantsche-1924-10-16, krant-eindhovensch-dagblad-1929-07-29]
+    certainty: probable
+  - about: use
+    when: 1939
+    text: "Het huis werd verkocht aan een expediteur, iemand die het vervoer van goederen regelt."
+    short: "Expediteur koopt het"
+    source: krant-tilburgsche-1939-02-04
+    certainty: probable
+  - about: status
+    when: 1960
+    text: "De erfgenamen van de eigenaar boden het huis met de tuin, de boomgaard en de laan aan de gemeente aan."
+    short: "Aan gemeente geboden"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: end
+    when: 1961
+    text: "Volgens Visit Bladel is het kasteeltje in 1961 afgebroken. De website noemt geen bron."
+    underHeading: "Kasteeltje gesloopt"
+    source: visitbladel-kasteeltje
+    certainty: possible
+  - about: feature
+    when: 1962-11-30
+    text: "Aannemers konden een prijs opgeven voor de bouw van het nieuwe gemeentehuis in Hapert. Het kasteeltje stond naast de plek van dat gemeentehuis. De bouw moest toen nog beginnen."
+    short: "Nieuw gemeentehuis"
+    source: [krant-eindhovense-1962-12-04, dorpenplan-bladel]
+    certainty: probable
+  - about: feature
+    when: 2013
+    text: "Volgens De Rosdoek staan op de plek nog een paar karakteristieke bomen. Er is met een stok in de grond geprikt. Wat daarbij is gevoeld, wijst erop dat de funderingen er nog zitten."
+    short: "Bomen staan er nog"
+    source: rosdoek-145-kasteelke
+    certainty: possible
+  - about: shape
+    text: "Aan de lange kant met de deur: beneden twee ramen, een deur met bovenlicht en nog een raam. Daarboven vier ramen en een groot dak. Op een van de foto's zit laag in dat dak een licht luikje."
+    source: [foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+    certainty: probable
+  - about: shape
+    text: "Op een kleine foto lijkt ook in de korte kant een deur te zitten, in het midden tussen twee ramen."
+    source: pc55-krant-2026-12
+    certainty: possible
+  - about: shape
+    text: "Het dak loopt aan beide einden schuin af boven de gevel (wolfseind). Op de nok staat een schoorsteen."
+    source: [foto-kasteeltje-hapert-hoek, rosdoek-145-kasteelke]
+    certainty: probable
+  - about: end
+    when: { earliest: 1962, latest: 1972 }
+    text: "De gemeente kocht het huis in 1962 om het te slopen. Op de kaart van 1972 is het weg."
+    heading: "Kasteeltje gesloopt"
+    source: [rosdoek-145-kasteelke, topotijdreis]
+    certainty: probable
+  - about: feature
+    when: 1869
+    text: "Napoleon Sassen, die het huis had geërfd, liet de Kasteellaan aanleggen vanaf De Kuil. Dat schrijft Visit de Kempen. De website noemt geen bron."
+    heading: "De Kasteellaan wordt aangelegd"
+    short: "Laan aangelegd"
+    source: visitdekempen-kasteeltje
+    certainty: possible
+  - about: status
+    when: 1962
+    text: "Op foto's die volgens het archief uit september 1962 zijn, staat het huis er nog."
+    short: "Huis staat er nog"
+    photo: foto-kasteeltje-rhce-147184
+    source: foto-kasteeltje-rhce-147184
+    certainty: probable
+    wanted: "Zijn de foto's van het kasteeltje die volgens het archief uit september 1962 zijn, echt toen gemaakt?"
+  - about: shape
+    text: "In een van de korte kanten zit een deur met bovenlicht, in het midden tussen twee ramen."
+    source: [foto-kasteeltje-rhce-147183, foto-kasteeltje-rhce-147184]
+    certainty: probable
+  - about: shape
+    text: "Ook aan de achterkant zaten ramen: op de foto's zijn er drie beneden en drie op de verdieping te zien. Een deel van die kant is niet te zien door bomen en struiken."
+    source: [foto-kasteeltje-rhce-147182, foto-kasteeltje-rhce-147187]
+    certainty: probable
+  - about: feature
+    text: "Er staan nog oude bomen die passen bij de plek en de richting van het huis. Het duidelijkst is een rij van drie bomen van 17 tot 18 meter hoog, een paar meter uit elkaar. Die rij loopt langs de lange kant van het huis, waar de deur zit, op ongeveer 8 meter afstand. Dat maakt deze plek waarschijnlijker, maar het is geen bewijs."
+    source: [ahn5, foto-kasteeltje-hapert-hoek, foto-kasteeltje-pc55, foto-plek-kasteeltje-rosdoek]
+    certainty: possible
+  - about: shape
+    text: "Van de korte kant bij het bijgebouw is op een foto uit 1962 maar een deel te zien. Dat deel zit vol klimop. Er is geen raam te zien, maar dat bewijst niet dat er geen was."
+    source: foto-kasteeltje-rhce-147188
+    certainty: probable
+  - about: shape
+    text: "Het bijgebouw had aan de achterkant een plankendeur en een klein raam. In de lange muur die van het huis af stond, zat nog een klein raam, en aan de binnenplaats een raam met kleine ruitjes. Tussen het huis en het bijgebouw stond een muur met een doorgang."
+    source: [foto-kasteeltje-rhce-147188, foto-kasteeltje-rhce-147185]
+    certainty: probable
+  - about: shape
+    text: "De korte muren van het bijgebouw staken een stukje boven het dak uit. Bij de nok was dat volgens onze meting 25 tot 30 cm. Zulke kleine randen tekenen we niet."
+    source: [foto-kasteeltje-rhce-147187, foto-kasteeltje-hapert-hoek]
+    certainty: probable
+  - about: shape
+    text: "Aan de binnenplaats zat ook een brede donkere opening. Die staat maar voor een deel op de foto. We weten dus niet hoe breed die was en waar die voor diende. Daarom staat de opening niet in het 3D-model."
+    source: foto-kasteeltje-rhce-147185
+    certainty: possible

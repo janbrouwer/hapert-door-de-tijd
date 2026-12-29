@@ -1,0 +1,31 @@
+title: "Oude kerktoren Hapert"
+kind: "photo"
+creator: "Kempenmen"
+publisher: "Wikimedia Commons"
+year: 1956
+url: "https://commons.wikimedia.org/wiki/File:Oude_kerktoren_Hapert.jpg"
+license: "unknown"
+attribution: "Geplaatst door Kempenmen op Wikimedia Commons"
+image: "commons-oude-kerktoren-hapert.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. Het jaar 1956 staat in de beschrijving op Commons. De uploader noemt de foto eigen werk van 27 januari 2017, maar dat is de dag waarop een gedrukte foto is gefotografeerd: het drukraster is te zien. Wie de foto in 1956 maakte en uit welk boek die komt, weten we niet."
+accessed: "2026-12-27"
+shows:
+  - what: "oude-kerktoren"
+    text: "De beschrijving op Wikimedia Commons gaat over de sloop van de kerktoren in Hapert"
+    certainty: probable
+  - what: "kerkhofpoort-oud"
+    text: "Links op de foto staan twee palen met een hek ernaast, voor het kerkhof"
+    certainty: probable
+viewpoint:
+  rd: [145638.6, 375430.6]
+  margin: 22
+  eyeHeight: 30.32
+  bearing: 27.95
+  pitch: 13.5
+  roll: -4.34
+  size: [1280, 1772]
+  focalLength: 2422.3
+  center: [617.8, 865.4]
+  certainty: possible
+  text: "Op de foto valt de spits net naar beneden. In het 3D-model staat hij nog recht op de toren."
+  provenance: "We hebben deze plek berekend met de muren, de ramen en de wijzerplaat van de toren en de twee palen van de kerkhofpoort op de foto. Een huis uit 1928 is niet op de foto te zien. We hebben de plek daarom zo gekozen dat dat huis ook in het 3D-model niet voor de poort staat. Waar de toren precies stond, weten we niet zeker. Stond hij ergens anders, dan stond de fotograaf ook ergens anders."

@@ -1,0 +1,30 @@
+title: "Ronde stenen grondzeiler van opzij gefotografeerd - AMR Molenfoto - 20540282 - RCE"
+kind: "photo"
+creator: "Frank Terpstra"
+publisher: "Wikimedia Commons"
+year: 2002
+url: "https://commons.wikimedia.org/wiki/File:Ronde_stenen_grondzeiler_van_opzij_gefotografeerd_-_AMR_Molenfoto_-_20540282_-_RCE.jpg"
+versions:
+  - { name: "RCE", url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/9d16a81f-bf2a-a853-b326-3ebb1b541219/media/192a4acb-b9ed-a470-e157-592651bf0bf1" }
+license: "CC-BY-SA-4.0"
+attribution: "Frank Terpstra, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-ronde-stenen-grondzeiler-van-opzij-gefotografeerd-amr-molenfoto-205402-b.jpg"
+note: "Licentie op de Commons-pagina: \"CC BY-SA 4.0\" https://creativecommons.org/licenses/by-sa/4.0. De Rijksdienst voor het Cultureel Erfgoed heeft dezelfde foto als FE_22249-05, met licentie CC BY-SA 3.0: https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/9d16a81f-bf2a-a853-b326-3ebb1b541219/media/192a4acb-b9ed-a470-e157-592651bf0bf1 . Het archief noemt Molenstraat 34 bij deze foto."
+accessed: "2026-12-26"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel of de beschrijving van deze foto op Wikimedia Commons wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145604.44, 375052.45]
+  margin: 0.7
+  eyeHeight: 31.2
+  bearing: 12.67
+  pitch: 16.78
+  roll: 0.56
+  size: [900, 1200]
+  focalLength: 1244.2
+  center: [444.5, 603.6]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de ramen, de kap en de wieken van de molen op de foto, en met huizen op de achtergrond die er nog staan."

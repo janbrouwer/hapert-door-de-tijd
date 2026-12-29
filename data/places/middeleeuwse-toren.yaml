@@ -1,0 +1,51 @@
+name: "Middeleeuwse toren"
+kind: building
+icon: church
+locality: Hapert
+location:
+  description: "Aan het Kerkeneind, nu Oude Provincialeweg 69, aan de westkant van de kerk"
+  rd: [145262, 375754]   # the tower symbol on the cadastral map of about 1832, after we fitted that map to the roads and parcels of today
+  margin: 6
+wanted: "Van welk gebouw is het dak links onderaan op de sloopfoto uit 1902?"
+claims:
+  - about: start
+    when: 1350
+    circa: true
+    text: "De toren zou net als de kerk rond 1350 zijn gebouwd."
+    short: "Toren gebouwd"
+    source: wiki-hapert-plaats
+    certainty: possible
+  - about: change
+    when: 1775
+    text: "De toren kreeg een nieuwe, eenvoudige spits met vier kanten. Die kostte 240 gulden."
+    short: "Nieuwe spits"
+    source: panken-hapert
+    certainty: probable
+  - about: feature
+    text: "De toren had heel dikke muren. Aan de buitenkant zaten steunberen: uitstekende stukken muur die de toren stevig houden, met tufsteen erin verwerkt. Tufsteen komt niet uit deze streek. Binnen ging een stenen wenteltrap met 65 treden omhoog."
+    short: "Dikke muren"
+    source: panken-hapert
+    certainty: probable
+  - about: feature
+    text: "In de toren hing een klok uit 1746. Volgens een oude beschrijving klonk die altijd vals. Later hing hij in de nieuwe toren aan de Kerkstraat."
+    short: "Klok uit 1746"
+    source: [panken-hapert, wiki-hapert-plaats]
+    certainty: probable
+  - about: end
+    when: 1902
+    text: "Hapert had even twee kerktorens. Deze stond op het Kerkeneind, al sinds 1857 zonder kerk. In 1901 kreeg de nieuwe kerk aan de Kerkstraat een eigen toren, en toen moest de oude weg. In april 1902 werd hij afgebroken en het sloopmateriaal verkocht. Er is een foto van de sloop, van 17 april."
+    heading: "De middeleeuwse toren verdwijnt"
+    short: "Toren afgebroken"
+    source: [wiki-hapert-plaats, panken-hapert, kempenland-weg-zoeken-hapert, foto-afbraak-toren-1902]
+    certainty: probable
+  - about: feature
+    when: 1916
+    text: "Het kerkbestuur verkocht de grond waar de kerk had gestaan. Het huis op die plek heette tot voor kort 'den oude Toren', naar deze toren."
+    short: "Grond verkocht"
+    source: wiki-hapert-plaats
+    certainty: probable
+  - about: feature
+    text: "Het huis dat er nu staat, is in 1934 gebouwd als woning voor de burgemeester."
+    short: "Huis uit 1934"
+    source: erfgoedregister-bladel-2017
+    certainty: probable

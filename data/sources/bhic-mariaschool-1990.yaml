@@ -1,0 +1,74 @@
+title: "R.K. School, Kerkstraat 11"
+kind: "photo"
+creator: "Wies van Leeuwen, Provincie Noord-Brabant"
+publisher: "Brabants Historisch Informatie Centrum (BHIC)"
+year: 1990
+url: "https://www.bhic.nl/memorix/images/search/detail/d21f6a38-45fa-11e3-a613-837f7d9c4d77"
+license: "unknown"
+attribution: "BHIC, PNB001038440, 29 mei 1990"
+image: "bhic-pnb001038440.jpg"
+note: "Uit het Monumenten Inventarisatie Project."
+accessed: "2026-12-25"
+shows:
+  - what: mariaschool
+    text: "In het archief staat bij deze foto: Kerkstraat 11, het adres van de school"
+    certainty: probable
+viewpoint:
+  rd: [145590.3, 375603.4]
+  margin: 5.1
+  eyeHeight: 30.08
+  bearing: 49.63
+  pitch: 4.02
+  roll: 1.23
+  size: [640, 428]
+  focalLength: 660.8
+  center: [323.3, 217.5]
+  certainty: possible
+  text: "De tuinmuur, de bomen en de lantaarnpaal staan niet in het 3D-model."
+  provenance: "We hebben de maten van de school en de plek van de fotograaf in één keer berekend, uit deze foto en twee andere. Rechts achter de school zie je een muur van het schoolgebouw aan de Bernhardstraat 4. We weten hoe hoog dat gebouw was, want dat is later vanuit een vliegtuig gemeten. Met die muur hebben we de berekening achteraf gecontroleerd, en die bleek te kloppen. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was. De fotograaf kan een paar meter verderop hebben gestaan, vooral omdat we op oude kaarten niet precies kunnen zien waar de school stond."
+  evidence:
+    subject: [145620.14, 375632.96]
+    distances: [20, 80]
+    subjectMargin: 4
+    points:
+      - { name: "Lutl", rd: [145617.89, 375641.34], nap: 36.71, pixel: [163.3, 172.0], error: 2, margin: 0.15 }
+      - { name: "Lubl", rd: [145617.89, 375641.34], nap: 33.82, pixel: [163.3, 213.3], error: 2, margin: 0.15 }
+      - { name: "Lutr", rd: [145619.06, 375636.97], nap: 36.71, pixel: [218.3, 167.3], error: 2, margin: 0.15 }
+      - { name: "Lubr", rd: [145619.06, 375636.97], nap: 33.82, pixel: [218.3, 210.7], error: 2, margin: 0.15 }
+      - { name: "Mutl", rd: [145619.01, 375635.06], nap: 36.71, pixel: [236.7, 162.7], error: 2, margin: 0.15 }
+      - { name: "Mutr", rd: [145620.19, 375630.67], nap: 36.71, pixel: [299.0, 158.0], error: 2, margin: 0.15 }
+      - { name: "Mubl", rd: [145619.01, 375635.06], nap: 33.82, pixel: [237.3, 207.3], error: 2, margin: 0.15 }
+      - { name: "Mubr", rd: [145620.19, 375630.67], nap: 33.82, pixel: [299.3, 204.0], error: 2, margin: 0.15 }
+      - { name: "Rutl", rd: [145621.2, 375629.01], nap: 36.71, pixel: [331.0, 155.0], error: 2, margin: 0.15 }
+      - { name: "Rubl", rd: [145621.2, 375629.01], nap: 33.82, pixel: [331.7, 201.7], error: 2, margin: 0.15 }
+      - { name: "Lbtl", rd: [145617.87, 375641.42], nap: 32.45, pixel: [162.7, 233.3], error: 2, margin: 0.15 }
+      - { name: "Lbbl", rd: [145617.87, 375641.42], nap: 29.65, pixel: [162.7, 274.3], error: 2, margin: 0.15 }
+      - { name: "Lbtr", rd: [145619.08, 375636.9], nap: 32.45, pixel: [219.7, 231.7], error: 2, margin: 0.15 }
+      - { name: "Lbbr", rd: [145619.08, 375636.9], nap: 29.65, pixel: [220.0, 273.3], error: 2, margin: 0.15 }
+      - { name: "Mbtl", rd: [145618.99, 375635.12], nap: 32.45, pixel: [237.3, 229.3], error: 2, margin: 0.15 }
+      - { name: "Mbbr", rd: [145620.22, 375630.56], nap: 29.65, pixel: [302.3, 271.7], error: 2, margin: 0.15 }
+      - { name: "Rbtl", rd: [145621.17, 375629.09], nap: 32.45, pixel: [331.7, 225.0], error: 2, margin: 0.15 }
+      - { name: "Rbbr", rd: [145622.4, 375624.53], nap: 29.65, pixel: [405.7, 269.3], error: 2, margin: 0.15 }
+      - { name: "chN", rd: [145621.02, 375643.48], nap: 43.28, pixel: [181.0, 92.5], error: 2, margin: 0.15 }
+      - { name: "chNb", rd: [145622.28, 375643.5], nap: 43.28, pixel: [193.5, 96.0], error: 2, margin: 0.15 }
+      - { name: "chN_", rd: [145621.02, 375643.48], nap: 41.67, pixel: [181.3, 113.5], error: 2, margin: 0.15 }
+      - { name: "mcl", rd: [145619.43, 375633.49], nap: 43.15, pixel: [257.0, 61.5], error: 2, margin: 0.15 }
+      - { name: "mcr", rd: [145619.79, 375632.16], nap: 43.15, pixel: [275.5, 60.0], error: 2, margin: 0.15 }
+      - { name: "J", rd: [145624.18, 375634.05], nap: 42.33, pixel: [300.5, 89.2], error: 2, margin: 0.15 }
+      - { name: "wSe", rd: [145625.19, 375616.03], nap: 32.54, pixel: [570.0, 213.5], error: 2, margin: 0.15 }
+      - { name: "WwSRt", rd: [145625.29, 375617.33], nap: 31.86, pixel: [545.5, 224.5], error: 2, margin: 0.15 }
+      - { name: "WwSRb", rd: [145625.29, 375617.33], nap: 29.39, pixel: [547.0, 271.3], error: 2, margin: 0.15 }
+      - { name: "WwNlb", rd: [145616.79, 375649.03], nap: 29.39, pixel: [91.5, 278.5], error: 2, margin: 0.15 }
+    lines:
+      - { name: "rN-rS", from: [145621.61, 375643.63, 42.33], to: [145626.74, 375624.51, 42.33], pixels: [[197.0, 104.5], [410.0, 72.6]], error: 2, margin: 0.25 }
+      - { name: "eN-eS", from: [145617.55, 375642.55, 37.77], to: [145622.68, 375623.42, 37.77], pixels: [[152.0, 157.8], [415.0, 127.0]], error: 2, margin: 0.25 }
+      - { name: "cN0-cN1", from: [145617.57, 375642.55, 28.5], to: [145617.57, 375642.55, 37.5], pixels: [[148.8, 170.0], [148.5, 270.0]], error: 2, margin: 0.25 }
+      - { name: "rS-bS", from: [145626.74, 375624.51, 42.33], to: [145630.74, 375625.58, 37.77], pixels: [[443.5, 100.0], [457.5, 150.0]], error: 2, margin: 0.25 }
+      - { name: "wSr-wSe", from: [145628.35, 375621.19, 36.6], to: [145625.19, 375616.03, 32.54], pixels: [[520.0, 170.5], [555.0, 200.5]], error: 2, margin: 0.25 }
+      - { name: "wSj-wSr", from: [145627.41, 375624.69, 36.6], to: [145628.35, 375621.19, 36.6], pixels: [[462.0, 158.5], [484.0, 157.2]], error: 2, margin: 0.25 }
+      - { name: "wSm-wSe", from: [145623.17, 375623.55, 32.54], to: [145625.19, 375616.03, 32.54], pixels: [[445.0, 217.5], [555.0, 212.7]], error: 2, margin: 0.25 }
+      - { name: "wNr-wNe", from: [145621.33, 375647.39, 36.6], to: [145616.0, 375650.33, 32.54], pixels: [[147.0, 188.5], [88.0, 226.5]], error: 2, margin: 0.25 }
+      - { name: "wNe-wNm", from: [145616.0, 375650.33, 32.54], to: [145618.05, 375642.68, 32.54], pixels: [[112.0, 234.7], [146.0, 232.5]], error: 2, margin: 0.25 }
+      - { name: "wNc0-wNc1", from: [145616.53, 375650.02, 28.5], to: [145616.53, 375650.02, 31.5], pixels: [[80.5, 240.0], [80.5, 262.0]], error: 2, margin: 0.25 }
+      - { name: "wSe-wSk", from: [145625.19, 375616.03, 32.54], to: [145647.89, 375622.12, 32.54], pixels: [[585.0, 223.5], [603.0, 235.5]], error: 2, margin: 0.25 }
+      - { name: "CONTROLE bovenrand school Bernhardstraat 4", from: [145660.5, 375638.0, 31.2], to: [145661.0, 375624.0, 31.2], pixels: [[612, 245.3], [638, 245.3]], error: 2, margin: 0.5, check: true }

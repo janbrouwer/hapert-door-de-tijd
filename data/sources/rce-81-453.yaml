@@ -1,0 +1,30 @@
+title: "Ronde stenen grondzeiler schuin van opzij gefotografeerd, 81.453"
+kind: "photo"
+creator: "Gerard Dukker"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1963
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/f9aa394e-4fb3-7d8a-8150-861655d0599e/media/32428008-d829-17cd-7dce-4390b0bd684d"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Molen_-_Hapert_-_20035284_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed, 81.453"
+image: "rce-81-453.jpg"
+note: "Licentie op de RCE-record (gelezen 25-12-2026): \"http://creativecommons.org/licenses/by-sa/3.0/\". Voorwaarden: https://beeldbank.cultureelerfgoed.nl/rechten Wikimedia Commons biedt dezelfde foto aan als CC BY-SA 4.0 (standaardsjabloon RCE-license): https://commons.wikimedia.org/wiki/File:Molen_-_Hapert_-_20035284_-_RCE.jpg . Alleen het voorbeeld van de recordpagina (640x480)."
+accessed: "2026-12-26"
+shows:
+  - what: "molen-van-hapert"
+    text: "In het archief staat bij deze foto: Molenstraat 34"
+    certainty: probable
+viewpoint:
+  rd: [145599.02, 375037.86]
+  margin: 2.4
+  eyeHeight: 30.86
+  bearing: 12.55
+  pitch: 0.27
+  roll: 0.32
+  size: [1280, 1914]
+  focalLength: 2222.3
+  center: [638.6, 1391.9]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de ramen, de kap en de wieken van de molen op de foto, en met huizen op de achtergrond die er nog staan."

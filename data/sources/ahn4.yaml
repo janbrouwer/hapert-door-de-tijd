@@ -1,0 +1,9 @@
+# Heights and years of demolished buildings (pipeline/demolished.py)
+title: "Actueel Hoogtebestand Nederland 4 (AHN4)"
+kind: "dataset"
+creator: "Rijkswaterstaat, waterschappen en provincies"
+url: "https://www.ahn.nl/dataroom"
+license: "CC-BY-4.0"
+attribution: "AHN4"
+note: "Hier gevlogen in 2020 en 2021. Voor AHN4 zelf vonden we geen vermelding; die van de AHN DSM zegt \"geen beperkingen\". We houden de strengste licentie aan, zoals bij AHN5. Opgehaald via de dataroom van AHN op Ellipsis Drive."
+accessed: "2026-12-26"

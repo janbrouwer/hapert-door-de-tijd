@@ -1,0 +1,28 @@
+title: "Het kasteeltje, lange kant met de deur"
+kind: "photo"
+yearEstimate:
+  year: 1940
+  earliest: 1928
+  latest: 1955
+  text: "De donkere rand onder aan de muur is weg, net als op foto's uit 1962. Bij het huis staan jonge sparren op de plek waar op een oudere foto een stronk staat."
+creator: "Onbekend"
+url: "https://kkd4-7.synology.me/rosdoek/rosdoek-variant/68-rosdoek-145-2013-03/file"
+attribution: "Fotograaf onbekend, afgedrukt in De Rosdoek 145, maart 2013, blz. 23"
+image: ["kasteeltje-deurkant-rosdoek.jpg"]
+note: "Jaar, fotograaf en eigenaar onbekend."
+shows: [{"what": "kasteeltje-hapert", "text": "De foto staat zonder bijschrift bij het artikel over het kasteeltje", "certainty": "probable"}]
+license: "unknown"
+accessed: "2026-12-26"
+viewpoint:
+  rd: [145925.9, 375532.0]
+  margin: 10
+  eyeHeight: 29.36
+  bearing: 263.1
+  pitch: 4.93
+  roll: -0.01
+  size: [618, 488]
+  focalLength: 965.1
+  center: [304.2, 276.8]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de hoeken, de ramen en het dak van het huis op de foto. Waar het huis stond, weten we van oude kaarten. De oude bomen die er nog staan, kloppen daarmee."

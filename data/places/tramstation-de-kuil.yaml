@@ -1,0 +1,22 @@
+name: "Tramstation De Kuil"
+kind: building
+icon: tram
+locality: Hapert
+location:
+  description: "Aan de provinciale weg bij de wissel van de tram, tegenover het kasteeltje. Welk pand het was, weten we niet."
+  rd: [146105, 375697]
+  margin: 100
+wanted: "Welk pand was De Kuil, en staat het er nog?"
+claims:
+  - about: use
+    when: { earliest: 1897, latest: 1935 }
+    text: "De Kuil was een van de twee tramstations in Hapert."
+    short: "Tramstation"
+    source: visitdekempen-de-zwaan
+    certainty: probable
+  - about: feature
+    when: 1920
+    text: "Volgens een advertentie voor de veiling lag het kasteeltje tegenover tramstation Hapert-Kuil, bij de wissel van de tram en aan de provinciale weg. De veiling was in het tramstation."
+    short: "Veiling kasteeltje"
+    source: [rosdoek-145-kasteelke, krant-tilburgsche-1920-03-13]
+    certainty: probable

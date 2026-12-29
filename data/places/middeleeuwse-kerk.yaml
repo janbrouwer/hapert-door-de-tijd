@@ -1,0 +1,75 @@
+name: "Middeleeuwse kerk"
+kind: building
+icon: church
+locality: Hapert
+location:
+  description: "Aan het Kerkeneind, nu Oude Provincialeweg 69"
+  rd: [145277, 375754]   # nave and choir, read from the cadastral map of about 1832, after we fitted that map to the roads and parcels of today
+  margin: 6
+claims:
+  - about: feature
+    when: 1207
+    text: "Volgens een oude kroniek van de abdij van Tongerlo viel de kerk van Hapert in 1207 onder de kerk van Hoogeloon."
+    short: "Hoorde bij Hoogeloon"
+    source: panken-hapert
+    certainty: possible
+  - about: feature
+    when: 1310
+    text: "In 1310 werd de kerk van Hapert al genoemd."
+    short: "Kerk wordt genoemd"
+    source: wiki-hapert-plaats
+    certainty: probable
+  - about: start
+    when: 1350
+    circa: true
+    text: "De kerk en de toren zouden rond 1350 zijn gebouwd."
+    short: "Kerk gebouwd"
+    source: wiki-hapert-plaats
+    certainty: possible
+  - about: use
+    when: { earliest: 1648, latest: 1798 }
+    text: "Van 1648 tot 1798 gebruikten de protestanten de kerk."
+    short: "Voor protestanten"
+    source: [panken-hapert, wiki-hapert-plaats]
+    certainty: probable
+  - about: change
+    when: 1800-11-09
+    text: "Bij een zware storm stortte het dak in. De kerk werd daarna minder hoog opgebouwd. Dat kon je nog zien aan de muur van de toren."
+    short: "Dak ingestort"
+    source: panken-hapert
+    certainty: probable
+  - about: use
+    when: 1819
+    text: "De katholieken kregen de kerk terug. Ze was in 1809 al aan hen toegewezen, maar er was onenigheid over het geld dat de protestanten ervoor moesten krijgen."
+    short: "Kerk weer katholiek"
+    source: wiki-hapert-plaats
+    certainty: probable
+  - about: use
+    when: 1820
+    text: "Volgens een oude beschrijving van Hapert namen de katholieken de kerk al in 1798 over. Het gebouw was verwaarloosd. Pas in 1820 knapten ze het op en gingen ze er weer naar de kerk."
+    short: "Weer in gebruik"
+    source: panken-hapert
+    certainty: probable
+  - about: end
+    when: 1857
+    text: "De kerk werd afgebroken. De stenen en ander materiaal zijn voor het grootste deel gebruikt voor de nieuwe kerk. De toren bleef staan. Op de tekening uit 1832 staat de kerk er nog, rechts."
+    heading: "De middeleeuwse kerk verdwijnt"
+    short: "Oude kerk gesloopt"
+    photo: commons-katholieke-en-hervormde-kerk-hapert
+    source: [wiki-hapert-plaats, panken-hapert]
+    certainty: probable
+  - about: feature
+    text: "Rond de kerk lag het kerkhof. De katholieken kregen in 1858 een nieuw kerkhof bij de nieuwe kerk. Daarna werden hier alleen nog protestanten begraven."
+    short: "Kerkhof eromheen"
+    source: panken-hapert
+    certainty: probable
+  - about: feature
+    text: "De kerk was gewijd aan de heilige Severinus. Het erfgoedregister van de gemeente noemt Servatius."
+    short: "Sint-Severinus"
+    source: [panken-hapert, erfgoedregister-bladel-2017]
+    certainty: probable
+  - about: feature
+    text: "Waar de kerk stond, hebben we gemeten op de kadasterkaart van rond 1832. De kerk staat daar als perceel C 555, het kerkhof als C 556."
+    short: "Op de kadasterkaart"
+    source: minuutplan-hapert-c02
+    certainty: probable

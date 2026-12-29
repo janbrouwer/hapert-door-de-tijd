@@ -1,0 +1,32 @@
+name: "G. Ros TV-Video-Hifi"
+kind: building
+icon: house
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 68-70"
+bag: "1728100000002370"
+wanted: "Zat de winkel van Ros hier al vóór 1988? En wie heeft een foto van de winkel die we mogen laten zien?"
+claims:
+  - about: use
+    text: "In dit pand zat vroeger de winkel G. Ros TV-Video-Hifi."
+    short: "Winkel van G. Ros"
+    source: mondeling-winkel-ros
+    certainty: possible
+  - about: use
+    when: { earliest: 1988, latest: 2014 }
+    text: "Het bedrijf G. Ros TV-Video-Hifi stond van 1 januari 1988 tot en met 31 december 2014 op dit adres ingeschreven bij de Kamer van Koophandel."
+    short: "Ros TV-Video-Hifi"
+    source: kvk-winkel-ros
+    certainty: probable
+  - about: feature
+    when: 2010
+    text: "Boven de etalage hing een breed bord met ROS en TV-VIDEO-HIFI. Op de ruiten stonden merken als Philips, JVC, Pioneer, Bose en Sharp."
+    short: "Reclame van Ros"
+    source: [straatbeeld-ros-2010-10, straatbeeld-ros-2010-08]
+    certainty: certain
+  - about: status
+    when: 2016
+    text: "Het pand stond te koop. Het bord van Ros hing er nog."
+    short: "Pand te koop"
+    source: straatbeeld-ros-2016-05
+    certainty: certain

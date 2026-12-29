@@ -1,0 +1,15 @@
+name: "Tijnplein"
+kind: grounds
+locality: Hapert
+location:
+  description: "Bernhardstraat, waar basisschool Het Palet stond"
+  rd: [145707, 375613]          # middle of the large southern part of parcel Hoogeloon F 2052
+  margin: 40
+wanted: "Heeft de gemeenteraad de naam Tijnplein officieel vastgesteld, en wanneer?"
+claims:
+  - about: start
+    when: 2025-08-18
+    text: "Het plein is vernoemd naar Tijn Kolsteren uit Hapert. Zijn nagellakactie voor Serious Request bracht in december 2016 2,5 miljoen euro op voor het Rode Kruis. Leerlingen van Het Palet openden het plein op 18 augustus 2025."
+    heading: "Tijnplein geopend"
+    source: [omroep-brabant-2025-07-11, gemeente-centrumplan-hapert, raad-bladel-2025-11-11]
+    certainty: probable

@@ -1,0 +1,111 @@
+<!-- The one page of the viewer: the fixed controls and dialogs; the code in src/ fills them. Visitor texts are Dutch. -->
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The site does not belong in search engines -->
+<meta name="robots" content="noindex">
+<title>Hapert door de tijd</title>
+<meta name="description" content="De geschiedenis van Hapert en Dalem als 3D-landschap met een tijdlijn. Elk pand en verhaal verwijst naar een bron.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233a3a3c'/%3E%3Cpath d='M5 18 16 9l11 9v8H5z' fill='%23f2f2f4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+<main>
+  <div id="landscape" class="landscape" tabindex="0" role="application" aria-label="3D-landschap. Sleep om te schuiven, scroll om te zoomen, tik op een pand of grondlaag voor meer informatie. Met het toetsenbord: pijltjes, plus en min."></div>
+
+  <header class="title">
+    <h1>Hapert door de tijd</h1>
+    <div aria-live="polite"><p id="year" class="year"></p><p class="story"><span id="change"></span> <span id="story"></span></p></div>
+    <p id="loading" class="loading" role="status" hidden></p>
+    <p id="load-failed" class="loading" role="alert" hidden>Het landschap kon niet worden geladen. Probeer het later nog eens.</p>
+    <div id="follow-row" hidden><button type="button" id="follow-close" class="glass"><span id="follow-name"></span><b>Toon alles</b></button><span id="when-text"></span></div>
+  </header>
+
+  <button type="button" id="settings" class="button glass" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>Weergave</button>
+
+  <section id="panel" class="panel glass" aria-label="Weergave" hidden>
+    <div id="view-modes" class="segments" role="group" aria-label="Weergave"></div>
+    <div class="row" role="group" aria-label="Ondergrond">
+      <button type="button" id="map" aria-pressed="true">Kaart</button>
+      <input id="mix" type="range" min="0" max="100" step="5" autocomplete="off" aria-label="Van kaart naar luchtfoto">
+      <button type="button" id="photo" aria-pressed="false">Luchtfoto</button>
+    </div>
+    <p id="shape" class="explanation" hidden></p>
+    <div id="legend"></div>
+    <div class="row">
+      <label for="factor">Hoogte</label>
+      <input id="factor" type="range" min="1" max="10" step="1">
+      <output id="factor-value"></output>
+    </div>
+    <div id="trees-section" hidden>
+      <label for="trees"><span>Bomen</span><input id="trees" type="checkbox" checked autocomplete="off"></label>
+      <p id="trees-message" class="explanation" role="status" hidden></p>
+    </div>
+    <div id="parcels-section" hidden>
+      <label for="parcels"><span>Percelen van nu</span><input id="parcels" type="checkbox" autocomplete="off"></label>
+      <p id="parcels-message" class="explanation" role="status" hidden></p>
+    </div>
+  </section>
+
+  <div id="now-line" hidden></div>
+  <button type="button" id="now" class="glass" aria-expanded="false" aria-label="Nu: vergelijk met vandaag" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg>Nu</button>
+
+  <div class="navigation">
+    <button type="button" id="compass" class="icon glass round" aria-label="Noorden boven"><svg viewBox="0 0 20 20" aria-hidden="true"><g><path class="north" d="M10 2.5 13 10H7z"/><path class="south" d="M10 17.5 7 10h6z"/></g></svg></button>
+    <button type="button" id="tilt" class="icon glass round" aria-label="Van boven bekijken">2D</button>
+    <div class="zoom glass"><button type="button" id="zoom-in" aria-label="Inzoomen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" id="zoom-out" aria-label="Uitzoomen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button></div>
+  </div>
+
+  <div id="labels" class="labels"></div>
+
+  <section class="time glass" aria-label="Verhalen en tijd">
+    <div id="story-row" class="window"><ul class="cards" aria-label="Verhalen"></ul></div>
+    <button type="button" id="previous" class="icon"><svg class="wide" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg><svg class="narrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+    <div class="scale"><input id="slider" type="range" min="0" max="1000" step="1" aria-label="Tijd"><div id="anchors" aria-hidden="true"></div></div>
+    <button type="button" id="next" class="icon"><svg class="wide" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg><svg class="narrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+  </section>
+
+  <footer class="footer"><button type="button" id="open-sources">Bronnen</button><p id="attribution"></p></footer>
+</main>
+
+<dialog id="sources" aria-labelledby="sources-heading"><div class="dialog-header"><h2 id="sources-heading">Bronnen</h2><button type="button" data-close>Sluiten</button></div><div id="sources-content"></div></dialog>
+
+<dialog id="photo-mode" aria-labelledby="photo-mode-name">
+  <img class="haze" alt=""><img class="photo" alt="">
+  <div class="shadow"></div>
+  <header><h2 id="photo-mode-name"></h2><p></p><p class="counter"></p></header>
+  <button type="button" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg>Terug</button>
+  <button type="button" class="arrow previous" aria-label="Vorige foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg></button>
+  <button type="button" class="arrow next" aria-label="Volgende foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></button>
+  <section aria-label="Van foto naar nu">
+    <div class="ends"><span class="year-number"></span><span>3D-model</span></div>
+    <input class="mix" type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Schuif tussen foto en 3D-model">
+    <p class="model-year">3D-model in <span></span></p>
+    <input class="years" type="range" step="1" autocomplete="off" aria-label="Jaar van het 3D-model">
+    <div class="marks" aria-hidden="true"><i></i><span class="start"></span><span class="center">1950</span><span class="end">Nu</span></div>
+    <div class="buttons"><button type="button" class="about" aria-expanded="false" aria-controls="photo-mode-about">Over deze foto</button><button type="button" class="reset-year">Jaar van de foto</button></div>
+    <div class="about-photo" id="photo-mode-about">
+      <p class="at-source" hidden><b></b> <span></span> <a target="_blank" rel="noopener"></a></p>
+      <p class="demolished">Van sommige gesloopte gebouwen weten we te weinig. Die staan niet in het 3D-model.</p>
+      <p class="photo-source"><span class="creator"></span>, <a class="rights" target="_blank" rel="noopener"></a></p>
+      <p class="viewpoint"></p>
+    </div>
+    <div class="selected" hidden><p role="status"></p><button type="button">Bekijk op de kaart</button></div>
+    <p class="loading" role="status">Het landschap laadt nog.</p>
+    <p class="broken" role="status" hidden>De foto kon niet worden geladen.</p>
+  </section>
+</dialog>
+
+<script>
+// An error before the viewer runs means that something did not load. After that src/view/draw.js looks after the landscape
+for (const kind of ['error', 'unhandledrejection']) addEventListener(kind, (e) => {
+  if (window.viewer) return;
+  document.getElementById('load-failed').hidden = false;
+  console.error(e.reason ?? e.error ?? e.target.src ?? e.message);
+}, true); // capture: a script that does not load does not bubble
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

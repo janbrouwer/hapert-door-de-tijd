@@ -1,0 +1,28 @@
+name: "Den Tref"
+kind: building
+icon: house
+locality: Hapert
+location:
+  description: "Alexanderhof 7"
+bag: "1728100000000161"
+mapOnly: true
+related: [severinuskerk]
+wanted: "Vanaf wanneer was Den Tref het gemeenschapshuis, en wat zat er daarvoor in het gebouw? En wie heeft een foto van Den Tref?"
+claims:
+  - about: use
+    text: "Den Tref was een gemeenschapshuis: een plek waar mensen uit het dorp samenkwamen."
+    short: "Gemeenschapshuis"
+    source: [wiki-hapert-plaats, omroepbrabant-den-tref-2022]
+    certainty: probable
+  - about: status
+    when: 2022
+    text: "In augustus 2022 werd bekend dat het gebouw vanaf september leeg zou staan. Van 14 september tot uiterlijk 5 oktober zou er noodopvang komen voor hooguit 115 asielzoekers. Of dat ook zo is gegaan, weten we niet."
+    short: "Plan voor opvang"
+    source: omroepbrabant-den-tref-2022
+    certainty: probable
+  - about: change
+    when: 2022
+    text: "De verenigingen die Den Tref gebruikten, kregen in 2022 een plek in het nieuwe Hart van Hapert."
+    short: "Naar Hart van Hapert"
+    source: regioonline-hart-van-hapert
+    certainty: probable

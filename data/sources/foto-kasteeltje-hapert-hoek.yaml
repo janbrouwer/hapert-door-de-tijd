@@ -1,0 +1,31 @@
+title: "Foto van het kasteeltje van Hapert, schuin op de hoek"
+kind: "photo"
+yearEstimate:
+  year: 1928
+  earliest: 1910
+  latest: 1938
+  text: "De muur heeft nog een donkere rand onderaan. Op latere foto's is die weg. Er staat ook nog een boom waar later alleen een stronk staat."
+creator: "Onbekend"
+url: "https://www.visitdekempen.com/nl/locaties/10724337/kasteeltje-hapert"
+license: "unknown"
+attribution: "Fotograaf onbekend, gepubliceerd door Visit De Kempen"
+note: "De versie op de website lijkt bewerkt."
+accessed: "2026-12-26"
+image: ["kasteeltje-hoek-visitdekempen.jpg"]
+shows:
+- what: kasteeltje-hapert
+  text: Visit de Kempen toont de foto bij het kasteeltje
+  certainty: probable
+viewpoint:
+  rd: [145928.9, 375513.2]
+  margin: 10
+  eyeHeight: 28.7
+  bearing: 287.5
+  pitch: 6.21
+  roll: 0.94
+  size: [2200, 1303]
+  focalLength: 2542.3
+  center: [1387.6, 863.4]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de hoeken, de ramen en het dak van het huis op de foto. Waar het huis stond, weten we van oude kaarten. De oude bomen die er nog staan, kloppen daarmee."
