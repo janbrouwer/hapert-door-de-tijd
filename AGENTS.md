@@ -104,7 +104,7 @@ Change these only with a reason in the pull request.
 |---|---|
 | Git hooks | commit and push, only after `git config core.hooksPath .githooks` |
 | `Check` (`.github/workflows/check.yml`) | every pull request, and before a deploy |
-| `Deploy` (`.github/workflows/deploy.yml`) | started by hand: `Check`, then the site to GitHub Pages |
+| `Deploy` (`.github/workflows/deploy.yml`) | every push to `main`, or started by hand: `Check`, then the site to GitHub Pages |
 
 `Check` fails on:
 

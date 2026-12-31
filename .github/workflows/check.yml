@@ -1,4 +1,4 @@
-# Checks tests and repository rules on every pull request, on main and before a deploy.
+# Checks tests, build and repository rules on every pull request, on main and before a deploy.
 name: Check
 on:
   pull_request:
@@ -17,6 +17,7 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn test
+      - run: yarn build
       - run: node scripts/check-repo.mjs
 
   pr-message:
