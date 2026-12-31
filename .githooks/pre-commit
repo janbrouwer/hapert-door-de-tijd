@@ -4,3 +4,5 @@ set -e
 node scripts/check-repo.mjs
 # The repository check reads the disk, so also refuse a staged binary file that is gone or changed there
 if git diff --cached --numstat --diff-filter=d -- . ':!public' ':!docs/viewer.jpg' | grep "^-"; then echo "commit refused: binary file outside public/" >&2; exit 1; fi
+# The linter needs the packages, which a checkout without yarn install lacks
+if [ -d node_modules/@biomejs ]; then yarn lint; else echo "lint skipped: run yarn install first" >&2; fi
