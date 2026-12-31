@@ -4,19 +4,20 @@ Rules and gotchas the code does not show, for people and coding agents. Project 
 
 ## Getting started
 
-Needs Git and Node 24 or later (`.node-version`).
-
 ```sh
 git clone https://github.com/janbrouwer/hapert-door-de-tijd && cd hapert-door-de-tijd
 corepack enable
 yarn install
-git config core.hooksPath .githooks
+yarn dev
 ```
 
-The checks to run before a pull request: what [`Check` runs](#real-gates).
+`yarn install` sets `core.hooksPath` to `.githooks` in this clone, in place of your own. Check: `git config core.hooksPath` prints `.githooks`; if not, run `git config core.hooksPath .githooks`.
+
+Before a pull request leaves draft: [Close-out](#close-out).
 
 | I want to change | Start in |
 |---|---|
+| The viewer | `src/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
 ## Principle: the smallest thing that works
@@ -28,7 +29,12 @@ The checks to run before a pull request: what [`Check` runs](#real-gates).
 
 | Command | Use it to |
 |---|---|
+| `yarn dev` | run the viewer on this computer |
 | `yarn test` | run all tests |
+| `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
+| `yarn build` | make the whole site in `dist/` |
+| `yarn preview` | serve `dist/` on this computer |
+| `yarn vite preview --host` | look at `dist/` on a phone in the same network |
 | `node scripts/check-repo.mjs` | look for what may never be committed |
 
 ## Settled decisions
@@ -38,6 +44,8 @@ Change these only with a reason in the pull request.
 | Area | Decision | Written down in |
 |---|---|---|
 | Packages | Yarn through Corepack, never npm or npx | `packageManager` in `package.json` |
+| Hosting | GitHub Pages, in a subfolder: all addresses relative, never one that starts with `/` | `vite.config.js` |
+| Format and lint | Biome for JavaScript and CSS; it never sorts imports, because their order is the load order | `biome.jsonc` |
 
 ## Non-negotiables
 
@@ -54,7 +62,6 @@ Change these only with a reason in the pull request.
 - A test guards behaviour someone can observe: an exported function, a command, what is on the screen. Never the inside of a module.
 - One rule, one test, at the lowest layer that owns it.
 - A bug fix starts with a failing test.
-- Before a pull request leaves draft, delete the tests that cannot fail in CI or that repeat the signal of another.
 - No tests that read back what they just set.
 
 ## Changes and removals
@@ -68,7 +75,8 @@ Change these only with a reason in the pull request.
 - Dutch on screen and in the texts of the data: think it in Dutch, never translate it, and have a fresh reader read it before merge.
 - No em or en dashes.
 - Every code file opens with a comment: why it exists and its scope, in one line.
-- Names carry the meaning. Any other comment says only a why the code cannot show.
+- Names are English and carry the meaning; Dutch only for the name of a place, a register or a source. Any other comment says only a why the code cannot show.
+- At most 400 lines in a code or test file, 16,000 characters in a Markdown file. Longer only with `Limit <number> lines: <why it stays one file>` (or `characters`) in the first ten lines.
 - Docs are lists and tables, with only what a reader acts on or would get wrong without it.
 - Never add a `CLAUDE.md` or `.claude/CLAUDE.md`: Claude Code then stops reading this file. The repository check refuses both.
 
@@ -83,40 +91,68 @@ Change these only with a reason in the pull request.
 
 | Hook | Refuses |
 |---|---|
-| `.githooks/commit-msg` | an AI attribution line, an em or en dash, a first line over 100 characters or ending in a full stop |
-| `.githooks/pre-commit`, `.githooks/pre-push` | what `node scripts/check-repo.mjs` finds: a tracked file in `private/`, `raw/` or `people/`, a `CLAUDE.md`, an npm lock file, a code file without a header comment, an em or en dash, an image or other binary file outside `public/` (not `docs/viewer.jpg`), a tracked file that `.gitignore` ignores |
+| `.githooks/commit-msg` | any co-author line, also for a person; the words `Generated with`; an em or en dash; a first line over 100 characters or ending in a full stop |
+| `.githooks/pre-commit`, `.githooks/pre-push` | what `node scripts/check-repo.mjs` [finds](#real-gates) |
+| `.githooks/pre-commit` | a failing `yarn lint`; skipped, with a message, in a checkout without `yarn install` |
 | `.githooks/pre-commit` | a binary file outside `public/` that is staged but gone or changed on disk |
+
+## Close-out
+
+The last commit before a pull request leaves draft, over every file in `git diff --name-only origin/main...HEAD`. After a review round: again for the files that round changed.
+
+| Step | Do |
+|---|---|
+| 1 | Delete development-only tests. A test is one when you cannot name the future mistake in this repo that turns it red in CI, or when another test turns red on the same mistake: of those two, one stays. |
+| 2 | Delete what the work left behind: replaced code, debug output, notes, plans. |
+| 3 | Opening comment: says why the file exists, and is still true after this change. |
+| 4 | Other comments: delete what repeats the code, tells its history or names a task. Rename or extract before you explain. |
+| 5 | Names: English, and clear without reading the body, as in [Writing](#writing). |
+| 6 | Docs: rewrite or delete every row this change made false. Add a row only for a why the code cannot show; rejected options go in the pull request description. |
+| 7 | Length: split a file where it does two things. Raise a `Limit` only when it does one. |
 
 ## Review checklist
 
+What no check sees:
+
 1. One change, no unrelated edits: [Commits and pull requests](#commits-and-pull-requests).
 2. Nothing in it that the case at hand does not need: [Principle](#principle-the-smallest-thing-that-works).
-3. Every new claim has a source, and nothing is invented: [Non-negotiables](#non-negotiables).
-4. Every new image may be published, and nothing private is in it: [Non-negotiables](#non-negotiables).
-5. New behaviour has one test, tests of replaced code are gone: [Tests](#tests).
-6. Old code and old references are gone: [Changes and removals](#changes-and-removals).
-9. A fresh reader read the new Dutch texts: [Writing](#writing).
-10. `ci-ok` is green and every thread is resolved: [Real gates](#real-gates).
+3. Every new claim has a source, every new image may be published, nothing private is in it: [Non-negotiables](#non-negotiables).
+4. New behaviour has a test, and each new test names a mistake it would catch: [Tests](#tests).
+5. Opening comments, other comments and names read well to someone who does not know the change; a new or raised `Limit` has a real reason: [Close-out](#close-out).
+6. No doc still says what this change made false: a check sees only files and names that are gone.
+7. The viewer was looked at on phone width.
+8. A fresh reader read the new Dutch texts: [Writing](#writing).
+9. `ci-ok` is green and every thread is resolved: [Real gates](#real-gates).
 
 ## Real gates
 
 | Gate | Runs on |
 |---|---|
-| Git hooks | commit and push, only after `git config core.hooksPath .githooks` |
+| Git hooks | commit and push, only after `yarn install` |
 | `Check` (`.github/workflows/check.yml`) | every pull request, and before a deploy |
 | `Deploy` (`.github/workflows/deploy.yml`) | every push to `main`, or started by hand: `Check`, then the site to GitHub Pages |
 
 `Check` fails on:
 
+- a `yarn.lock` that `yarn install --immutable` would change
+- a failing `yarn lint`
 - a failing `yarn test`
-- what `node scripts/check-repo.mjs` finds
+- a failing `yarn build`
+- what `node scripts/check-repo.mjs` finds:
+  - a tracked file in `private/`, `raw/` or `people/`, or one that `.gitignore` ignores; a `CLAUDE.md`; an npm lock file
+  - an image or other binary file outside `public/` (not `docs/viewer.jpg`)
+  - a mail address or the path of a home folder; an em or en dash
+  - a code file or hook without an opening comment; a file over its length limit
+  - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md` and `data/LICENSE.md`
+  - a doc that names, in backticks and with its folder, a file that no longer exists, or a name behind it
+  - a test that `yarn test` never runs
 - a title or description of a pull request that `.githooks/commit-msg` refuses (not Dependabot's)
 
 ### GitHub settings
 
 | Setting | Why |
 |---|---|
-| Ruleset on `main`: pull request, resolved threads and `ci-ok` required, squash only, no force push, no deletion, no bypass | otherwise a direct push gets in without review |
+| Ruleset on `main`: pull request, resolved threads and `ci-ok` required, squash only, no force push, no deletion, no bypass | otherwise a direct push deploys without review |
 | Merge: squash only, message from the pull request title and description | `pr-message` checks exactly that text |
 | Pages source: GitHub Actions | otherwise the deploy fails or a branch is served |
 | Environment `github-pages`: deploys from `main` only | `deploy.yml` can be started by hand on any branch; this is the only lock |
@@ -128,7 +164,10 @@ Change these only with a reason in the pull request.
 ### What nothing checks
 
 - The hooks are a help, not the gate: a commit pushed without them is public from the push on, also when `Check` turns red. Squash keeps it off `main`; GitHub keeps the commits of the pull request.
+- Links in Markdown.
 - A pull request from a fork can change the checks themselves: read every change to `.github/`, `.githooks/`, `scripts/` and `package.json` before merging.
+- How the viewer looks: open it at phone width.
+- Whether the [close-out](#close-out) was done.
 - Whether a license or a permission in a record is true.
 - Whether a fresh reader read the Dutch texts.
 - A name of a living person in free text (a claim, title, note): no check sees it, so the reviewer reads every new text for it.
@@ -139,5 +178,9 @@ Change these only with a reason in the pull request.
 
 ## Gotchas
 
+- A pull request of the Dependabot group `viewer-3d` needs a look at the 3D view before merge: the tests do not see the picture.
 - Node 25 and later ship without Corepack: use the version in `.node-version`.
 - Run `yarn install` in every worktree. Never share `node_modules` between worktrees with a symlink.
+- To publish the site again, start `deploy.yml` by hand on `main`. Never re-run an old run: it builds that old commit, so a photo that was taken down would come back.
+- Control files in `src/` import each other in circles: use an imported name only inside a function that runs later, otherwise the page stays blank.
+- A Dependabot update of Biome can change the format and turn `Check` red: run `yarn format` on its branch.

@@ -13,6 +13,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "postinstall": "git config core.hooksPath .githooks || true",
+    "format": "biome check --write .",
+    "lint": "biome ci --error-on-warnings .",
     "test": "node --test \"test/**/*.test.mjs\""
   },
   "dependencies": {
@@ -20,6 +23,7 @@
     "three": "0.186.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "vite": "8.4.6",
     "yaml": "2.9.1"
   }

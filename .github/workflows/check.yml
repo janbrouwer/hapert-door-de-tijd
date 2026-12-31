@@ -16,6 +16,7 @@ jobs:
           node-version-file: .node-version
       - run: corepack enable
       - run: yarn install --immutable
+      - run: yarn lint
       - run: yarn test
       - run: yarn build
       - run: node scripts/check-repo.mjs
