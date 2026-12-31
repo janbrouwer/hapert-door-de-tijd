@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
+// No HTML: the build keeps the comments in it, and every visitor can read them
 const COMMENT = {
   '.js': /^\/[/*]/,
   '.mjs': /^\/[/*]/,
@@ -13,7 +14,6 @@ const COMMENT = {
   '.py': /^#(?! \/\/\/)/,
   '.sh': /^#/,
   '.yml': /^#/,
-  '.html': /^<!--/,
 };
 
 const IMAGE = /\.(jpe?g|png|webp|gif|avif|svg|tiff?|bmp|heic|heif|ico)$/i;

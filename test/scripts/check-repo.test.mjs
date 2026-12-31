@@ -69,13 +69,14 @@ test('package-lock.json is reported', (t) => {
   assert.deepEqual(check(t, { 'package-lock.json': '{}\n' }), ['package-lock.json: npm lock file, use Yarn']);
 });
 
-test('data records, images and generated files need no header', (t) => {
+test('data records, images, generated files and the page need no header', (t) => {
   assert.deepEqual(
     check(t, {
       'data/sources/a.yaml': 'title: a\n',
       'public/images/a.jpg': '\0\u2014',
       'SOURCES.md': '# Sources\n',
       'yarn.lock': '',
+      'index.html': '<!doctype html>\n',
       'scripts/a.mjs': '#!/usr/bin/env node\n// Why.\n',
     }),
     [],
