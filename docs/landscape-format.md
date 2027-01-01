@@ -23,6 +23,7 @@ What a program that writes, or code that reads, `public/landscape/` and `public/
 | `public/landscape/<level>/<column>/<row>.height` | yes, for every cell |
 | `public/landscape/<level>/<column>/<row>.json` | yes, for every cell |
 | `public/landscape/<level>/<column>/<row>.webp` | with `relief` |
+| `public/landscape/trees/all.json`, `public/landscape/trees/<cell>.json` | with `trees` |
 | `public/landscape/smooth.bin` | with `smooth` |
 | `public/landscape/parcels.json` | with `hasParcels` |
 | `public/landscape/addresses.json` | no |
@@ -46,6 +47,7 @@ What a program that writes, or code that reads, `public/landscape/` and `public/
 | `mapFrom` | first year for which the drawn map holds; before it the viewer shows the old map | the old map in every year |
 | `mapYear` | year of the data behind the drawn map | no year of the map in view |
 | `heightYear` | year in which the heights were measured | no height year in view, no relief on photo and old map |
+| `trees` | `{ "year": 2024 }`: the year the trees were measured; set only when `trees/` exists. In an earlier year the viewer shows only three trees at the Belhuis, and those from 1890: the two brown beeches and a large tree that is no longer there (seen up to and including 2010) | the viewer does not offer trees |
 | `hasParcels` | `true` | the viewer does not offer parcels |
 | `countWithoutModel` | number of buildings left out because no 3D model exists | |
 | `relief` | `neutral`, `pixels`, `border`, see Relief | no relief |
@@ -135,6 +137,35 @@ BAG number to a list of addresses. A building without an address is missing.
 | `rings` | outline, then holes |
 
 - The BAG exists since about 2010: buildings demolished earlier are missing.
+
+## `trees/`
+
+A cell `"i_j"` is 400 x 400 m from `origin`. All sizes are whole decimeters; x and y from the south west corner of the cell, z above the ground.
+
+`all.json`: all trees together, per cell a flat list with nine numbers per tree. Enough for the simple shape and the trunk.
+
+```json
+{ "26_25": [670, 2330, 120, 80, 30, 0, -18, 5, 12] }
+```
+
+| Place | Meaning |
+|---|---|
+| 0, 1 | middle of the crown |
+| 2 | height |
+| 3 | width of the crown |
+| 4 | bottom of the crown |
+| 5 | 1 for the two brown beeches at the Belhuis (source `bomenstichting-1682879`), otherwise 0. Of no other tree do we know the kind |
+| 6, 7 | trunk, from the middle of the crown |
+| 8 | tint on the aerial photo of the summer of 2024 (source `luchtfoto-pdok`), a whole number: `5 × (light + 2) + (warm + 2)`. `light` and `warm` (yellow green against blue green) run from -2 to 2 compared with the median tree of the area. 12 is the median, also for a tree without a usable measurement |
+
+`<cell>.json`: per tree, in the same order as in `all.json`, the blobs of its crown, six numbers per blob (x, y, z and three radii).
+An empty list: no blobs, the viewer then takes one blob the size of the crown.
+
+```json
+[[670, 2330, 70, 30, 30, 20], []]
+```
+
+Not in here: trees of the past, kinds and seasons, and woodland as a closed canopy.
 
 ## `parcels.json`
 

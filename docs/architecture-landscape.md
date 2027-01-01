@@ -65,3 +65,13 @@
 | A layer younger than the chosen year is taken off; the thickness runs smoothly between the middles of the columns | the ground of now stays exact and shows no steps. What was worn away since is unknown | `src/landscape/subsurface.js`: `hiddenUnits`, `withoutLayers`, `thicknessAt`; `src/view/subsurface.js`: `applySubsurface` |
 | Before the cadastre the ground has the colour of the top layer, with 20% of one ground tint; colours run into each other, walls stay blocks | plants, fields and water of then are unknown; a wall shows the source itself. Not grain size as light and dark: that gave only noise | `src/landscape/subsurface.js`: `topLayers`, `topColors`, `groundTint`, `MIX`; `src/view/subsurface.js`: `GROUND_COLOR_GLSL` |
 | Raised ground (`NUAAOP`) takes the colour of a younger layer that the columns beside it have below theirs | otherwise the motorway shows as a straight stripe | `src/landscape/subsurface.js`: `NUAAOP`, `restore` |
+
+### Trees
+
+| Chosen | Why | Where |
+|---|---|---|
+| Three steps: far away every tree is one simple shape; close by a worker merges the blobs of each tree into a crown (grid of 2.5 or 2 m), one cell at a time, the nearest first | both shapes use the same measured width and height, so nothing jumps at the switch. Only what is in view stays merged, up to a fixed number of trees, for the memory of a phone | `src/view/trees.js`: `fineness`, `selectFine`; `src/view/tree-worker.js`: `merge` |
+| In photo mode the cells nearest to the photographer get the finest grid and the trunks, chosen for the viewpoint and not during the flight | the photographer stands among them | `src/view/trees.js`: `follow` |
+| Trees stand only from the year of the measurement; the two brown beeches (source `bomenstichting-1682879`, planted 1880 to 1890) stand from 1890 and grow from 1885, fast first and then ever slower, to their measured size. The growth is estimated and compared with photos of 1975 and the height measurement of 2011 | earlier we do not know whether the others stood there. The size of then is estimated, so before the measurement the beeches count as at most possible | `src/view/trees.js`: `BEECH_FROM`; `src/view/tree-shapes.js`: `SLOWING`, `treeMaterial` |
+| A large tree left of the drive of the Belhuis, gone now, stands from 1890 up to and including 2010, as at most possible | only the trunk could be measured, on photo `rce-166-595` of 1975: its spot is right to about 3 m and it was about 0.8 m thick. Estimated: the height of 17 m and the crown of 16 m in 1975, the growth and the year it vanished (gone on the height measurement of 2011) | `src/view/trees.js`: `GONE`, `addGone` |
+| Trunks count as at most possible | their spot is sometimes estimated | `src/view/tree-shapes.js`: `treeMaterial` |

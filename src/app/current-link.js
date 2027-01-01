@@ -7,6 +7,7 @@ import { s, originX, originY, DEGREES, MIX, HEIGHT } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { VIEWS } from '../view/view-modes.js';
 import { parcelsOn } from '../view/parcel-switch.js';
+import { treesOn } from '../view/tree-switch.js';
 
 export const currentLink = () => {
   const k = s.view;
@@ -25,6 +26,7 @@ export const currentLink = () => {
     now: s.now === null ? undefined : s.now * 100,
     height: sharedUniforms.uFactor.value === HEIGHT ? undefined : sharedUniforms.uFactor.value,
     parcels: parcelsOn() ? 1 : undefined,
+    trees: treesOn() ? undefined : 0,
     place: s.follow?.building.id,
     story: s.selection?.card?.id,
     layer: subsurface?.units[groundUniforms.uLayer.value]?.code,
