@@ -20,6 +20,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
+| The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
 | A check of the data | `scripts/data.mjs`, `scripts/data/`, `test/scripts/data/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
@@ -40,6 +41,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
 | `yarn graph <id>` | print everything known about one record; run `yarn data` first; the first letters of an id list the ids that start the same |
 | `node scripts/graph.mjs` | write `public/graph.json` and `public/llms.txt` from `public/data.json` |
+| `yarn wiki` | write `public/wiki/`; needs `public/data.json` and `public/graph.json` |
 | `yarn build` | make the whole site in `dist/` |
 | `yarn preview` | serve `dist/` on this computer |
 | `yarn vite preview --host` | look at `dist/` on a phone in the same network |
@@ -83,6 +85,7 @@ Change these only with a reason in the pull request.
 - Replacing code deletes the old code in the same change.
 - Renaming or removing a file, key or command: update every reference, in the docs too.
 - Never edit `SOURCES.md` or `public/data.json`: change `data/`, `scripts/data.mjs` or `scripts/data/`.
+- Never edit `public/graph.json`, `public/llms.txt` or `public/wiki/`: change the script that makes them.
 
 ## Writing
 
@@ -138,7 +141,7 @@ What no check sees:
 4. New behaviour has a test, and each new test names a mistake it would catch: [Tests](#tests).
 5. Opening comments, other comments and names read well to someone who does not know the change; a new or raised `Limit` has a real reason: [Close-out](#close-out).
 6. No doc still says what this change made false: a check sees only files and names that are gone.
-7. The viewer was looked at on phone width.
+7. The viewer and the wiki were looked at on phone width.
 8. A fresh reader read the new Dutch texts: [Writing](#writing).
 9. `ci-ok` is green and every thread is resolved: [Real gates](#real-gates).
 
@@ -186,7 +189,7 @@ What no check sees:
 - The hooks read the files on disk: a text file outside `data/`, `public/` and `SOURCES.md` that is staged differently gets through, and so does an earlier commit. `Check` reads the pushed files as they end up, not each commit.
 - Links in Markdown.
 - A pull request from a fork can change the checks themselves: read every change to `.github/`, `.githooks/`, `scripts/` and `package.json` before merging.
-- How the viewer looks: open it at phone width.
+- How the viewer and the wiki look: open them at phone width.
 - Whether the [close-out](#close-out) was done.
 - Whether a license or a permission in a record is true.
 - Whether a fresh reader read the Dutch texts.
@@ -205,6 +208,7 @@ What no check sees:
 - Run `yarn install` in every worktree. Never share `node_modules` between worktrees with a symlink.
 - To publish the site again, start `deploy.yml` by hand on `main`. Never re-run an old run: it builds that old commit, so a photo that was taken down would come back.
 - When `yarn data` finds an error, it removes `public/data.json`.
+- When `yarn data` finds an error, the graph, `public/llms.txt` and the wiki are gone too.
 - When the folder `raw/` exists, `yarn data` also writes `raw/photos-without-place.md`: public photos not yet linked to a place.
 - Control files in `src/` import each other in circles: use an imported name only inside a function that runs later, otherwise the page stays blank.
 - A Dependabot update of Biome can change the format and turn `Check` red: run `yarn format` on its branch.

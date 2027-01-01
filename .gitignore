@@ -10,6 +10,7 @@ package-lock.json
 # Made by the build
 public/data.json
 public/graph.json
+public/wiki/
 public/llms.txt
 
 # Never public: local private files and raw downloads
