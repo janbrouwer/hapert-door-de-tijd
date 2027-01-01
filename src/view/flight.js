@@ -5,7 +5,7 @@ import { s, shownView } from '../app/state.js';
 import { tileView } from './landscape-view.js';
 import { pointAtRd, onGround } from '../places/spots.js';
 import { storyRow } from '../stories/open-card.js';
-import { limitView, followView } from './extent.js';
+import { limitView, followView, clamp, pan } from './extent.js';
 
 /** What a fitting flight depends on. Not on the height of the card: the picture stays put when a fold-out opens. */
 export const fitSizes = () => [innerWidth, innerHeight, title.offsetHeight, footer.offsetHeight].join();
@@ -161,3 +161,12 @@ addEventListener(
   },
   true,
 );
+
+/** On an upright phone: if the selected building lies under the card, pan the view just enough. */
+export function keepVisible(p) {
+  if (!portraitPhone.matches) return;
+  const [x, y] = tileView.screenPosition(s.view)(p);
+  const free = tileView.viewHeight - tileView.bottomInset - 60; // 60: the row with the compass
+  const target = clamp(y, Math.min(title.getBoundingClientRect().bottom + 40, free), free);
+  if (x >= 0 && x <= tileView.viewWidth && y >= 0 && y <= tileView.viewHeight && target !== y) pan([x, y], [x, target]);
+}

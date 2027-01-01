@@ -13,6 +13,7 @@ import { Cell } from './cell.js';
 import { makeWalls } from './walls.js';
 import { tileImages } from './tile-images.js';
 import { tileCamera } from './tile-camera.js';
+import { tilePick } from './tile-pick.js';
 
 /** Describes the existing cells as 3D Tiles. Levels above maxLevel get no content. */
 export function makeTileset({ size, minLevel = 0, maxLevel, cells }) {
@@ -350,4 +351,4 @@ export class TileView {
     }
   }
 }
-Object.assign(TileView.prototype, tileImages, tileCamera);
+Object.assign(TileView.prototype, tileImages, tileCamera, tilePick);

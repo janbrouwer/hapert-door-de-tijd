@@ -13,8 +13,10 @@ import { spotOf } from '../places/spots.js';
 import { thumbnailOf } from '../places/images.js';
 import { markSelection } from '../places/markers.js';
 import { cardContent } from './card-content.js';
+import { allButton, follow, showFollow } from './follow.js';
 import { step, restTimer, followSlider } from '../app/slider.js';
 import { setGroup, setYear, showYear } from '../app/year.js';
+import { showLayerChoice } from '../view/view-modes.js';
 import { setPanel } from '../app/panel.js';
 import { flyToCard, stopFlight } from '../view/flight.js';
 import { followSize, fitLayout } from '../app/layout.js';
@@ -22,7 +24,7 @@ import { followSize, fitLayout } from '../app/layout.js';
 export const storyRow = makeStoryRow($('story-row'), {
   select: (k) => openCard(k),
   image: (k) => thumbnailOf(k.photo),
-  content: (k) => cardContent(k, { step, closeButton, flyToCard, openCard, followSize }),
+  content: (k) => cardContent(k, { step, closeButton, allButton, follow, flyToCard, openCard, followSize }),
   center: () => narrow.matches,
   onlyOpen: () => landscapePhone.matches,
 });
@@ -41,6 +43,7 @@ export const clearSelection = () => {
   tileView.parcels?.select(null);
   sharedUniforms.uEvidence.value ||= 1;
   subsurface?.select(-1);
+  showLayerChoice();
 };
 
 /** Opens a card: the year jumps along and the map flies to the spot. */
@@ -86,6 +89,7 @@ export function showAll({ focus = false } = {}) {
   s.follow = null;
   clearSelection();
   storyRow.set(timeline);
+  showFollow();
   markSelection();
   fitLayout();
   showYear();
@@ -98,9 +102,12 @@ export function dismiss() {
   else closeCard({ focus: true });
 }
 
+$('follow-close').onclick = dismiss;
+
 /** One selection at a time: a building, a ground layer or a parcel. With null nothing is selected and you follow nothing any more. */
 export function selectBuilding(p) {
-  if (s.selection || s.follow) showAll();
+  if (p) follow(p);
+  else if (s.selection || s.follow) showAll();
 }
 /** A tap on empty ground: nothing selected any more. A story from the row with all stories stays open, otherwise a reader loses it with one miss. */
 export function letGo() {

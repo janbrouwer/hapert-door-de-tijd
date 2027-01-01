@@ -6,11 +6,13 @@ import { buildings, landscape } from './app/load.js';
 import { s, shared, HEIGHT } from './app/state.js';
 import { tileView } from './view/landscape-view.js';
 import { timeline, general } from './stories/timeline.js';
-import { markSelection } from './places/markers.js';
-import { dismiss, storyRow, openCard, selectBuilding } from './stories/open-card.js';
+import { spots } from './places/spots.js';
+import { labels, markSelection } from './places/markers.js';
+import { dismiss, storyRow, closeCard, openCard, selectBuilding } from './stories/open-card.js';
+import { follow } from './stories/follow.js';
 import { setArrows, followSlider } from './app/slider.js';
 import { selectGroup, setYear } from './app/year.js';
-import { setFactor, setViewMode, VIEWS } from './view/view-modes.js';
+import { setFactor, setViewMode, VIEWS, selectLayer } from './view/view-modes.js';
 import { choosePanel, setPanel, largeScreen, closedBefore } from './app/panel.js';
 import { setNow, nowButton } from './view/now-tab.js';
 import { followView, zoom } from './view/extent.js';
@@ -21,6 +23,8 @@ import './app/sources-dialog.js';
 
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+  // One thing at a time: first the list of places, then the open card or what you follow, then the lit buildings, the panel and the comparison
+  if (labels.close({ focus: true })) return;
   if (s.selection || s.follow) dismiss();
   else if (s.group) selectGroup(s.group.kind);
   else if (!$('panel').hidden) {
@@ -45,8 +49,12 @@ markSelection();
 followSlider({ atOnce: true });
 // The rest of the link: what you follow, the open story, the ground layer or the parcel
 sharedUniforms.uEvidence.value = shared.evidence || 1; // our own idea (0) only with the card that says so, see openCard
+const linkBuilding = shared.place && [...buildings, ...spots.values()].find((p) => p.id === shared.place);
 const storyCard = shared.story && findCard(timeline, shared.story);
-if (storyCard) openCard(storyCard, { fly: false });
+if (linkBuilding) {
+  follow(linkBuilding, { card: shared.story, evidence: linkBuilding.evidence && shared.evidence, moveSlider: false });
+  if (!shared.story) closeCard();
+} else if (storyCard) openCard(storyCard, { fly: false });
 
 draw();
 
@@ -58,6 +66,7 @@ window.viewer = {
   followView,
   zoom,
   selectBuilding,
+  selectLayer,
   buildings,
   landscape,
   storyRow,

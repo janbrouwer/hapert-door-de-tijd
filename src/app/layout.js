@@ -54,7 +54,15 @@ export const fitLayout = () => {
       k.x += before[i][0] - after[0];
       k.y += before[i][1] - after[1];
     });
-  covered = [title, $('settings'), $('panel'), document.querySelector('.navigation'), timeBar, footer]
+  covered = [
+    title,
+    $('follow-close'),
+    $('settings'),
+    $('panel'),
+    document.querySelector('.navigation'),
+    timeBar,
+    footer,
+  ]
     .filter((e) => !e.hidden)
     .map((e) => e.getBoundingClientRect())
     .concat(card ?? []);

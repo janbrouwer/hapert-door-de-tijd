@@ -1,7 +1,11 @@
 // Draws every frame: moves the camera to its goal, then the landscape, the dots and the labels.
-import { reducedMotion, $ } from '../app/page.js';
+import { reducedMotion, aboveCard, $ } from '../app/page.js';
 import { s, shownView } from '../app/state.js';
 import { tileView } from './landscape-view.js';
+import { labels } from '../places/markers.js';
+import { nowRect } from './now-tab.js';
+import { isClosest, inExtent } from './extent.js';
+import { covered } from '../app/layout.js';
 
 export function draw() {
   if (s.flight && !reducedMotion.matches) {
@@ -24,6 +28,19 @@ export function draw() {
       (k) => Math.abs(shownView[k] - s.view[k]) > (k === 'turn' || k === 'tilt' ? 0.01 : 0.01 * shownView.scale),
     ); // radians and meters
   tileView.draw(shownView, moving);
+  const toScreen = tileView.screenPosition(shownView);
+  const coveredNow = [...covered, nowRect];
+  // Outside the extent there is no land, so no dot or name hanging in the air there either
+  const onLand = (p, on) => (!tileView.shown || inExtent(p, tileView.shown) ? toScreen(p, on) : [-9999, -9999]);
+  labels.draw(
+    onLand,
+    tileView.viewWidth,
+    tileView.viewHeight,
+    coveredNow,
+    [],
+    !!s.viewArea && aboveCard(),
+    isClosest(shownView),
+  );
   if (tileView.error) {
     console.error(tileView.error);
     tileView.error = null;

@@ -12,13 +12,14 @@
 </head>
 <body>
 <main>
-  <div id="landscape" class="landscape" tabindex="0" role="application" aria-label="3D-landschap. Met het toetsenbord: pijltjes, plus en min."></div>
+  <div id="landscape" class="landscape" tabindex="0" role="application" aria-label="3D-landschap. Sleep om te schuiven, scroll om te zoomen, tik op een pand of grondlaag voor meer informatie. Met het toetsenbord: pijltjes, plus en min."></div>
 
   <header class="title">
     <h1>Hapert door de tijd</h1>
     <div aria-live="polite"><p id="year" class="year"></p><p class="story"><span id="change"></span> <span id="story"></span></p></div>
     <p id="loading" class="loading" role="status" hidden></p>
     <p id="load-failed" class="loading" role="alert" hidden>Het landschap kon niet worden geladen. Probeer het later nog eens.</p>
+    <div id="follow-row" hidden><button type="button" id="follow-close" class="glass"><span id="follow-name"></span><b>Toon alles</b></button><span id="when-text"></span></div>
   </header>
 
   <button type="button" id="settings" class="button glass" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>Weergave</button>
