@@ -74,7 +74,7 @@ Change these only with a reason in the pull request.
 - English in code, docs, commits and pull requests.
 - Dutch on screen and in the texts of the data: think it in Dutch, never translate it, and have a fresh reader read it before merge.
 - No em or en dashes.
-- Every code file opens with a comment: why it exists and its scope, in one line.
+- Every code file opens with a comment: why it exists and its scope, in one line. Not `index.html`: visitors can read its comments.
 - Names are English and carry the meaning; Dutch only for the name of a place, a register or a source. Any other comment says only a why the code cannot show.
 - At most 400 lines in a code or test file, 16,000 characters in a Markdown file. Longer only with `Limit <number> lines: <why it stays one file>` (or `characters`) in the first ten lines.
 - Docs are lists and tables, with only what a reader acts on or would get wrong without it.
@@ -142,7 +142,7 @@ What no check sees:
   - a tracked file in `private/`, `raw/` or `people/`, or one that `.gitignore` ignores; a `CLAUDE.md`; an npm lock file
   - an image or other binary file outside `public/` (not `docs/viewer.jpg`)
   - a mail address or the path of a home folder; an em or en dash
-  - a code file or hook without an opening comment; a file over its length limit
+  - a code file (not HTML) or hook without an opening comment; a file over its length limit
   - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md` and `data/LICENSE.md`
   - a doc that names, in backticks and with its folder, a file that no longer exists, or a name behind it
   - a test that `yarn test` never runs
