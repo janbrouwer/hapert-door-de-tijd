@@ -7,6 +7,9 @@ package-lock.json
 # A worktree inside the checkout brings its own biome.jsonc, and yarn lint refuses two
 .claude/worktrees/
 
+# Made by the build
+public/data.json
+
 # Never public: local private files and raw downloads
 private/
 raw/
