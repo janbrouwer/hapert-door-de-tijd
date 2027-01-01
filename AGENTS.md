@@ -32,6 +32,8 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | Command | Use it to |
 |---|---|
 | `yarn dev` | run the viewer on this computer |
+| `yarn data` | check the data and write `SOURCES.md`; commit it |
+| `yarn check` | only check the data; also fails when `SOURCES.md` is out of date |
 | `yarn test` | run all tests |
 | `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
 | `yarn build` | make the whole site in `dist/` |
@@ -47,6 +49,7 @@ Change these only with a reason in the pull request.
 |---|---|---|
 | Packages | Yarn through Corepack, never npm or npx | `packageManager` in `package.json` |
 | Hosting | GitHub Pages, in a subfolder: all addresses relative, never one that starts with `/` | `vite.config.js` |
+| Images | one rule decides whether an image may be published | `scripts/publish-rule.mjs`, [data.md](docs/data.md#publishing) |
 | Contradictions | claims that contradict each other both stay | [data.md](docs/data.md#files) |
 | Language of the data | keys and enum values English; ids, file names of images and texts Dutch | [data.md](docs/data.md#files) |
 | Coordinates in the data | metres in the Dutch grid (RD, EPSG:28992) | [data.md](docs/data.md#common-forms) |
@@ -59,6 +62,8 @@ Change these only with a reason in the pull request.
 - From protected sources, take only facts, in your own words.
 - A new source adds a claim and removes none.
 - What may not be public does not belong in this repo, an issue or a pull request: leave it out and tell the maintainer.
+- An image goes in `public/images/` only with an open license, or with `license: permission` and who gave it and when.
+- Remove the metadata of a photo before it goes in `public/`: the data check finds only some forms of a GPS position.
 - No living private person in `data/`, an issue, a pull request or a commit, except a credited maker or contributor.
 - No phone number and no mail address in `data/`.
 
@@ -73,6 +78,7 @@ Change these only with a reason in the pull request.
 
 - Replacing code deletes the old code in the same change.
 - Renaming or removing a file, key or command: update every reference, in the docs too.
+- Never edit `SOURCES.md`: change `data/`, `scripts/data.mjs` or `scripts/data/`.
 
 ## Writing
 
@@ -100,6 +106,9 @@ Change these only with a reason in the pull request.
 | `.githooks/pre-commit`, `.githooks/pre-push` | what `node scripts/check-repo.mjs` [finds](#real-gates) |
 | `.githooks/pre-commit` | a failing `yarn lint`; skipped, with a message, in a checkout without `yarn install` |
 | `.githooks/pre-commit` | a binary file outside `public/` that is staged but gone or changed on disk |
+| `.githooks/pre-commit` | an untracked file in `data/` or `public/` that Git does not ignore; a tracked file in `data/`, `public/` or `SOURCES.md` that differs from what is staged |
+| `.githooks/pre-commit`, `.githooks/pre-push` | a failing `yarn check` |
+| `.githooks/pre-commit` | without `yarn install`: a commit that changes `data/` or `public/` |
 
 ## Close-out
 
@@ -141,6 +150,7 @@ What no check sees:
 
 - a `yarn.lock` that `yarn install --immutable` would change
 - a failing `yarn lint`
+- a failing `yarn check`
 - a failing `yarn test`
 - a failing `yarn build`
 - what `node scripts/check-repo.mjs` finds:
@@ -148,7 +158,7 @@ What no check sees:
   - an image or other binary file outside `public/` (not `docs/viewer.jpg`)
   - a mail address or the path of a home folder; an em or en dash
   - a code file (not HTML) or hook without an opening comment; a file over its length limit
-  - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md` and `data/LICENSE.md`
+  - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md`, `SOURCES.md` and `data/LICENSE.md`
   - a doc that names, in backticks and with its folder, a file that no longer exists, or a name behind it
   - a test that `yarn test` never runs
 - a title or description of a pull request that `.githooks/commit-msg` refuses (not Dependabot's)
@@ -169,6 +179,7 @@ What no check sees:
 ### What nothing checks
 
 - The hooks are a help, not the gate: a commit pushed without them is public from the push on, also when `Check` turns red. Squash keeps it off `main`; GitHub keeps the commits of the pull request.
+- The hooks read the files on disk: a text file outside `data/`, `public/` and `SOURCES.md` that is staged differently gets through, and so does an earlier commit. `Check` reads the pushed files as they end up, not each commit.
 - Links in Markdown.
 - A pull request from a fork can change the checks themselves: read every change to `.github/`, `.githooks/`, `scripts/` and `package.json` before merging.
 - How the viewer looks: open it at phone width.
@@ -181,6 +192,7 @@ What no check sees:
 
 - What may be public, and all licenses: [data.md](docs/data.md#publishing).
 - What you contribute: code falls under [MIT](LICENSE), texts and data under [CC BY 4.0](data/LICENSE.md).
+- Everything in `public/` goes to the site. `yarn check` refuses files that do not belong there.
 
 ## Gotchas
 

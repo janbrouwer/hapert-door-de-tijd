@@ -13,6 +13,5 @@ versions:
   - { name: "De Rosdoek 145", url: "https://kkd4-7.synology.me/rosdoek/rosdoek-variant/68-rosdoek-145-2013-03/file" }
   - { name: "Visit De Kempen", url: "https://www.visitdekempen.com/nl/locaties/1752457421/toegangspoort-naar-t-kasteeltje" }
 license: "unknown"
-image: "rhce-147192.jpg"
 attribution: "RHCe, Collectie 20096 - 147192, fotograaf onbekend"
 note: "Dezelfde opname als in De Rosdoek 145."

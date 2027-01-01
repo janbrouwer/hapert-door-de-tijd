@@ -16,9 +16,10 @@
 | `publisher` | text | | |
 | `year` | when, or year and month: `1900-05` | | of a photo: when it was taken |
 | `yearEstimate` | block | | photo without `year` only, see below |
-| `url` | text | | starts with `http://` or `https://`; a withheld photo whose `url` another source has too is linked as a general page |
+| `url` | text | | starts with `http://` or `https://`; required for a `photo` without `image` that has `shows` or `viewpoint`, or that a place or claim names in `photo`; when another source has that `url` too, it is linked as a general page |
 | `versions` | list of `{ name, url }` | | the same photo on another website or in another edition, shown as "ook: ..." behind the link to the source (not on the wiki). `name` is the link text, at most 40 characters; `url` starts with `http://` or `https://`. Also a second page that states the licence or offers the photo under another one. |
 | `permission` | permission | with license `permission` | |
+| `image` | file name or list | | a file in `public/images/`, only with an open license or recorded permission, see [Publishing](data.md#publishing); otherwise leave it out and give `url` |
 | `contributor` | text | | who brought it in; not shown on a page |
 | `note` | text | | only what a reader would otherwise get wrong about this one source, never what a key or a rule already says; not shown on a page |
 | `shows` | list | | photo or map only, see below |
@@ -61,7 +62,7 @@
 
 ### `viewpoint`
 
-- Needs `image` and a `shows` entry with `what`. `year` may not be a period.
+- Needs a `shows` entry with `what`; `image` may be left out. `year` may not be a period.
 - Every key is required, except `evidence`.
 
 | Key | Type | Meaning |

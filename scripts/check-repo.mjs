@@ -72,6 +72,7 @@ export function checkRepo(root, tracked) {
         `${file}: Markdown outside its places; plans and notes do not go in this repository; a doc goes in docs/`,
       );
     if (/(^|\/)package-lock\.json$/.test(file)) problems.push(`${file}: npm lock file, use Yarn`);
+    // `yarn check` only looks in public/, so an image elsewhere would go public unseen
     if (IMAGE.test(file) && !file.startsWith('public/') && file !== 'docs/viewer.jpg')
       problems.push(
         `${file}: image outside public/, where no license check sees it; move it to public/images/ with a source, or remove it`,
@@ -117,6 +118,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) {
       .split('\0')
       .filter(Boolean);
   const problems = checkRepo(root, list());
+  // `yarn check` trusts what the build makes again, so a copy added with `git add -f` would go public unseen
   for (const file of list('-ci', '--exclude-per-directory=.gitignore'))
     problems.push(`${file}: tracked although .gitignore ignores it, remove it from Git`);
   if (problems.length) {
