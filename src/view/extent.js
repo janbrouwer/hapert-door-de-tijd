@@ -9,11 +9,14 @@ import {
   inSquares,
 } from '../landscape/boundary.js';
 import { texts } from '../texts.js';
+import { parcelDropsOut } from './parcels.js';
 import { $ } from '../app/page.js';
 import { left, right, bottom, top, areaSize, landscape, minLevel, exists, maxLevel } from '../app/load.js';
 import { maxScale, FROM_ABOVE, s } from '../app/state.js';
 import { tileView } from './landscape-view.js';
+import { selectBuilding } from '../stories/open-card.js';
 import { showYear } from '../app/year.js';
+import { showParcelsMessage } from './parcel-switch.js';
 import { stopFlight } from './flight.js';
 
 export const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
@@ -65,9 +68,11 @@ function followExtent(moved) {
   const changed = !sameSquares(u.squares, s.extent.squares);
   s.extent = u;
   if (changed) {
+    viewMoved ||= moved;
     loadSoon();
   }
 }
+let viewMoved = false; // while loading waits: did the view move in that time?
 // While pinching many extents come by: the ones you only pass are not loaded
 const loadSoon = debounce(
   () => {
@@ -77,6 +82,10 @@ const loadSoon = debounce(
       !s.beforePhoto &&
       selectCoarse({ shown: tileView.shown, wanted: u, at: extentAt(s.view), maxLevel, loaded: tileView.loaded() });
     tileView.select(u, coarse);
+    showParcelsMessage();
+    const parcel = tileView.parcels?.selected;
+    if (parcel && parcelDropsOut(parcel, u, viewMoved)) selectBuilding(null);
+    viewMoved = false;
   },
   150,
   500,

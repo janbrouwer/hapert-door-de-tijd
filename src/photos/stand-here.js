@@ -18,6 +18,7 @@ import { refreshPhoto } from '../stories/open-card.js';
 import { follow } from '../stories/follow.js';
 import { setYear } from '../app/year.js';
 import { setFactor, setViewMode } from '../view/view-modes.js';
+import { showParcelsMessage } from '../view/parcel-switch.js';
 import { followView } from '../view/extent.js';
 import { flyTo } from '../view/flight.js';
 import { fitLayout } from '../app/layout.js';
@@ -129,6 +130,7 @@ export const photoMode = makePhotoMode($('photo-mode'), {
     s.extent = old.extent;
     if (!sameSquares(s.extent.squares, tileView.target.squares)) {
       tileView.select(s.extent);
+      showParcelsMessage();
     }
     followView();
   },

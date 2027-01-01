@@ -2,6 +2,8 @@
 
 # Architecture: what is drawn
 
+- How the parts fit together, and the choices on area and time, loading, tapping, stories and photos: [architecture.md](architecture.md).
+
 ## Choices
 
 "Not" in the middle column names what was rejected.

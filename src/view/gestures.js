@@ -8,6 +8,7 @@ import { tileView } from './landscape-view.js';
 import { letGo } from '../stories/open-card.js';
 import { follow } from '../stories/follow.js';
 import { selectLayer, isColored } from './view-modes.js';
+import { parcelsOn, selectParcel } from './parcel-switch.js';
 import { zoom, followView, clamp, pan, turn } from './extent.js';
 import { stopFlight } from './flight.js';
 
@@ -92,10 +93,12 @@ container.onpointerup = (e) => {
   const isTap = fingers.size === 1 && travelled <= tolerance(e) && e.button === 0;
   release(e);
   if (!isTap) return;
-  const number = tileView.pick(...pointerPosition(e), shownView, e.pointerType === 'mouse' ? 5 : 14);
+  const number = tileView.pick(...pointerPosition(e), shownView, e.pointerType === 'mouse' || parcelsOn() ? 5 : 14); // with the parcels on you must be able to tap right beside a house too
   if (buildings[number]) return follow(buildings[number]);
   const layer = layerFromNumber(number);
   if (layer !== null) return selectLayer(layer);
+  const parcel = parcelsOn() ? tileView.parcelAt(...pointerPosition(e), shownView) : null;
+  if (parcel) return selectParcel(parcel);
   // Only colored ground can be selected, so not the gray of certainty (1) and period (2). The tab Nu is only open from 1832 on, so to the right of the line there is nothing then either
   if (!isColored() || s.viewMode === 1 || s.viewMode === 2) return letGo();
   const point = tileView.groundPointAt(...pointerPosition(e), shownView);
