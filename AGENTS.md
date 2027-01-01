@@ -4,6 +4,8 @@ Rules and gotchas the code does not show, for people and coding agents. Project 
 
 ## Getting started
 
+Needs Git, Node 24 or later (`.node-version`), and [uv](https://docs.astral.sh/uv/) for the Python scripts in `pipeline/`: it fetches Python and the packages named at the top of each script.
+
 ```sh
 git clone https://github.com/janbrouwer/hapert-door-de-tijd && cd hapert-door-de-tijd
 corepack enable
@@ -24,6 +26,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A 3D model | `src/landscape/models.js`, `shape` in the record of the place, [data-models.md](docs/data-models.md) |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
+| The landscape files | `pipeline/`, [pipeline.md](docs/pipeline.md) |
 | The landscape files: the format | [landscape-format.md](docs/landscape-format.md) |
 | A check of the data | `scripts/data.mjs`, `scripts/data/`, `test/scripts/data/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
@@ -42,6 +45,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn check` | only check the data; also fails when `SOURCES.md` is out of date |
 | `yarn test` | run all tests |
 | `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
+| `yarn format-python` | Python in `pipeline/`: Ruff fixes and formats; needs uv |
 | `yarn graph <id>` | print everything known about one record; run `yarn data` first; the first letters of an id list the ids that start the same |
 | `node scripts/graph.mjs` | write `public/graph.json` and `public/llms.txt` from `public/data.json` |
 | `yarn wiki` | write `public/wiki/`; needs `public/data.json` and `public/graph.json` |
@@ -92,6 +96,7 @@ Change these only with a reason in the pull request.
 - Renaming or removing a file, key or command: update every reference, in the docs too.
 - Never edit `SOURCES.md` or `public/data.json`: change `data/`, `scripts/data.mjs` or `scripts/data/`.
 - Never edit `public/graph.json`, `public/llms.txt` or `public/wiki/`: change the script that makes them.
+- Never edit `public/landscape/` or `public/subsurface/`: change the script in `pipeline/`.
 
 ## Writing
 
@@ -136,6 +141,7 @@ The last commit before a pull request leaves draft, over every file in `git diff
 | 5 | Names: English, and clear without reading the body, as in [Writing](#writing). |
 | 6 | Docs: rewrite or delete every row this change made false. Add a row only for a why the code cannot show; rejected options go in the pull request description. |
 | 7 | Length: split a file where it does two things. Raise a `Limit` only when it does one. |
+| 8 | Last, because the steps above change files: `yarn format` (and `yarn format-python` after a change in `pipeline/`), then everything [`Check` runs](#real-gates). |
 
 ## Review checklist
 
@@ -177,6 +183,7 @@ What no check sees:
 - no `data.json` in `dist/`
 - no graph, `llms.txt` or wiki in `dist/`
 - no landscape or soil in `dist/`
+- a failing Ruff lint or format check of `pipeline/`
 - a title or description of a pull request that `.githooks/commit-msg` refuses (not Dependabot's)
 
 ### GitHub settings

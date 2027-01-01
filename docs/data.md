@@ -90,6 +90,7 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 
 ## Map files
 
+- Made by the scripts in `pipeline/`: change the script or its input, not the file.
 - `public/landscape/` and `public/subsurface/`: every file and key in [landscape-format.md](landscape-format.md).
 
 ## Publishing

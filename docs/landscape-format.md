@@ -2,6 +2,7 @@
 
 What a program that writes, or code that reads, `public/landscape/` and `public/subsurface/` must keep to.
 
+- Made by `pipeline/`: change the script, not the file. How to run it: [pipeline.md](pipeline.md).
 - Without `public/landscape/meta.json` the viewer shows a made-up landscape (`src/landscape/demo.js`). Without `public/subsurface/` it draws a schematic soil.
 
 ## Grid
@@ -86,6 +87,7 @@ A list in drawing order: later lies on top.
 | `tint` | fixed whole number per area, for small colour differences |
 
 - `to` differs from `to` of a building, which is the last year it stands.
+- The table from BGT class to `kind` is `TABLE` in `pipeline/land_use.py`. A class without a fitting `kind` is left out and shows as neutral ground.
 - `from` is `mapFrom`, not the year in which something was laid out. A new version of an object in the BGT is often a correction: take it as a change only when an aerial photo or AHN confirms it.
 
 ## Smooth ground: `smooth.bin`

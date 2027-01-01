@@ -1,0 +1,2 @@
+# Ruff settings for the Python scripts in this folder.
+line-length = 120
