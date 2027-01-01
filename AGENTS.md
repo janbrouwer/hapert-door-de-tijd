@@ -20,6 +20,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
+| A 3D model | `src/landscape/models.js`, `shape` in the record of the place, [data-models.md](docs/data-models.md) |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
 | The landscape files: the format | [landscape-format.md](docs/landscape-format.md) |
