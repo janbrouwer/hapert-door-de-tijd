@@ -8,6 +8,7 @@ import { TilesRenderer } from '3d-tiles-renderer';
 import { BaseRegion, LoadRegionPlugin } from '3d-tiles-renderer/plugins';
 import { cellExists, coveredBySquares, squaresBox, touches } from '../landscape/boundary.js';
 import { Boundaries } from './boundaries.js';
+import { ViewArea } from './view-area.js';
 import { sharedUniforms } from './material.js';
 import { Cell } from './cell.js';
 import { makeWalls } from './walls.js';
@@ -116,6 +117,8 @@ export class TileView {
       this.boundaries = new Boundaries(landscape.meta.lines, landscape);
       this.scene.add(this.boundaries.group);
     }
+    this.viewArea = new ViewArea(landscape);
+    this.scene.add(this.viewArea.group);
     this.disposed = [];
     this.tiles.addEventListener('dispose-model', ({ scene }) =>
       scene.traverse((o) => {
@@ -241,6 +244,7 @@ export class TileView {
     this.parcels?.build(this.parcels.extent);
     this.boundaries?.build(this.shown);
     this.track?.build(this.shown);
+    this.viewArea.build(this.shown);
   }
 
   setWalls() {
@@ -265,6 +269,7 @@ export class TileView {
     this.parcels?.build(this.shown);
     this.boundaries?.build(this.shown);
     this.track?.build(this.shown);
+    this.viewArea.build(this.shown);
     this.trees?.select(this.shown); // not waited for: the land is there already
     this.tiles.group.visible = true;
     this.ready = true;
@@ -308,6 +313,7 @@ export class TileView {
       this.parcels?.follow(this.camera, view.scale);
       this.boundaries?.follow(this.camera, view.scale, (this.camera.top - this.camera.bottom) / this.viewHeight);
       this.track?.follow(this.camera, view.scale, (this.camera.top - this.camera.bottom) / this.viewHeight);
+      this.viewArea.follow(this.camera, view.scale);
       this.trees?.follow(this, view);
       this.render();
       this.followDetail(view);

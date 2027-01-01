@@ -32,6 +32,7 @@ export const texts = {
   lastSeen: (n) => `${texts.buildingCount(n)} voor het laatst te zien`,
   newBuildings: (n) => `${n} ${n === 1 ? 'nieuw pand' : 'nieuwe panden'}`,
   building: 'Pand',
+  photosHere: "Foto's op deze plek",
   placeEstimated: 'plek geschat',
   close: 'Sluiten',
   around: (year) => `rond ${year}`,
@@ -180,6 +181,9 @@ export const texts = {
   subsurfaceIncomplete: 'De ondergrond is onvolledig',
   subsurfaceOtherOrigin: 'de ondergrond heeft een andere oorsprong dan het landschap',
   noSubsurface: (message) => `Geen ondergrond: ${message}`,
+
+  photosTogether: (n) => `${n} foto's bij elkaar, bekijk ze van dichterbij`,
+  photographerStoodHere: (title) => `Waar de fotograaf stond: ${title}`,
 
   placeWithCount: (name, n) => `${name}, ${n} ${n === 1 ? 'verhaal' : 'verhalen'}`,
   placesWithStories: 'Plekken met verhalen',
