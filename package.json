@@ -10,8 +10,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "data": "node scripts/data.mjs",
+    "check": "node scripts/data.mjs --check",
+    "dev": "yarn data && vite",
+    "build": "yarn data && vite build",
     "preview": "vite preview",
     "postinstall": "git config core.hooksPath .githooks || true",
     "format": "biome check --write .",

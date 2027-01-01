@@ -64,7 +64,7 @@ test('jumpYear: start takes the latest, the rest the earliest, an open end the o
 
 test('the address of an image is encoded, and a source without image has none', () => {
   assert.deepEqual(imagesOf({ image: 'a b.jpg' }), ['./images/a%20b.jpg']);
-  assert.deepEqual(imagesOf({ imageWithheld: true }), []);
+  assert.deepEqual(imagesOf({ kind: 'photo' }), []);
 });
 
 test('aboutItem: events in order, undated apart, a BAG number works too', () => {

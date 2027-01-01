@@ -18,7 +18,7 @@
 | `extension` | `{ from, line }` | | with `bag`, without `shape`: what lies right of `line` (two rd points) appears from the year `from` |
 | `short` | text, 20 characters | when `name` is longer and no claim has a `heading` | title of the small card |
 | `names` | list of `{ name, from, to }` | | other names in some years, `from` and `to` as under years; the years of two names may not overlap. Shown on the label and the card of the place in those years, `name` in the other years; a claim with a source says where the name comes from |
-| `photo` | source id with an image | | large photo when the place opens; when withheld: not shown when the place opens |
+| `photo` | id of a photo source, or of a source with an image | | large photo when the place opens; without an image: not shown when the place opens |
 | `icon` | enum | | drawing in the round marker on the map when there is no photo: `mill`, `church`, `school`, `house`, `tram`, `bell`, `gate`; without it a general symbol. Not needed with `partOf` |
 | `partOf` | place id | | this is a part of that place; both have `bag` or `location.rd`, and that place has no `partOf` |
 | `related` | list of place ids | | see also; fill in on one of the two |
@@ -39,7 +39,7 @@
 | `value` | block | | a measured fact, see below |
 | `heading` | text, 40 characters | | gives the claim its own card; before `cadastreYear` only in the year of a story |
 | `short` | text, 20 characters | with a `heading` over 20, and with `construction` | small title; with `construction` and no `heading`: the text after "Gebouwd", 40 characters |
-| `photo` | source id with an image | | photo on the card; when withheld: the card says so and links to the source |
+| `photo` | id of a photo source, or of a source with an image | | photo on the card; without an image the card says so and links to the source |
 | `location` | spot | | only when the claim is about another spot than the place |
 | `quote`, `translation` | text | always together | original words and their translation |
 | `underHeading` | text | | exact `heading` of another claim of this place, whose card shows this one; then no `heading`, `short`, `photo`, `circa`, `location`, `quote`, `translation` |

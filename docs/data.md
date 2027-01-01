@@ -16,6 +16,7 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 | `data/subsurface.yaml` | list of soil layers |
 | `data/area.json` | `name` of the area, `cadastreYear`: required, whole year, start of the timeline |
 | `data/LICENSE.md` | the license of our own texts and data |
+| `public/images/thumbnails/` | a small version of every image in `public/images/`, with the same file name |
 
 - The file name is the record id: lowercase letters, digits and hyphens. A place id is never 16 digits.
 - Keys and enum values are English. Ids, file names of images and texts are Dutch.
@@ -88,7 +89,14 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 
 ## Publishing
 
-- A public source with an `image` that may not be published is refused without a `url`.
+An image in the repository needs an open license or a recorded permission: `mayPublishImage` in `scripts/publish-rule.mjs`.
+
+- Only `scripts/data/sources.mjs` asks it: a source with an `image` that may not be published is refused.
+- No open license and no permission: leave `image` out and give `url`, the page where the photo can be seen, when there is one.
+- A named `image` must be a file in `public/images/`.
+- A file in `public/images/` or `public/images/thumbnails/` that no source names in `image` is refused.
+- A file in those two folders with a GPS position in the EXIF data of a JPEG or in XMP is refused. Other forms are not checked, so always remove the metadata first.
+- A `photo` source without `image` is refused without a `url` when it has `shows` or `viewpoint`.
 
 | License | Image published |
 |---|---|
@@ -101,7 +109,8 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 | Kind | Public repository and site |
 |---|---|
 | fact from any source, in our own words | yes, with a link to the source |
-| image that may not be published | only a source card with a link, viewpoint and facts |
+| image that may be published | yes, `public/images/` |
+| image that may not be published | no file and no `image`: a source card with a link, viewpoint and facts; without a link only the facts |
 | people, former residents | no |
 | restricted material, and a permission itself, such as a mail | no |
 | viewpoint and its evidence | when the source record is public |

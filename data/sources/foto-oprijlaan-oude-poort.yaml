@@ -12,7 +12,6 @@ versions:
   - { name: "Visit De Kempen", url: "https://www.visitdekempen.com/nl/locaties/1752457421/toegangspoort-naar-t-kasteeltje" }
   - { name: "RHC Eindhoven", url: "https://proxy.archieven.nl/48/E8EC81CA04AB4BAFA8F941D4610891DF" }
 attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
-image: ["poort-oud-facebook.png", "poort-oud-ansichtkaart-rosdoek.jpg", "poort-oud-visitdekempen.jpg"]
 note: "Dezelfde foto in vier versies: de uitsnede uit de Facebookgroep 'Hapert zoals het was', de complete ansichtkaart met bijschrift uit De Rosdoek 145 (maart 2013, blz. 18), de bewerkte versie van Visit De Kempen en de versie van het RHC Eindhoven. Jaar, fotograaf en eigenaar zijn onbekend."
 shows: [{"what": "kasteeltje-hapert", "text": "In het bijschrift van de ansichtkaart wordt de oprijlaan naar het kasteeltje genoemd", "certainty": "probable"}, {"what": "toegangspoort-oud", "text": "In het bijschrift wordt de oprijlaan naar het kasteeltje genoemd, en je ziet de poort op de foto", "certainty": "probable"}]
 license: "unknown"

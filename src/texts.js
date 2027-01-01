@@ -1,6 +1,7 @@
 // Every Dutch text that the code under src/ shows to a visitor, in one place to read and correct. index.html holds its own texts.
 export const texts = {
   notBuiltYet: 'Nog niet gebouwd',
+  historicalSources: 'Historische bronnen',
   circa: 'circa',
   beforeChrist: 'v.Chr.',
   yearsAgo: 'jaar geleden',

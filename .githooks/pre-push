@@ -1,4 +1,5 @@
 #!/bin/sh
-# Stops a push when the repository check fails.
+# Stops a push when the repository check or the data check fails.
 set -e
 node scripts/check-repo.mjs
+yarn check

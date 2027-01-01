@@ -17,3 +17,4 @@ Zie je een fout, weet je meer, of staat er een foto van jou die weg moet? [Laat 
 - Bij elk feit staat de bron. Een foto staat er alleen als dat mag, anders alleen een link.
 - Code: [MIT](LICENSE).
 - Eigen teksten en gegevens: [CC BY 4.0](data/LICENSE.md).
+- Foto's: per stuk, zie [SOURCES.md](SOURCES.md).
