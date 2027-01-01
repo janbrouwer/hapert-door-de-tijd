@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, renameSync, rmSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
-import { HASH_X, accepts, make, publicFiles, refuses } from './helpers.mjs';
+import { HASH_X, accepts, make, publicFiles, refuses, runScript } from './helpers.mjs';
 
 test('an image needs an open license or a recorded permission', (t) => {
   refuses(
@@ -60,6 +60,29 @@ test('a public image needs a source and a current thumbnail', (t) => {
   const loose = withSource({});
   assert.equal(loose.status, 1, loose.stdout);
   assert.match(loose.stderr, /belongs to no source/);
+});
+
+test('a photo used with permission is published in the data, the graph, the context pack and the wiki', (t) => {
+  const m = make({
+    ...publicFiles,
+    'public/images/allowed.jpg': 'x',
+    'public/images/thumbnails/allowed.jpg': HASH_X,
+    'data/sources/allowed.yaml':
+      '{ title: T, kind: photo, license: permission, permission: { from: x, date: 2027-01-01 }, attribution: N, image: allowed.jpg }',
+  });
+  t.after(() => rmSync(m.folder, { recursive: true }));
+  assert.equal(m.out.status, 0, m.out.stderr);
+  const node = (name, arg) => runScript(m, name, arg);
+  node('graph.mjs', '.');
+  node('wiki.mjs', '.');
+  for (const source of [
+    JSON.parse(m.read('public/data.json')).sources.allowed,
+    JSON.parse(m.read('public/graph.json')).nodes.find((n) => n.id === 'source:allowed').fields,
+  ]) {
+    assert.deepEqual([source.image, source.permission], ['allowed.jpg', undefined]);
+  }
+  assert.match(node('context.mjs', 'allowed'), /public\/images\/allowed\.jpg/);
+  assert.match(m.read('public/wiki/bronnen/allowed/index.html'), /<img src="[./]*images\/allowed\.jpg"/);
 });
 
 test('a symlink in data/ is not allowed, not as file and not as folder', (t) => {
@@ -133,6 +156,20 @@ test('in public/ only the files that the generators make are allowed, and no sym
 });
 
 const GENERATED = ['public/data.json', 'public/graph.json', 'public/llms.txt', 'public/wiki/index.html'];
+
+test('what data, graph and wiki make is accepted in public/', (t) => {
+  const m = make({
+    ...publicFiles,
+    'data/stories.yaml': '[{ year: -500, title: T, text: t, landscape: sand, source: open-photo }]',
+  });
+  t.after(() => rmSync(m.folder, { recursive: true }));
+  assert.equal(m.out.status, 0, m.out.stderr);
+  for (const name of ['graph.mjs', 'wiki.mjs']) runScript(m, name, '.');
+  for (const args of [['--check'], []]) {
+    const out = m.run(...args);
+    assert.equal(out.status, 0, out.stderr);
+  }
+});
 
 test('on an error all that the build made disappears, except when only checking', (t) => {
   const m = make(

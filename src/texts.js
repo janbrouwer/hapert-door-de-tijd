@@ -1,7 +1,15 @@
 // Every Dutch text that the code under src/ shows to a visitor, in one place to read and correct. index.html holds its own texts.
 export const texts = {
   notBuiltYet: 'Nog niet gebouwd',
+  alsoAt: 'ook: ',
   historicalSources: 'Historische bronnen',
+  photosShownSmaller: "De foto's op deze site zijn verkleind, maar verder niet veranderd.",
+  allSources: 'Alle bronnen op een rij',
+  yourPhoto:
+    "Op verzoek van de maker van een foto passen we de vermelding aan of halen we de foto weg. Zo'n verzoek kan via ",
+  githubMessage: 'een bericht op GitHub',
+  movingTheMap: 'Over de kaart bewegen',
+  movingTheMapNote: 'Sleep om te schuiven. Draai met twee vingers of met de rechtermuisknop.',
   circa: 'circa',
   beforeChrist: 'v.Chr.',
   yearsAgo: 'jaar geleden',

@@ -17,7 +17,7 @@
 | `year` | when, or year and month: `1900-05` | | of a photo: when it was taken |
 | `yearEstimate` | block | | photo without `year` only, see below |
 | `url` | text | | starts with `http://` or `https://`; required for a `photo` without `image` that has `shows` or `viewpoint`, or that a place or claim names in `photo`; when another source has that `url` too, it is linked as a general page (`sharedUrl` in the built data) |
-| `versions` | list of `{ name, url }` | | the same photo on another website or in another edition, shown as "ook: ..." behind the link to the source (not on the wiki). `name` is the link text, at most 40 characters; `url` starts with `http://` or `https://`. Also a second page that states the licence or offers the photo under another one. |
+| `versions` | list of `{ name, url }` | | the same photo on another website or in another edition, shown as "ook: ..." behind the link to the source (not on the wiki). `name` is the link text, at most 40 characters; `url` starts with `http://` or `https://`. Also a second page that states the licence or offers the photo under another one. The viewer makes the link text of the source itself from `attribution`, see `src/places/source-label.js` |
 | `permission` | permission | with license `permission` | |
 | `image` | file name or list | | a file in `public/images/`, only with an open license or recorded permission, see [Publishing](data.md#publishing); otherwise leave it out and give `url` |
 | `contributor` | text | | who brought it in; not shown on a page (data, graph and context pack only) |

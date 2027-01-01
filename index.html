@@ -15,9 +15,23 @@
 
   <header class="title">
     <h1>Hapert door de tijd</h1>
+    <p id="loading" class="loading" role="status" hidden></p>
+    <p id="load-failed" class="loading" role="alert" hidden>Het landschap kon niet worden geladen. Probeer het later nog eens.</p>
   </header>
 
+  <footer class="footer"><button type="button" id="open-sources">Bronnen</button><p id="attribution"></p></footer>
 </main>
 
+<dialog id="sources" aria-labelledby="sources-heading"><div class="dialog-header"><h2 id="sources-heading">Bronnen</h2><button type="button" data-close>Sluiten</button></div><div id="sources-content"></div></dialog>
+
+<script>
+// An error before the viewer runs means that something did not load.
+for (const kind of ['error', 'unhandledrejection']) addEventListener(kind, (e) => {
+  if (window.viewer) return;
+  document.getElementById('load-failed').hidden = false;
+  console.error(e.reason ?? e.error ?? e.target.src ?? e.message);
+}, true); // capture: a script that does not load does not bubble
+</script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>
