@@ -17,6 +17,7 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 | `data/area.json` | `name` of the area, `cadastreYear`: required, whole year, start of the timeline |
 | `data/LICENSE.md` | the license of our own texts and data |
 | `public/images/thumbnails/` | a small version of every image in `public/images/`, with the same file name |
+| `public/landscape/`, `public/subsurface/` | the map, see Map files |
 
 - The file name is the record id: lowercase letters, digits and hyphens. A place id is never 16 digits.
 - Keys and enum values are English. Ids, file names of images and texts are Dutch.
@@ -86,6 +87,10 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 | `from` | year | | the layer is shown from this year |
 | `rationale` | text | | why that year |
 | `page` | url or list | | page about the layer |
+
+## Map files
+
+- `public/landscape/` and `public/subsurface/`: every file and key in [landscape-format.md](landscape-format.md).
 
 ## Publishing
 

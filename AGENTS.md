@@ -22,6 +22,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | The viewer | `src/` |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
+| The landscape files: the format | [landscape-format.md](docs/landscape-format.md) |
 | A check of the data | `scripts/data.mjs`, `scripts/data/`, `test/scripts/data/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
@@ -59,6 +60,7 @@ Change these only with a reason in the pull request.
 | Contradictions | claims that contradict each other both stay | [data.md](docs/data.md#files) |
 | Language of the data | keys and enum values English; ids, file names of images and texts Dutch | [data.md](docs/data.md#files) |
 | Coordinates in the data | metres in the Dutch grid (RD, EPSG:28992) | [data.md](docs/data.md#common-forms) |
+| Coordinates in the landscape files | metres from `origin`, a point in the Dutch grid | [landscape-format.md](docs/landscape-format.md#grid) |
 | Format and lint | Biome for JavaScript and CSS; it never sorts imports, because their order is the load order | `biome.jsonc` |
 
 ## Non-negotiables
@@ -168,6 +170,9 @@ What no check sees:
   - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md`, `SOURCES.md` and `data/LICENSE.md`
   - a doc that names, in backticks and with its folder, a file that no longer exists, or a name behind it
   - a test that `yarn test` never runs
+- no `data.json` in `dist/`
+- no graph, `llms.txt` or wiki in `dist/`
+- no landscape or soil in `dist/`
 - a title or description of a pull request that `.githooks/commit-msg` refuses (not Dependabot's)
 
 ### GitHub settings

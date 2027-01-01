@@ -25,6 +25,8 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn build
+      # The build does not notice a missing file
+      - run: ls dist/data.json dist/graph.json dist/llms.txt dist/wiki/index.html dist/landscape/meta.json dist/subsurface/meta.json
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
