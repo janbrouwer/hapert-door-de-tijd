@@ -46,6 +46,17 @@
 - Of 4877 measured sloped roof faces the 9 brightest orange ones lie between 0.79 and 0.88. On the colour photo of the Mariaschool the tiles give 1.62.
 - The colours for certainty, construction period, selection and soil have no limit. Those of the soil layers come from TNO: `color` in [landscape-format.md](landscape-format.md#publicsubsurfacemetajson). All others are our own.
 
+### Demolished buildings
+
+| Chosen | Why | Where |
+|---|---|---|
+| A block with a flat roof | only the outline is known | `pipeline/demolished.py`: `block` |
+| Height: the 90th percentile of the measured points | not the highest point: that takes in chimneys and trees | `pipeline/demolished.py`: `height` |
+| Without a usable measurement 3 m below 50 m2, otherwise 5.3 m, as `possible`. More than twice that on a building below 50 m2 is not usable | that is usually a tree | `pipeline/demolished.py`: `height` |
+| The end lies between the last flight that shows it and the first that does not, a younger building on the spot, or the date in the register | each of these only gives a limit | `pipeline/demolished.py`: `FLIGHTS`, `lifespan` |
+| Left out, and printed by number: a building that still stands, one inside a house of now, one that overlaps a larger one in the same years | they would be in the landscape twice | `pipeline/demolished.py`: `still_stands`, `inside_house`, `duplicates`, `KEPT_APART` |
+| Heights from the data room of AHN on Ellipsis Drive | not the copy at Esri: that has its own terms | `pipeline/demolished.py`: `WCS` |
+
 ### Tram and track
 
 | Chosen | Why | Where |
@@ -63,6 +74,7 @@
 |---|---|---|
 | Soil down to 50 m below NAP; in other view modes than "Grondlagen" the wall stops earlier when close by | below that nothing is known | `src/view/subsurface.js`: `uBottom`, `blockBottom` |
 | A layer younger than the chosen year is taken off; the thickness runs smoothly between the middles of the columns | the ground of now stays exact and shows no steps. What was worn away since is unknown | `src/landscape/subsurface.js`: `hiddenUnits`, `withoutLayers`, `thicknessAt`; `src/view/subsurface.js`: `applySubsurface` |
+| Before the cadastre the ground is smoothed: a median within a radius of 150 m, then a blur of 40 m | roads, ditches and heaps of now do not belong there. Not 80 m: the motorway stays visible. Not 250 m: the stream valleys fade | `pipeline/smooth.py`: `RADIUS`, `SOFT`; `src/view/subsurface.js`: `applySmooth` |
 | Before the cadastre the ground has the colour of the top layer, with 20% of one ground tint; colours run into each other, walls stay blocks | plants, fields and water of then are unknown; a wall shows the source itself. Not grain size as light and dark: that gave only noise | `src/landscape/subsurface.js`: `topLayers`, `topColors`, `groundTint`, `MIX`; `src/view/subsurface.js`: `GROUND_COLOR_GLSL` |
 | Raised ground (`NUAAOP`) takes the colour of a younger layer that the columns beside it have below theirs | otherwise the motorway shows as a straight stripe | `src/landscape/subsurface.js`: `NUAAOP`, `restore` |
 

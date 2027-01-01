@@ -7,8 +7,11 @@
 
 | Command | Downloads | Writes in `public/landscape/` |
 |---|---|---|
+| `yarn relief` | nothing; reads the AHN5 files in `raw/` | `.webp` per cell, `relief` in `meta.json` |
 | `yarn land-use` | BGT | `.json` per cell, `mapFrom` and `mapYear` in `meta.json` |
+| `uv run pipeline/smooth.py` | nothing | `smooth.bin`, `smooth` in `meta.json` |
 | `yarn addresses` | BAG | `addresses.json`, `demolished.json` |
+| `yarn demolished` | windows from AHN2 to AHN5 | the demolished buildings in `buildings.json` |
 
 | You want | Do first |
 |---|---|
