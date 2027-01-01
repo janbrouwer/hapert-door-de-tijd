@@ -216,4 +216,5 @@ What no check sees:
 - When `yarn data` finds an error, the graph, `public/llms.txt` and the wiki are gone too.
 - When the folder `raw/` exists, `yarn data` also writes `raw/photos-without-place.md`: public photos not yet linked to a place.
 - Control files in `src/` import each other in circles: use an imported name only inside a function that runs later, otherwise the page stays blank.
+- Without `public/landscape/meta.json` the viewer shows a made-up landscape, and `yarn build` does not notice.
 - A Dependabot update of Biome can change the format and turn `Check` red: run `yarn format` on its branch.

@@ -2,6 +2,8 @@
 
 What a program that writes, or code that reads, `public/landscape/` and `public/subsurface/` must keep to.
 
+- Without `public/landscape/meta.json` the viewer shows a made-up landscape (`src/landscape/demo.js`). Without `public/subsurface/` it draws a schematic soil.
+
 ## Grid
 
 - Positions are metres from `origin`: x to the east, y to the north.
