@@ -2,9 +2,11 @@
 import { $, footer, timeBar, title, portraitPhone, landscapePhone, container } from './page.js';
 import { s, shownView } from './state.js';
 import { tileView } from '../view/landscape-view.js';
+import { storyRow } from '../stories/open-card.js';
 import { showYear } from './year.js';
 import { showNow } from '../view/now-tab.js';
 import { reselectCells } from '../view/extent.js';
+import { fitSizes, flyToCard } from '../view/flight.js';
 
 let touched = false; // until then you look where the link says, also when some height still changes while loading
 for (const kind of ['pointerdown', 'keydown', 'wheel'])
@@ -27,7 +29,7 @@ export const fitLayout = () => {
   ])
     style.setProperty(name, `${part.offsetHeight}px`);
   style.setProperty('--header', `${title.getBoundingClientRect().bottom}px`); // limits the height of card and panel
-  const card = null;
+  const card = storyRow.rect(); // only after the sizes above: those move the card
   style.setProperty('--sheet', `${open ? $('panel').offsetHeight : card ? card.bottom - card.top : 0}px`);
   tileView.measure();
   showNow();
@@ -66,11 +68,14 @@ export const fitLayout = () => {
 // Only count again when the map itself or a sheet over the map changes: otherwise an error message below the year disappears
 let sheetContent = '';
 export const sizeObserver = new ResizeObserver((resized) => {
+  if (resized.some((g) => g.target === container)) storyRow.refit();
   fitLayout();
-  const sheet = portraitPhone.matches && !$('panel').hidden ? $('panel') : null;
+  const sheet = portraitPhone.matches && !$('panel').hidden ? $('panel') : storyRow.card();
   const content = sheet ? `${sheet.className} ${sheet.scrollHeight}` : '';
   if (content !== sheetContent || resized.some((g) => g.target === container)) showYear();
   sheetContent = content;
+  // Turning, another window, or a title or attribution that gets higher only after the flight: then the card moves over the dot
+  if (s.fittedTo !== null && !s.beforePhoto && s.fittedTo !== fitSizes()) flyToCard();
 });
 
 let measured;

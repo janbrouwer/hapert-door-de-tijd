@@ -1,11 +1,14 @@
 // Opens and closes the panel Weergave, and remembers on a large screen that it was closed.
 import { $, phone } from './page.js';
+import { closeCard } from '../stories/open-card.js';
 import { setNow } from '../view/now-tab.js';
 
+/** On the phone there is one sheet at a time: opening the panel closes the open card, and the other way round (openCard and showCard). */
 export const setPanel = (open) => {
   $('panel').hidden = !open;
   $('settings').setAttribute('aria-expanded', open);
   if (open && phone.matches) {
+    closeCard();
     setNow(null);
   }
 }; // on the phone the panel hides the tab Nu
@@ -18,7 +21,7 @@ export const closedBefore = () => {
     return false;
   }
 };
-/** The user opens or closes it, with the button. */
+/** The user opens or closes it, with the button or Escape. */
 export const choosePanel = (open) => {
   setPanel(open);
   if (largeScreen.matches)

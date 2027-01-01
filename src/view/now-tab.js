@@ -5,6 +5,7 @@ import { $, tolerance } from '../app/page.js';
 import { landscape, cadastreYear } from '../app/load.js';
 import { s } from '../app/state.js';
 import { tileView } from './landscape-view.js';
+import { storyRow } from '../stories/open-card.js';
 import { showBaseMap } from './base-map.js';
 
 export const nowButton = $('now');
@@ -42,7 +43,7 @@ export function showNow() {
 const nowAt = (x, rest) => setNow(Math.max(Math.min(x, rest), nowMin()) / innerWidth);
 /** The line no further left: the tab stays in view, and to the right of an open card that reaches as high. */
 const nowMin = () => {
-  const card = null;
+  const card = storyRow.rect();
   const tab = nowButton.getBoundingClientRect();
   return (tab.width && card && card.top < tab.bottom ? card.right : 0) + tab.width;
 };

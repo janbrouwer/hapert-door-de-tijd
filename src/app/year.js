@@ -3,11 +3,13 @@ import { existsIn, yearText, positionOfYear, countChanges } from './time.js';
 import { PHOTO_YEARS } from '../landscape/aerial-photo.js';
 import { texts } from '../texts.js';
 import { sharedUniforms } from '../view/material.js';
+import { groundUniforms } from '../view/subsurface.js';
 import { NOW, $, el } from './page.js';
 import { stories, cadastreYear, countedBuildings, subsurface, smooth, demo, sources } from './load.js';
 import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
-import { selectYear } from './slider.js';
+import { closeCard, selectBuilding } from '../stories/open-card.js';
+import { selectYear, setArrows } from './slider.js';
 import { showShape, showLegend } from '../view/view-modes.js';
 import { showBaseMap } from '../view/base-map.js';
 import { inExtent, reselectCells } from '../view/extent.js';
@@ -43,13 +45,14 @@ export function setGroup(group) {
 }
 export function selectGroup(kind) {
   const line = $('change');
-  const hadFocus = line.contains(document.activeElement);
+  const hadFocus = line.contains(document.activeElement); // Escape can also come from the map or the slider
   if (s.group) {
     const { year, backTo, flownTo } = s.group;
     setGroup(null);
     selectYear(year);
     if (Object.keys(flownTo).every((k) => flownTo[k] === s.view[k])) fly(backTo); // looked further yourself: then you stay there
   } else {
+    if (tileView.parcels?.selected) closeCard(); // otherwise the card of the parcel lies over the buildings
     const year = lastChange();
     const group = countedBuildings.filter((p) => p[kind] === year);
     const backTo = { ...s.view };
@@ -84,6 +87,7 @@ export function setYear(year) {
     tileView.followHeight();
     reselectCells();
   } // at another height other cells come into view
+  if (subsurface?.hiddenAt(year).has(groundUniforms.uLayer.value)) selectBuilding(null); // that layer was not there yet
   tileView.setYear(year, reconstruction);
   showShape();
   showLegend();
@@ -138,6 +142,7 @@ export function showYear() {
               ...parts.flatMap(([kind, text], i) => [i ? ', ' : null, s.follow ? text : groupButton(kind, text)]),
             ]),
   );
+  setArrows();
 }
 
 /** As long as a group lights up: a pressed button with a cross. */
