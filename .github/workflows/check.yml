@@ -21,6 +21,8 @@ jobs:
       - run: yarn test
       - run: yarn build
       - run: node scripts/check-repo.mjs
+      # The build does not notice a missing file
+      - run: ls dist/data.json dist/graph.json dist/llms.txt dist/wiki/index.html dist/landscape/meta.json dist/subsurface/meta.json
 
   pr-message:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
