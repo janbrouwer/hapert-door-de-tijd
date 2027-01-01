@@ -1,4 +1,5 @@
 // Checks the sizes and the 3D model in the shape of a place.
+import { MODELS } from '../../src/landscape/models.js';
 import { isBlock, placeDimensions } from '../place-dimensions.mjs';
 import { DIMENSION_UNITS, checkCertainty, checkFields, checkSource, checkUnit, error } from './checks.mjs';
 import { KNOWN_KEYS } from './known-keys.mjs';
@@ -43,8 +44,34 @@ export function checkDimensionNames({ dimensions = {} }, keys, f) {
     if (!keys.has(name)) error(f, `shape.dimensions.${name}: is no key that the model reads`);
 }
 
+/** The shape as it is, but `keys` collects the path of every size that is read, as `dimensions` names it: without `parts`. The name of a part or block is no size. */
+// shortcut: a key the model only unpacks or copies with a spread counts as read (`dome` next to `pyramid`; a part with `attachedTo` in `wings`), list the keys per model when that hides a mistake
+function recordKeys(block, keys, path = [], isParts = false) {
+  return new Proxy(block, {
+    get(target, key) {
+      const value = target[key];
+      const toParts = key === 'parts' && !path.length;
+      const here = toParts ? path : [...path, String(key)];
+      if (isBlock(value)) return recordKeys(value, keys, here, toParts);
+      if (!isParts && !toParts) keys.add(here.join('.'));
+      return value;
+    },
+  });
+}
+
 /** A model the viewer cannot build stops the whole page: try it here already. */
 export function checkModel(shape, f) {
+  if (!Object.hasOwn(MODELS, shape.model))
+    return error(f, `shape.model "${shape.model}" does not exist, choose from: ${Object.keys(MODELS).join(', ')}`);
   if (![undefined, true, false, 'gray'].includes(shape.ownColor))
     error(f, 'shape.ownColor must be true, false or gray');
+  const keys = new Set(); // the model itself knows best which keys it has
+  try {
+    const { faces } = MODELS[shape.model](0, 0, recordKeys(shape, keys));
+    if (!faces.every(([, ...rings]) => rings.flat(2).every(Number.isFinite)))
+      error(f, 'shape: the model gives a point that is not a number, is a dimension missing?');
+  } catch (e) {
+    return error(f, `shape: the model cannot be built (${e.message})`);
+  }
+  checkDimensionNames(shape, keys, f);
 }

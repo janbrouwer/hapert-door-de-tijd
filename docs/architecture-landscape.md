@@ -1,0 +1,63 @@
+<!-- Why: why the landscape is drawn as it is; read the row of what you change before changing it. -->
+
+# Architecture: what is drawn
+
+## Choices
+
+"Not" in the middle column names what was rejected.
+
+### Drawn map, aerial photos and old maps
+
+| Chosen | Why | Where |
+|---|---|---|
+| The drawn map is painted in the browser per cell | it stays sharp, and 1832 gets the same style as now | `src/view/map.js`: `drawMap`; `src/view/cell.js`: `TEXTURE_SIZE` |
+| The newest photo up to the chosen year. Before 2016 that of 2016, ever grayer, fully gray in 2002; none before the cadastre | there are no open photos from before 2016 | `src/landscape/aerial-photo.js`: `PHOTO_YEARS`, `photoYearFor`, `photoGrayness` |
+| The mix of map and photo is the wish of the visitor from 2016 on. Before that it goes to the map by itself, all map in 1990. Set there, it holds in that year and fades over the same 25 years further back | the slider always shows what is on the screen | `src/landscape/aerial-photo.js`: `photoMix`, `terrainStrength`, `FADED`, `DURATION`; `src/view/base-map.js`: `selectMix` |
+| Roofs show the same photo, read straight from above, only if the building stood in the photo year. They follow the wish, not the fading | not in the view modes for certainty and construction period | `src/view/buildings.js`: `vPhoto` |
+| A photo of 256, 512 or 1024 pixels per cell, after the pixels the cell takes on the screen. Zooming out fetches no smaller one | sharp without more requests than needed | `src/landscape/aerial-photo.js`: `photoSize` |
+| When 1024 is not sharp enough: one photo of the visible ground after 300 ms of rest, in parts when needed | PDOK gives at most 2500 pixels per request | `src/view/tile-images.js`: `followDetail`; `src/landscape/aerial-photo.js`: `detailRequest`, `MAX_PIXELS`, `SERVICE_PIXELS`, `SHARP_ENOUGH` |
+| First a coarse photo of 128 pixels, unless 256 is enough; a cell out of view gets only that one | cells in view do not wait for cells out of view | `src/view/cell-images.js`: `COARSE`, `NO_COARSE` |
+| The browser keeps the last 300 photos and 600 old map tiles | PDOK does not say how long a photo stays valid | `src/landscape/aerial-photo.js`: `KEPT`; `src/landscape/old-map.js`: `fetchTile` |
+| "Kaart" is the old map of the chosen year, and from `mapFrom` on the drawn map | the drawn map only holds the land of now | `src/landscape/old-map.js`: `oldMapYearFor`, `mapFrom` |
+| Only levels 9 to 11 of the old maps | together one map series; coarser levels show another map | `src/landscape/old-map.js`: `OLD_MAP_LEVELS` |
+| At most 8 tiles at a time, the coarse ones of all cells first | the browser refuses hundreds at once | `src/landscape/old-map.js`: `PARALLEL`, `fetchTile` |
+| When the old maps cannot be reached, the drawn map shows until another year or a move of the mix slider | a failed tile has been asked twice by then | `src/view/base-map.js`: `oldMapGone` |
+| The old map lies on the ground only, without contact shadow | it has its own buildings | `src/view/cell.js`: `uOldMapTexture` |
+| The maps of 1901 to 1953 are shifted, per sheet: the two sheets meet at y = 375000. Those of 1901 to 1949 and the north of 1952 are also made about 0.4% smaller | in the village they then lie 4 to 10 m off instead of 5 to 28 m (median, at places not used for the fit); south of the sheet edge this is less certain. Measured against roads and parcel edges on the maps from 1963 on, for 1953 also buildings that still stand. Not 1963 and later: about 6 m off or less. Not 1864 to 1900: too few places to compare. Not a scale per direction or a bent map: no better. At the sheet edge a strip of at most 13 m can show twice or be missing | `src/landscape/old-map.js`: `DEVIATION`, `oldMapPieces` |
+| Relief lies on the drawn map in every year. On photo and old map it is full from the year of the height measurement and gone in 1990 | it is the relief of now: otherwise the motorway shows on a map of 1932. On photo and old map it is stronger, or it gets lost between colours, lines and letters | `src/view/cell.js`: `RELIEF_STRENGTH`, `RELIEF_PHOTO`, `RELIEF_OLD_MAP`, `SOFTER`; `src/landscape/aerial-photo.js`: `reliefStrength`, `FADED` |
+
+- The year of an old map says when that version was available, not when the land was surveyed.
+
+### Models and colours
+
+| Chosen | Why | Where |
+|---|---|---|
+| Certainty belongs to a face, not to a building; faces below the chosen level are hidden, and made-up ones are hidden until the visitor asks for them | a facade can be measured while the back is a guess | `src/landscape/faces.js`: `makeFaces`; `src/view/material.js`: `uEvidence` |
+| While made-up faces are hidden, the whole model has a warm tint, unless it has `ownColor` | otherwise it looks as if we know the colour of a part | `src/view/buildings.js`: `warm`, `ownColor` |
+| Made-up faces are hatched, and below `probable` a colour is grayer | a guess must not look like a measurement. Not grayer: the windows and boiler of the tram, which would disappear or stand out | `src/view/buildings.js`: `vGuessed`; `src/view/material.js`: `kindColor`, `DARK` |
+| A building is never brighter than the aerial photo: at most 0.6, orange roof tiles 1.2. A brighter colour is mixed with a gray that is equally light | see below | `src/view/material.js`: `MAX_SATURATION`, `MAX_ORANGE_TILES`, `muted` |
+| Contact shadow follows the roof edges, 2.5 m wide, on cells up to 1600 m; for a model only from faces that are at least `probable` (tram: `possible`) | drawn per cell in its own texture on the graphics card. Not in the map itself: drawing and uploading that again was too slow while dragging | `src/view/contact-shadow.js`: `REACH`, `SHADOW_UP_TO`, `makeContactShadow`; `src/view/cell.js`: `CONTACT` |
+
+- The measure for brightness of colour is (highest - lowest) / brightness, in linear rgb.
+- 95% of the aerial photo of 2016, averaged over about 1.5 m, stays below 0.58. Brick on street photos of Hapert lies between 0.26 and 0.5.
+- Of 4877 measured sloped roof faces the 9 brightest orange ones lie between 0.79 and 0.88. On the colour photo of the Mariaschool the tiles give 1.62.
+- The colours for certainty, construction period, selection and soil have no limit. Those of the soil layers come from TNO: `color` in [landscape-format.md](landscape-format.md#publicsubsurfacemetajson). All others are our own.
+
+### Tram and track
+
+| Chosen | Why | Where |
+|---|---|---|
+| A vehicle rests on two points of the track, with the ground between them as a straight line | it tilts along with the track | `src/landscape/tram.js`: `axles`; `src/app/load.js`: `axles`; `src/view/buildings.js`: `makeBuildings` |
+| Two rails when they are at least 5 pixels apart on the screen, otherwise one line | closer together they run into each other | `src/view/track.js`: `SEPARATE` |
+| The track lies closer to the ground than the other lines | otherwise the rails lie over the wheels | `src/view/track.js`: `followTerrain` |
+
+- The track shows only in the years of the tram. Route and sizes: [models.md](models.md#tramlijn-eindhoven-reusel).
+
+### Soil and ground
+
+| Chosen | Why | Where |
+|---|---|---|
+| Soil down to 50 m below NAP; in other view modes than "Grondlagen" the wall stops earlier when close by | below that nothing is known | `src/view/subsurface.js`: `uBottom`, `blockBottom` |
+| A layer younger than the chosen year is taken off; the thickness runs smoothly between the middles of the columns | the ground of now stays exact and shows no steps. What was worn away since is unknown | `src/landscape/subsurface.js`: `hiddenUnits`, `withoutLayers`, `thicknessAt`; `src/view/subsurface.js`: `applySubsurface` |
+| Before the cadastre the ground has the colour of the top layer, with 20% of one ground tint; colours run into each other, walls stay blocks | plants, fields and water of then are unknown; a wall shows the source itself. Not grain size as light and dark: that gave only noise | `src/landscape/subsurface.js`: `topLayers`, `topColors`, `groundTint`, `MIX`; `src/view/subsurface.js`: `GROUND_COLOR_GLSL` |
+| Raised ground (`NUAAOP`) takes the colour of a younger layer that the columns beside it have below theirs | otherwise the motorway shows as a straight stripe | `src/landscape/subsurface.js`: `NUAAOP`, `restore` |

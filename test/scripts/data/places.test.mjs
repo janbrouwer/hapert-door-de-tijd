@@ -1,8 +1,9 @@
 // Guards the checks on places: relations, names, measured values and sourced dimensions. All names here are made up.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rmSync } from 'node:fs';
-import { HASH_X, PLACE, accepts, addTo, make, publicFiles, refuses } from './helpers.mjs';
+import { readFileSync, rmSync } from 'node:fs';
+import { parse } from 'yaml';
+import { HASH_X, PLACE, accepts, addTo, build, make, publicFiles, refuses } from './helpers.mjs';
 
 test('related is a list of other places', (t) => {
   const P = 'data/places/test-mill.yaml';
@@ -118,6 +119,11 @@ test('a value needs a number and a unit', (t) => {
 const dimension = (number, fields = 'unit: m, text: t, source: open-photo, certainty: possible') =>
   `{ number: ${number}, ${fields} }`;
 const PART = 'text: t, source: open-photo, certainty: certain';
+const posts = (fields) =>
+  addTo(
+    PLACE,
+    `shape: { model: gate-posts, bearing: 0, opening: 3, post: 0.5, height: 2, plate: [0.7, 0.1], pyramid: 0.3, parts: { posts: { ${PART} }, capping: { ${PART} } }, ${fields} }`,
+  );
 
 test('a dimension with a dotted name lands at that key in the shape', (t) => {
   const shapeOf = (files) => JSON.parse(accepts(t, files).read('public/data.json')).places[0].shape;
@@ -154,6 +160,74 @@ test('a dimension with a dotted name lands at that key in the shape', (t) => {
     `shape: { model: gate-posts, bearing: 0, opening: 3, post: 0.5, height: 2, pyramid: 0.3, parts: { posts: { ${PART} }, capping: { ${PART} } }, dimensions: { plate: ${dimension('[0.7, 0.1]')} } }`,
   );
   assert.deepEqual(shapeOf(list).plate, [0.7, 0.1]);
+});
+
+test('a dimension whose name is no key of the model is refused', (t) => {
+  for (const name of [
+    'wheelbase',
+    'openning',
+    'posts',
+    'capping',
+    'gates',
+    'parts',
+    'posts.height',
+    'cap.ridge',
+    'parts.posts.height',
+    '__proto__.height',
+    'anchor',
+  ]) {
+    refuses(
+      t,
+      posts(`dimensions: { ${name}: ${dimension(1)} }`),
+      new RegExp(`test-mill\\.yaml: shape\\.dimensions\\.${name}: is no key`),
+    );
+  }
+  refuses(
+    t,
+    addTo(PLACE, `shape: { dimensions: { cap.ridge: ${dimension(1)} } }`),
+    /shape\.dimensions\.cap\.ridge: is no key/,
+  );
+  refuses(t, posts(`dimensions: { height: ${dimension(1)} }`), /shape\.dimensions\.height: .*also/);
+  for (const [block, message] of [
+    [dimension('high'), '"number"'],
+    [dimension('[]'), '"number"'],
+    [dimension('[[[1]]]'), '"number"'],
+    [dimension(1, 'text: t, source: open-photo, certainty: possible'), 'unit "undefined"'],
+    [dimension(1, `unit: m-nap, ${PART}`), 'unit "m-nap"'],
+    [dimension(1, `unit: m2, ${PART}`), 'unit "m2"'],
+    [dimension(1, 'unit: m, source: open-photo, certainty: possible'), '"text"'],
+    [dimension(1, 'unit: m, text: t, certainty: possible'), '.*source'],
+    [dimension(1, 'unit: m, text: t, source: open-photo'), 'certainty'],
+    [dimension(1, `unit: m, ${PART}, secret: x`), 'unknown field "secret"'],
+    ['3', 'must be a block'],
+  ])
+    refuses(t, posts(`dimensions: { gate: ${block} }`), new RegExp(`shape\\.dimensions\\.gate: ${message}`));
+  refuses(t, posts('dimensions: 3'), /shape\.dimensions: must be a block/);
+  // the mansion reads parts.far: the name of a part is no size
+  const { shape } = parse(
+    readFileSync(new URL('../../../data/places/kasteeltje-hapert.yaml', import.meta.url), 'utf8'),
+  );
+  const mansion = JSON.stringify(
+    {
+      ...shape,
+      dimensions: {
+        ...shape.dimensions,
+        far: { number: 1, unit: 'm', text: 't', source: 'open-photo', certainty: 'possible' },
+      },
+    },
+    (key, value) => (key === 'source' ? 'open-photo' : value),
+  );
+  refuses(t, addTo(PLACE, `shape: ${mansion}`), /shape\.dimensions\.far: is no key/);
+  // a model that stops halfway did not read every key, so it says nothing about the names
+  const stopped = build(
+    t,
+    addTo(
+      PLACE,
+      `shape: { model: flat-roof, facing: 0, parts: { annex: { ${PART} } }, dimensions: { annex.depth: ${dimension(3)} } }`,
+    ),
+  ).out.stderr;
+  assert.match(stopped, /the model cannot be built/);
+  assert.doesNotMatch(stopped, /is no key/);
 });
 
 test('a place can have other names in some years, and wrong years are refused', (t) => {

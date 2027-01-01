@@ -92,6 +92,8 @@
 
 ## Shape
 
+What each 3D model rests on, beyond the record: [models.md](models.md).
+
 | Key | Type | Meaning |
 |---|---|---|
 | `model` | enum | `mansion`, `church`, `church-tower`, `mill`, `flat-roof`, `gate-posts`, `tram`, `factory`, `severinus-church`, `wings`; without it a simple building with a gable roof |
