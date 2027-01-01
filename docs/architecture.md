@@ -2,6 +2,8 @@
 
 # Architecture
 
+- Commands: [AGENTS.md](../AGENTS.md#commands). Map pipeline: [pipeline.md](pipeline.md). Records: [data.md](data.md). Map files: [landscape-format.md](landscape-format.md). What each 3D model rests on: [models.md](models.md).
+
 - Choices on what is drawn (map, models, demolished buildings, tram, soil, trees): [architecture-landscape.md](architecture-landscape.md).
 
 ## From data to screen
@@ -60,6 +62,8 @@ Three rules on imports:
 
 | Chosen | Why | Where |
 |---|---|---|
+| The area is Hapert plus a strip of 50 m, with inlets up to 2 km wide closed and a simplified edge | what lies on the boundary, such as the Groote Beerze, stays in sight. Not 20 m: the edge cut through the brook in its bends. Not a convex edge: it brings in 7 km2 and over 600 buildings of the neighbours | `pipeline/area.py`: `STRIP`, `INLET`, `ANGLE` |
+| Boundaries are those of now, in every year and view mode. Where village and municipality share a boundary, only that of the municipality is drawn | | `pipeline/area.py`: `municipal_boundary`, `TOLERANCE`; `src/view/boundaries.js`: `LINE_STYLES` |
 | Half of the slider is the time since the cadastre | that is the time we really know something about | `src/app/time.js`: `positionOfYear` |
 | Before the cadastre the slider stops only at the stories | only then is there a source | `src/app/time.js`: `yearAtPosition` |
 | Time is not in the tiles: every face carries its years and the graphics card hides it | sliding has to load no buildings | `src/view/buildings.js`: `makeBuildings`, `period`; `src/view/material.js`: `uYear` |

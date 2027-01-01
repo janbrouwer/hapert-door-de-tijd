@@ -23,6 +23,8 @@ jobs:
       - run: node scripts/check-repo.mjs
       # The build does not notice a missing file: without the landscape files the site shows the made-up demo landscape
       - run: ls dist/data.json dist/graph.json dist/llms.txt dist/wiki/index.html dist/landscape/meta.json dist/subsurface/meta.json
+      - name: Lint and format of the Python scripts
+        run: pipx run ruff==0.17.8 check pipeline && pipx run ruff==0.17.8 format --check pipeline
 
   pr-message:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'

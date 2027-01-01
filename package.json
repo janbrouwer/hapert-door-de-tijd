@@ -18,9 +18,14 @@
     "postinstall": "git config core.hooksPath .githooks || true",
     "format": "biome check --write .",
     "lint": "biome ci --error-on-warnings .",
+    "format-python": "uvx ruff@0.17.8 check --fix pipeline && uvx ruff@0.17.8 format pipeline",
     "test": "node --test \"test/**/*.test.mjs\"",
     "graph": "node scripts/context.mjs",
-    "wiki": "node scripts/wiki.mjs"
+    "wiki": "node scripts/wiki.mjs",
+    "area": "uv run pipeline/area.py",
+    "land-use": "uv run pipeline/land_use.py",
+    "addresses": "node pipeline/addresses.mjs",
+    "demo": "node pipeline/demo-landscape.mjs"
   },
   "dependencies": {
     "3d-tiles-renderer": "0.5.5",
