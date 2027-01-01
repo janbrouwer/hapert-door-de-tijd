@@ -54,4 +54,10 @@ export const texts = {
   noNewMoment: (previous, next) => `Tussen ${previous} en ${next} is er geen jaartal bekend`,
   stillThere: 'Staat er nog',
   endUnknown: 'Einde onbekend',
+
+  until1832: 'Tot en met 1832',
+  from1833: '1833 tot 1900',
+  from1900: '1900 tot 1950',
+  from1950: '1950 tot 2000',
+  from2000: 'Vanaf 2000',
 };
