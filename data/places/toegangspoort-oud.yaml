@@ -1,0 +1,75 @@
+name: "Oude poort aan de Kasteellaan"
+kind: findspot
+partOf: kasteeltje-hapert
+locality: Hapert
+mapOnly: true
+location:
+  description: "Aan de oprijlaan van het kasteeltje, nu de Kasteellaan. De plek is berekend uit oude kaarten en een ansichtkaart."
+  rd: [146073, 375680]
+  margin: 15
+shape:
+  model: gate-posts
+  ownColor: gray
+  opening: 3.2
+  post: 0.65
+  height: 2.1
+  plate: [0.8, 0.06]
+  dome: [0.5, 0.22, 0.12]
+  gate: [1.4, 1.7]       # height at the post and at the free end
+  parts:
+    posts:
+      text: "Twee vierkante palen van baksteen, één aan elke kant van de laan. De maten zijn geschat aan de hand van oude foto's en niet nagemeten: ongeveer 2,1 meter hoog, 65 centimeter breed en 3,2 meter uit elkaar. De kleur kennen we niet, want de oude foto's zijn zwart-wit. Daarom zijn de palen grijs. We nemen aan dat de poort haaks op de laan stond. De richting van de laan is geschat."
+      source: [foto-oprijlaan-oude-poort, foto-oude-poort-rhce-147192, foto-oude-poort-rhce-147186]
+      certainty: probable
+    capping:
+      text: "Op elke paal lag een platte plaat met een lage verhoging. De vorm komt van de oude ansichtkaart en de foto van 1962, de maten zijn geschat en niet nagemeten."
+      source: [foto-oprijlaan-oude-poort, foto-oude-poort-rhce-147186]
+      certainty: probable
+    gates:
+      text: "Twee hekken met spijlen, naar binnen opengeslagen langs de laan. Op de ansichtkaart zie je ze allebei. Op de foto van 1962 is de linker goed te zien en de rechter vaag. Ze lopen op, van ongeveer 1,4 naar 1,7 meter. De hoogte is geschat van de foto's. Voor de lengte nemen we aan dat ze samen de opening afsloten. Het aantal spijlen is niet te tellen, dus dat hebben we zelf gekozen."
+      source: [foto-oude-poort-rhce-147192, foto-oude-poort-rhce-147186]
+      certainty: probable
+  dimensions:
+    bearing:
+      number: 227.5   # rotated together with the viewpoints of the postcard and the 1962 photo: if you rotate or move one, do so with all three, around `location.rd`
+      unit: deg
+      text: "De richting van de laan en de poort is geschat en niet gemeten. Op de foto uit 1962 zie je net rechts van het lichte einde van de laan een donkere plek, die misschien het kasteeltje is. We hebben de richting zo gekozen dat het kasteeltje in het 3D-model daar staat. De oude kaarten passen iets beter bij een kompasrichting van 229 graden."
+      source: [foto-oude-poort-rhce-147186, topotijdreis]
+      certainty: possible
+claims:
+  - about: start
+    when: 1854
+    circa: true
+    text: "Bij het kasteeltje kwam ook een toegangspoort. Via de poort en de laan hoefde je niet over de modderige Nieuwstraat."
+    heading: "De toegangspoort wordt gebouwd"
+    short: "Poort gebouwd"
+    photo: foto-oprijlaan-oude-poort
+    source: visitdekempen-toegangspoort
+    certainty: possible
+  - about: feature
+    text: "De laan ligt op zes oude kaarten op de plek van de Kasteellaan. Uit die kaarten en een ansichtkaart van de laan volgt ongeveer waar de poort stond: dichter bij de Oude Provincialeweg dan de nieuwe."
+    short: "Berekende plek"
+    source: [topotijdreis, rosdoek-145-kasteelke]
+    certainty: possible
+  - about: feature
+    text: "Volgens Visit de Kempen stond de oude poort op de plek van de nieuwe."
+    short: "Of op dezelfde plek"
+    source: visitdekempen-toegangspoort
+    certainty: possible
+  - about: shape
+    text: "Er stonden twee palen met een platte bovenkant, één aan elke kant van de laan."
+    short: "Twee palen"
+    source: rosdoek-145-kasteelke
+    certainty: probable
+  - about: shape
+    text: "De palen waren gemetseld van baksteen. Er waren ook houten hekken met spijlen: op de foto van 1962 staan ze open langs de laan, de rechter is vaag te zien."
+    short: "Baksteen en hek"
+    source: [foto-oude-poort-rhce-147192, foto-oude-poort-rhce-147186]
+    certainty: probable
+  - about: end
+    when: { earliest: 1962 }
+    text: "Op een foto die volgens het archief uit september 1962 is, staan de twee palen er nog. In welk jaar ze daarna verdwenen, weten we niet."
+    short: "Poort verdwijnt"
+    photo: foto-oude-poort-rhce-147186
+    source: foto-oude-poort-rhce-147186
+    certainty: probable

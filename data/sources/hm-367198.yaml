@@ -1,0 +1,41 @@
+title: "Rond stenen grond korenmolen Molen van Hapert te Hapert (367198)"
+kind: "photo"
+year: "1999-02-12"
+publisher: "Vereniging De Hollandsche Molen (via Europeana)"
+url: "https://hetverledenvan.nl/hapert/collectie/rond-stenen-grond-korenmolen-molen-van-hapert-te-hapert-gezi-367198"
+versions:
+  - { name: "Europeana", url: "https://www.europeana.eu/nl/item/2021626/AtlantisPubliek_detail_aspx_xmldescid_2367198" }
+license: "CC-BY-SA-3.0-NL"
+creator: "A. Hofsteenge"
+attribution: "A. Hofsteenge, Vereniging De Hollandsche Molen"
+image: "hm-367198.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel van deze foto wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145582.4, 375051.6]
+  margin: 6.0
+  eyeHeight: 31.21
+  bearing: 44.41
+  pitch: 13.16
+  roll: -0.61
+  size: [272, 400]
+  focalLength: 487.2
+  center: [135.6, 199.8]
+  certainty: possible
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen van de molen en met de daken van huizen op de achtergrond die er nog staan. Twee daken die op de foto vlak bij elkaar liggen, hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [30]
+    points:
+      - { name: "raam ZW midden, boven", rd: [145609.0, 375076.63], nap: 35.52, pixel: [154, 255], error: 1, margin: 0.15 }
+      - { name: "raam ZW midden, onder", rd: [145608.9, 375076.51], nap: 34.47, pixel: [154, 267.5], error: 1, margin: 0.15 }
+      - { name: "raam W laag, boven", rd: [145607.63, 375077.74], nap: 32.39, pixel: [130.5, 299.5], error: 1, margin: 0.15 }
+      - { name: "raam W laag, onder", rd: [145607.49, 375077.68], nap: 31.34, pixel: [130.5, 312.5], error: 1, margin: 0.15 }
+      - { name: "9826 nok", rd: [145635.33, 375118.06], nap: 38.39, pixel: [83.5, 271], error: 1, margin: 0.3 }
+      - { name: "9826 goot links", rd: [145633.05, 375120.99], nap: 35.12, pixel: [63, 287.5], error: 1.2, margin: 0.3 }
+      - { name: "6837 nok", rd: [145653.38, 375094.68], nap: 38.45, pixel: [260, 270], error: 1, margin: 0.3 }
+      - { name: "8215 nok links", rd: [145735.57, 375166.39], nap: 37.99, pixel: [210.5, 297], error: 1.2, margin: 0.3, check: true }
+      - { name: "3450 nok rechts", rd: [145706.65, 375144.99], nap: 36.94, pixel: [208, 297], error: 1.5, margin: 0.3, check: true }

@@ -1,0 +1,49 @@
+title: "Brand in sigarenfabriek Cadena-Claassen, vanaf het dak van de garage"
+kind: "photo"
+creator: "Onbekend"
+year: "1981-04-27"
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-brand-1.jpg"
+note: "Volgens een krant van 28 april 1981 was de brand op 27 april 1981. Een ander artikel noemt februari 1982."
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Op de gevel staat de naam Cadena-Claassen"
+    certainty: certain
+viewpoint:
+  rd: [145156.2, 375870.4]
+  margin: 12.0
+  eyeHeight: 35.23
+  bearing: 136.81
+  pitch: -4.39
+  roll: -0.93
+  size: [960, 540]
+  focalLength: 1331.7
+  center: [481.1, 263.1]
+  certainty: possible
+  text: "Op de foto is de punt van de voorgevel door de rook niet te zien, in het 3D-model wel."
+  provenance: "We hebben deze plek berekend met de ramen, de dakrand en de hoeken van de fabriek. De daken van het buurhuis, dat er nog staat, hebben we niet meegerekend maar als controle gebruikt: die passen op de foto. De berekende plek ligt op de garage, en dat klopt met de titel. Vooral de afstand is onzeker."
+  evidence:
+    subject: [145182, 375836]
+    distances: [20, 55]
+    subjectMargin: 3
+    eyeAboveGround: [6.0, 2.0]
+    center: [480, 270, 80]
+    points:
+      - { name: "voorbouw oostelijke hoek, voet", rd: [145193.64, 375836.47], nap: 27.99, pixel: [373, 348], error: 5, margin: 0.6 }
+      - { name: "voorbouw oostelijke pilaster, top", rd: [145193.64, 375836.47], nap: 37.09, pixel: [376, 106], error: 4, margin: 0.5 }
+      - { name: "voorbouw westelijke pilaster, top", rd: [145181.91, 375839.44], nap: 37.09, pixel: [572, 94], error: 4, margin: 0.5 }
+      - { name: "portaaldak voor oost", rd: [145181.69, 375838.57], nap: 30.59, pixel: [581, 316], error: 4, margin: 0.6 }
+      - { name: "portaaldak voor west", rd: [145177.32, 375839.67], nap: 30.59, pixel: [669, 332], error: 4, margin: 0.6 }
+      - { name: "portaaldak achter west", rd: [145176.83, 375837.73], nap: 30.59, pixel: [711, 321], error: 4, margin: 0.6 }
+      - { name: "derde verdieping raam 1", rd: [145180.47, 375836.81], nap: 36.04, pixel: [659, 140], error: 3, margin: 0.4 }
+      - { name: "derde verdieping raam 5", rd: [145174.36, 375838.36], nap: 36.04, pixel: [809, 137], error: 3, margin: 0.4 }
+      - { name: "derde verdieping raam 7", rd: [145171.31, 375839.13], nap: 36.04, pixel: [899, 135], error: 3, margin: 0.4 }
+      - { name: "onderraam 16", rd: [145177.37, 375837.60], nap: 29.31, pixel: [733, 370], error: 4, margin: 0.4 }
+      - { name: "onderraam 24", rd: [145169.76, 375839.52], nap: 29.31, pixel: [951, 413], error: 4, margin: 0.4 }
+      - { name: "buurhuis (Oude Provincialeweg 73/75) goot oostelijke hoek", rd: [145217.66, 375826.66], nap: 33.81, pixel: [198, 186], error: 4, margin: 0.5, check: true }
+      - { name: "buurhuis (Oude Provincialeweg 73/75) goot westelijke hoek", rd: [145202.54, 375830.80], nap: 33.82, pixel: [329, 196], error: 4, margin: 0.5, check: true }
+    lines:
+      - { name: "dakrand bovenkant", from: [145181.20, 375836.63, 37.99], to: [145155.12, 375843.23, 37.99], pixels: [[640, 72.6], [940, 56]], error: 3, margin: 0.4 }
+      - { name: "dakrand onderkant", from: [145181.20, 375836.63, 37.39], to: [145155.12, 375843.23, 37.39], pixels: [[640, 93.4], [940, 82]], error: 3, margin: 0.4 }

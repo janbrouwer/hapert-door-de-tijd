@@ -1,0 +1,43 @@
+title: "Oude Provincialeweg 71, Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Oude_Provincialeweg_71,_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-oude-provincialeweg-71-hapert.jpg"
+shows:
+  - location: { description: "Oude Provincialeweg 71, Hapert" }
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: probable
+  - what: "1728100000003010"
+    text: "De zijgevel, de nok en de muurhoek van dit huis komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145270.2, 375831.2]
+  margin: 3.6
+  eyeHeight: 29.55
+  bearing: 238.38
+  pitch: 5.00
+  roll: -0.42
+  size: [1280, 853]
+  focalLength: 1197.7
+  center: [642.3, 428.1]
+  certainty: probable
+  text: "Het dak heeft in het echt een knik en de goot zit lager dan in het 3D-model. In het 3D-model loopt het dak recht en ontbreken de dakkapel en de schoorstenen."
+  provenance: "We hebben deze plek berekend met de nok, de punt van de zijgevel en de hoeken van het huis. Hoe ver de fotograaf had ingezoomd, heeft de camera zelf bij de foto opgeslagen. Het huis rechts op de foto hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145242, 375818]
+    distances: [12, 35]
+    focalLength: [1198, 36]
+    points:
+      - { name: "punt zijgevel links", rd: [145254.59, 375812.03], nap: 36.28, pixel: [234, 194], error: 5, margin: 0.3 }
+      - { name: "nok uiterst rechts", rd: [145226.64, 375820.58], nap: 36.21, pixel: [1030, 350], error: 8, margin: 0.5 }
+      - { name: "punt gevel buurhuis rechts", rd: [145216.6, 375822.76], nap: 36.9, pixel: [1135, 366], error: 5, margin: 0.3, check: true }
+      - { name: "goothoek voor buurhuis rechts", rd: [145217.66, 375826.66], nap: 33.81, pixel: [1233, 433], error: 5, margin: 0.35, check: true }
+    lines:
+      - { name: "nok", from: [145254.59, 375812.03, 36.28], to: [145226.64, 375820.58, 36.21], pixels: [[350, 208], [940, 334]], error: 4, margin: 0.3 }
+      - { name: "muurhoek voor-links", from: [145255.8, 375816.2, 27.88], to: [145255.8, 375816.2, 32.84], pixels: [[333, 395], [332, 445]], error: 4, margin: 0.2 }
+      - { name: "muurhoek voor-rechts", from: [145227.8, 375824.6, 27.84], to: [145227.8, 375824.6, 32.83], pixels: [[1145, 490], [1145, 550]], error: 4, margin: 0.3 }
+      - { name: "muurhoek buurhuis rechts", from: [145217.66, 375826.66, 27.82], to: [145217.66, 375826.66, 33.81], pixels: [[1233, 445], [1233, 500]], error: 4, margin: 0.3, check: true }

@@ -1,0 +1,45 @@
+title: "Overzicht, reproductie, 39.672"
+kind: "photo"
+yearEstimate:
+  year: 1945
+  earliest: 1937
+  latest: 1954
+  text: "De tramrails zijn weg, dus waarschijnlijk is het na 1937. De kerk staat er nog, en die is in 1950 of 1954 gesloopt."
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/30d84f95-c353-809e-49d3-83bbba8d3b23/media/e3ed789c-e894-2b0a-f1c2-6d3d1fb7d50a"
+license: "copyright"
+attribution: "Rijksdienst voor het Cultureel Erfgoed, 39.672"
+image: "rce-39-672.jpg"
+shows:
+  - what: protestantse-kerk
+    text: "In de titel van deze foto in het archief wordt deze kerk genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145336.2, 375843.5]
+  margin: 38.4
+  eyeHeight: 29.68
+  bearing: 276.81
+  pitch: 3.34
+  roll: 0.43
+  size: [640, 464]
+  focalLength: 850.2
+  center: [319.7, 236.5]
+  certainty: possible
+  text: "We weten vrij zeker uit welke richting de foto is genomen, maar niet van hoe ver: de fotograaf kan tientallen meters dichterbij of verder weg hebben gestaan. De schuren, de hooiberg en het huis met de schoorstenen staan niet in het 3D-model."
+  provenance: "We hebben deze plek berekend aan de hand van het torentje en het dak van de kerk. We herkennen op de foto geen ander gebouw waarmee we de uitkomst kunnen controleren. De echte plek van de kerk kan ook ongeveer 6 meter afwijken van die in het 3D-model."
+  evidence:
+    subject: [145277, 375843]
+    distances: [30, 60, 100]
+    subjectMargin: 6
+    center: [320, 236, 20]
+    points:
+      - { name: "lijst toren links", rd: [145277.23, 375841.3], nap: 37.78, pixel: [187, 170], error: 1.5, margin: 0.15 }
+      - { name: "lijst toren rechts", rd: [145276.13, 375842.6], nap: 37.78, pixel: [206, 169.5], error: 1.5, margin: 0.15 }
+      - { name: "top helm", rd: [145276.68, 375841.95], nap: 39.16, pixel: [195.8, 150], error: 1.5, margin: 0.15 }
+      - { name: "toren open onder links", rd: [145277.08, 375841.48], nap: 36.86, pixel: [188.5, 185], error: 2, margin: 0.15 }
+      - { name: "toren open onder rechts", rd: [145276.28, 375842.42], nap: 36.86, pixel: [204, 185], error: 2, margin: 0.15 }
+      - { name: "nok achter", rd: [145277.96, 375846.16], nap: 36.76, pixel: [257, 183.5], error: 2, margin: 0.15 }
+    lines:
+      - { name: "nok", from: [145276.68, 375841.95, 36.76], to: [145277.96, 375846.16, 36.76], pixels: [[215, 185.5], [235, 184.5]], error: 1.5, margin: 0.15 }
+      - { name: "rand dak oost achter", from: [145280.82, 375845.23, 33.81], to: [145277.96, 375846.16, 36.76], pixels: [[253, 195], [249, 213], [245, 226]], error: 2.5, margin: 0.15 }
+      - { name: "dakrand oost", from: [145279.31, 375836.36, 33.11], to: [145281.96, 375845.04, 33.11], pixels: [[225, 233], [243, 232]], error: 2, margin: 0.15 }

@@ -1,0 +1,6 @@
+title: "Luchtfoto's Beeldmateriaal Nederland"
+kind: "dataset"
+creator: "Beeldmateriaal Nederland, via PDOK"
+url: "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0?request=GetCapabilities&service=wmts"
+license: "CC-BY-4.0"
+attribution: "Luchtfoto: Beeldmateriaal Nederland"

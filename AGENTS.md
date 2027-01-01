@@ -17,6 +17,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 
 | I want to change | Start in |
 |---|---|
+| A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | The viewer | `src/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
@@ -45,6 +46,9 @@ Change these only with a reason in the pull request.
 |---|---|---|
 | Packages | Yarn through Corepack, never npm or npx | `packageManager` in `package.json` |
 | Hosting | GitHub Pages, in a subfolder: all addresses relative, never one that starts with `/` | `vite.config.js` |
+| Contradictions | claims that contradict each other both stay | [data.md](docs/data.md#files) |
+| Language of the data | keys and enum values English; ids, file names of images and texts Dutch | [data.md](docs/data.md#files) |
+| Coordinates in the data | metres in the Dutch grid (RD, EPSG:28992) | [data.md](docs/data.md#common-forms) |
 | Format and lint | Biome for JavaScript and CSS; it never sorts imports, because their order is the load order | `biome.jsonc` |
 
 ## Non-negotiables
@@ -174,6 +178,7 @@ What no check sees:
 
 ## What is published
 
+- What may be public, and all licenses: [data.md](docs/data.md#publishing).
 - What you contribute: code falls under [MIT](LICENSE), texts and data under [CC BY 4.0](data/LICENSE.md).
 
 ## Gotchas

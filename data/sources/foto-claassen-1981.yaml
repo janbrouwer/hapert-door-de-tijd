@@ -1,0 +1,43 @@
+title: "Sigarenfabriek Claassen vanaf de hoek met de Lindenstraat"
+kind: "photo"
+creator: "Onbekend"
+year: 1981
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-1981.jpg"
+note: "Het bericht noemt 1981 en zegt dat nu het gezondheidscentrum op deze plek zit."
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Het witte gebouw met drie verdiepingen is de fabriek"
+    certainty: probable
+viewpoint:
+  rd: [145119.5, 375876.9]
+  margin: 44.5
+  eyeHeight: 29.15
+  bearing: 147.50
+  pitch: 3.94
+  roll: 1.18
+  size: [923, 604]
+  focalLength: 1087.7
+  center: [461.2, 302.4]
+  certainty: possible
+  text: "Je ziet de witte sigarenfabriek met drie verdiepingen vanaf de overkant van de weg, bij de Lindenstraat."
+  provenance: "We hebben deze plek berekend met de zijgevel en de aanbouw van de fabriek uit ons 3D-model. De maten van de aanbouw hebben we ook op deze foto gemeten. Links op de foto is ook de voorgevel te zien. Daaraan zien we dat de fotograaf ten noorden van de fabriek stond. Er is geen ander gebouw waarmee we de uitkomst goed konden controleren. Vooral de afstand is onzeker."
+  evidence:
+    subject: [145155, 375835]
+    distances: [15, 100]
+    subjectMargin: 3
+    points:
+      - { name: "dakrand kopgevel, hoek aan de weg", rd: [145155.12, 375843.23], nap: 37.90, pixel: [183.5, 184], error: 2, margin: 0.5 }
+      - { name: "dakrand kopgevel, hoek achter", rd: [145152.86, 375834.31], nap: 37.90, pixel: [358, 200.5], error: 3, margin: 0.5 }
+      - { name: "bovenraam kopgevel 1, onderkant", rd: [145154.77, 375841.87], nap: 35.10, pixel: [217, 254], error: 2, margin: 0.5 }
+      - { name: "bovenraam kopgevel 1, bovenkant", rd: [145154.77, 375841.87], nap: 36.80, pixel: [217, 214], error: 2, margin: 0.5 }
+      - { name: "bovenraam kopgevel 4, onderkant", rd: [145153.20, 375835.66], nap: 35.10, pixel: [335, 258], error: 2, margin: 0.5 }
+      - { name: "bovenraam kopgevel 4, bovenkant", rd: [145153.20, 375835.66], nap: 36.80, pixel: [335, 222], error: 2, margin: 0.5 }
+      - { name: "aanbouw, hoek van het dak", rd: [145149.7, 375821.8], nap: 36.95, pixel: [527, 236.5], error: 3, margin: 1.0 }
+      - { name: "aanbouw, einde hoge ramen", rd: [145150.87, 375826.45], nap: 36.35, pixel: [463, 241.5], error: 3, margin: 1.0 }
+      - { name: "top van de brede schoorsteen", rd: [145152.42, 375832.77], nap: 40.40, pixel: [385, 156], error: 3, margin: 0.5, check: true }
+      - { name: "nok Lindenstraat 6, bij de schoorsteen", rd: [145137.40, 375814.93], nap: 36.15, pixel: [772, 248], error: 5, margin: 0.5, check: true }
+    lines:
+      - { name: "dakrand voorkant vleugel", from: [145179.35, 375837.09, 37.9], to: [145155.12, 375843.23, 37.9], pixels: [[125, 204], [180, 186]], error: 3, margin: 0.5 }

@@ -1,0 +1,40 @@
+title: "Molen Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Molen_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-molen-hapert.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel of de beschrijving van deze foto op Wikimedia Commons wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145598.7, 375144.0]
+  margin: 5.1
+  eyeHeight: 30.91
+  bearing: 170.29
+  pitch: 8.66
+  roll: -0.53
+  size: [1280, 1920]
+  focalLength: 3270.0
+  center: [640.4, 959.3]
+  certainty: possible
+  text: "In het 3D-model staan de wieken in een andere stand dan op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen en de deur van de molen en met het dak van een huis op de achtergrond, dat er nog staat. Daarbij gebruikten we ook hoe ver de fotograaf had ingezoomd. Dat heeft de camera bij de foto opgeslagen. Een lager deel van datzelfde huis hebben we niet meegerekend, maar gebruikt als controle. Ook dat past op de foto, maar het zegt minder, omdat het bij hetzelfde huis hoort. Er is geen ander gebouw goed genoeg te zien om de plek te controleren. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [60]
+    focalLength: [3268, 98]
+    points:
+      - { name: "raam NW laag, boven", rd: [145608.81, 375082.0], nap: 32.39, pixel: [665.5, 1383], error: 2, margin: 0.15 }
+      - { name: "raam NW laag, onder", rd: [145608.72, 375082.12], nap: 31.34, pixel: [666, 1434], error: 2, margin: 0.15 }
+      - { name: "raam NW midden, boven", rd: [145609.08, 375081.64], nap: 35.52, pixel: [655.5, 1218], error: 2, margin: 0.15 }
+      - { name: "raam NW midden, onder", rd: [145608.99, 375081.76], nap: 34.47, pixel: [657, 1266], error: 2, margin: 0.15 }
+      - { name: "deur N boven", rd: [145612.47, 375082.4], nap: 32.52, pixel: [474, 1370], error: 3, margin: 0.2 }
+      - { name: "raam NO midden, boven", rd: [145613.47, 375081.1], nap: 35.52, pixel: [440, 1218], error: 3, margin: 0.15 }
+      - { name: "1635 nok rechts", rd: [145650.66, 374988.34], nap: 37.97, pixel: [136, 1306], error: 6, margin: 0.3 }
+      - { name: "1635 goothoek rechts", rd: [145648.01, 374991.32], nap: 33.43, pixel: [158, 1403], error: 4, margin: 0.4 }
+      - { name: "1635 punt lage gevel", rd: [145643.58, 374984.19], nap: 35.75, pixel: [289, 1357], error: 3, margin: 0.3, check: true }

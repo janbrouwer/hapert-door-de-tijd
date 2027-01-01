@@ -1,0 +1,6 @@
+title: "Basisregistratie Grootschalige Topografie (BGT)"
+kind: "dataset"
+creator: "Bronhouders BGT, via PDOK"
+url: "https://api.pdok.nl/lv/bgt/ogc/v1/"
+license: "CC0-1.0"
+attribution: "BGT, Kadaster"

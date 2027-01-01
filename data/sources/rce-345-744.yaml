@@ -1,0 +1,47 @@
+title: "Voor- en zijgevel voormalige smidse met woonhuis, 345.744"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/824738bc-433e-6670-4e70-c970dc44a6cd/media/2d15887b-7e59-2f5c-a8e1-b63b0a7378d2"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Overzicht_voorgevels_-_Hapert_-_20332659_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.744"
+image: "rce-345-744.jpg"
+shows:
+  - location: { description: "Oude Provincialeweg 34 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: "1728100000003411"
+    text: "De hoeken en de punt van de oostgevel van nummer 32 komen overeen met de foto"
+    certainty: certain
+  - what: smidse
+    text: "De hoek aan de voorkant, aan de westkant van nummer 34, komt overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145774.9, 375759.9]
+  margin: 6.7
+  eyeHeight: 29.90
+  bearing: 324.07
+  pitch: -0.71
+  roll: -0.02
+  size: [472, 480]
+  focalLength: 405.0
+  center: [235.9, 240.0]
+  certainty: possible
+  text: "Het dak heeft in het echt een knik. In het 3D-model is het dak recht. Ook ontbreken daar de schoorstenen en de dakkapel. Bij het bijgebouw rechts zit de punt van het dak in het model iets meer naar links."
+  provenance: "We hebben deze plek berekend met de hoeken van het huis, de onderkant van de zijgevel en de punt van die gevel. Het bijgebouw rechts hebben we niet meegerekend, maar gebruikt als controle. Dat past ongeveer op de foto. De goot hebben we ook niet meegerekend: door de knik in het dak zit die in het echt lager dan in onze gegevens over het huis. We kunnen er bijna 7 meter naast zitten. Vooral hoe ver de fotograaf van het huis stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145762, 375774]
+    distances: [6, 25]
+    points:
+      - { name: "punt van de oostgevel, onder de schoorsteen", rd: [145767.63, 375773.97], nap: 36.82, pixel: [299, 55], error: 3, margin: 0.3 }
+      - { name: "voet voorste oosthoek", rd: [145766.92, 375769.49], nap: 28.38, pixel: [210, 286], error: 3, margin: 0.2 }
+      - { name: "punt van het dak, garage rechts", rd: [145772.27, 375775.93], nap: 34.17, pixel: [457, 116], error: 3, margin: 0.3, check: true }
+    lines:
+      - { name: "hoek voor-oost", from: [145766.92, 375769.49, 28.38], to: [145766.92, 375769.49, 33.78], pixels: [[211, 165], [210, 265]], error: 3, margin: 0.2 }
+      - { name: "hoek achter-oost", from: [145768.23, 375778.43, 28.38], to: [145768.23, 375778.43, 33.80], pixels: [[354, 192], [354, 226]], error: 2, margin: 0.2 }
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.33], to: [145750.44, 375772.08, 33.65], pixels: [[25, 200], [25, 245]], error: 3, margin: 0.2 }
+      - { name: "voet oostgevel", from: [145766.92, 375769.49, 28.38], to: [145768.23, 375778.43, 28.38], pixels: [[235, 281], [290, 274]], error: 3, margin: 0.2 }
+      - { name: "linkerhoek garage rechts", from: [145769.88, 375776.30, 28.46], to: [145769.88, 375776.30, 30.86], pixels: [[381, 215], [381, 262]], error: 3, margin: 0.3, check: true }

@@ -1,0 +1,39 @@
+title: "Industrieterrein Hapert"
+kind: "photo"
+creator: "Kempenmen"
+publisher: "Wikimedia Commons"
+year: 2017
+url: "https://commons.wikimedia.org/wiki/File:Industrieterrein_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Kempenmen, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-industrieterrein-hapert.jpg"
+shows:
+  - what: "1728100000000020"
+    text: "Op het dak staat de naam VDL TIM Hapert, en de vorm van het dak past bij dit pand"
+    certainty: probable
+viewpoint:
+  rd: [146815.5, 375702.3]
+  margin: 19.5
+  eyeHeight: 31.28
+  bearing: 345.16
+  pitch: 3.35
+  roll: -0.51
+  size: [738, 537]
+  focalLength: 1040.0
+  center: [369.4, 268.5]
+  certainty: possible
+  text: "Het 3D-model toont alleen de grote vormen. De letters op het dak, de ramen, de zuilen en het uitstekende dak boven de ingang zie je alleen op de foto."
+  provenance: "We hebben deze plek berekend met de dakranden van het pand en de twee uiteinden van de verhoging midden op de weg. Waar die verhoging ligt, zagen we op een recente luchtfoto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was. Vooral de afstand tot het gebouw is onzeker."
+  evidence:
+    subject: [146806, 375760]
+    distances: [50]
+    points:
+      - { name: "luifel, punt rechts", rd: [146816.83, 375767.0], nap: 39.00, pixel: [667, 204], error: 3, margin: 0.8 }
+      - { name: "luifel, knik voor", rd: [146808.26, 375751.96], nap: 38.98, pixel: [490, 170], error: 5, margin: 1.0 }
+      - { name: "voet gele paal op vluchtheuvel (luchtfoto)", rd: [146800.5, 375728.4], nap: 29.9, pixel: [94, 375], error: 2, margin: 1.5, check: true }
+      - { name: "vluchtheuvel west", rd: [146796.8, 375730.1], nap: 29.9, pixel: [8, 377], error: 4, margin: 1.0 }
+      - { name: "vluchtheuvel oost", rd: [146801.7, 375728.0], nap: 29.9, pixel: [118, 377], error: 4, margin: 1.0 }
+    lines:
+      - { name: "luifel, voorrand links", from: [146795.92, 375753.86, 38.96], to: [146808.26, 375751.96, 38.98], pixels: [[280, 184], [450, 171]], error: 3, margin: 0.5 }
+      - { name: "dakrand westvleugel", from: [146772.89, 375758.72, 37.23], to: [146795.59, 375753.77, 37.23], pixels: [[96, 222], [207, 219]], error: 2, margin: 0.4 }
+      - { name: "dakrand oostkant", from: [146816.83, 375767.0, 37.23], to: [146827.54, 375814.25, 37.23], pixels: [[620, 220], [665, 230]], error: 3, margin: 0.8 }

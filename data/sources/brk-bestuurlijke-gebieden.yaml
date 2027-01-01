@@ -1,0 +1,7 @@
+title: "Bestuurlijke gebieden: gemeentegrenzen"
+kind: "dataset"
+creator: "Kadaster, via PDOK"
+url: "https://api.pdok.nl/kadaster/brk-bestuurlijke-gebieden/ogc/v1/"
+license: "CC-BY-4.0"
+attribution: "Bestuurlijke gebieden, Kadaster"
+note: "De grens van de gemeente Bladel (GM1728), voor zover die ook de grens van de woonplaats Hapert is."

@@ -1,0 +1,24 @@
+title: "Huize 't Kasteeltje, Oude Provincialeweg: de korte gevel met de deur"
+kind: "photo"
+creator: "Onbekend"
+publisher: "Regionaal Historisch Centrum Eindhoven (RHCe)"
+year: "1962-09"
+url: "https://proxy.archieven.nl/48/0C4709B613B54C13A07BD87A21DC53AE"
+license: "unknown"
+attribution: "RHCe, Collectie 20096 - 147183, fotograaf onbekend"
+image: "rhce-147183.jpg"
+note: "De maker en de rechten staan er niet bij."
+shows: [{"what": "kasteeltje-hapert", "text": "Je ziet de korte kant met de deur in het midden. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
+viewpoint:
+  rd: [145899.7, 375503.4]
+  margin: 9
+  eyeHeight: 29.15
+  bearing: 318.98
+  pitch: 11.13
+  roll: -0.6
+  size: [313, 300]
+  focalLength: 413.0
+  center: [131.9, 175.9]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de ramen en hoeken van het huis op de foto. Waar het huis stond, weten we van oude kaarten. We gaan ervan uit dat de camera ongeveer 0,9 meter boven de grond stond. Dat is niet gemeten."

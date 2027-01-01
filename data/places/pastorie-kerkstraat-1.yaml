@@ -1,0 +1,147 @@
+name: "Pastorie"
+kind: building
+partOf: severinuskerk
+locality: Hapert
+location:
+  description: "Kerkstraat 1"
+bag: "1728100000001394"
+shape:
+  model: wings
+  ownColor: true
+  facing: 261.97
+  anchor: [145595.5, 375712.0]
+  register:
+    from: 2022
+    without:
+      - [[145592.8, 375727.4], [145605.8, 375729.2], [145605.41, 375731.98], [145609.56, 375732.57], [145608.02, 375743.51], [145607.13, 375743.38], [145607.10, 375743.61], [145606.95, 375743.59], [145606.93, 375743.71], [145603.62, 375743.24], [145603.56, 375743.64], [145590.8, 375741.8]]
+      - [[145607.68, 375722.30], [145619.36, 375723.95], [145619.34, 375724.13], [145607.66, 375722.48]]
+      - [[145614.3, 375723.1], [145619.4, 375723.8], [145619.3, 375724.5], [145614.2, 375723.8]]
+  parts:
+    house:
+      outline: [[12.4, 16.4], [12.4, 29.2], [1.4, 29.2], [1.4, 16.4]]
+      eaves: 7.5
+      ridge: 12.1
+      ridgeLine: [[6.9, 20.3], [6.9, 25.5]]
+      openings: [[2, 1.5, 1.1, 4.6, 6.7], [2, 3.6, 1.1, 4.6, 6.7], [2, 6.1, 1.1, 4.6, 6.7], [2, 8.9, 1.1, 4.6, 6.7], [2, 10.8, 1.1, 4.6, 6.7], [2, 8.7, 1.1, 0.8, 3.3], [2, 10.8, 1.1, 0.8, 3.3], [2, 6.1, 1.5, 0, 3.4]]
+      text: "Het huis van de pastoor, met een dak dat naar alle vier de kanten afloopt. De maten komen uit de landelijke hoogtemetingen en van de kaart van het Kadaster. De ramen en de deur aan de voorkant hebben we op een foto uit 2021 gemeten. In het echt ligt de voordeur ruim een meter naar binnen; in 3D zit hij gelijk met de muur."
+      source: [ahn2, ahn3, bag, commons-kerkstraat-1-hapert, erfgoedregister-bladel-2017]
+      certainty: certain
+    rearWing:
+      outline: [[7.0, 22.0], [16.0, 22.0], [16.0, 29.1], [7.0, 29.1]]
+      eaves: 7.5
+      ridge: 11.8
+      ridgeLine: [[7.0, 25.7], [11.3, 25.7]]
+      text: "Aan de achterkant heeft het huis een uitbouw met een eigen dak. De maten komen uit de hoogtemetingen. Of die uitbouw er vanaf het begin stond, weten we niet."
+      source: [ahn2, ahn3, 3dbag]
+      certainty: certain
+    bayWindow:
+      outline: [[1.6, 24.44], [1.6, 28.99], [1.36, 28.99], [0.23, 28.14], [0.21, 25.12], [1.43, 24.44]]
+      eaves: 4.3
+      openings: [[3, 0.79, 0.65, 0.8, 3.3], [3, 1.49, 0.65, 0.8, 3.3], [3, 2.19, 0.65, 0.8, 3.3], [2, 0.7, 0.6, 0.8, 3.3], [4, 0.7, 0.6, 0.8, 3.3]]
+      text: "Aan de voorkant zit links een erker: een uitbouw met drie kanten en ramen rondom. Hoe hoog de onderkant van de ramen zit, hebben we geschat."
+      source: [bag, commons-kerkstraat-1-hapert, erfgoedregister-bladel-2017]
+      certainty: certain
+    connectingCorridor:
+      outline: [[12.2, 8.5], [14.8, 8.5], [14.8, 22.1], [12.2, 22.1]]
+      eaves: 4.1
+      years: { to: 2020 }
+      text: "Een lage gang met een plat dak tussen de pastorie en de kerk. Wanneer die is gebouwd, weten we niet. De gang is weggehaald om plaats te maken voor de nieuwbouw van Hart van Hapert. Je ziet hem tot en met 2020."
+      source: [ahn2, ahn3, ahn4, luchtfoto-pdok]
+      certainty: certain
+    oldOutbuilding:
+      outline: [[12.1, 29.15], [22.5, 29.15], [22.5, 34.7], [12.1, 34.7]]
+      eaves: 4.2
+      ridge: 6.7
+      ridgeLine: [[12.1, 32.05], [19.5, 32.05]]
+      openings: [[3, 2.0, 1.2, 1.4, 3.5], [3, 4.1, 1.0, 0, 3.5], [3, 2.7, 0.8, 4.4, 5.4]]
+      years: { to: 2020 }
+      text: "Links achter het huis stond een bijgebouw met een puntdak. Op een foto van maart 2021 zie je dat alleen de muren er nog staan. Daarom laten we het tot en met 2020 zien. De voorkant hebben we op die foto gemeten. Hoe diep het was, hebben we uit de hoogtemetingen gehaald."
+      source: [ahn2, ahn3, commons-kerkstraat-1-hapert, erfgoedregister-bladel-2017]
+      certainty: probable
+    chimney:
+      outline: [[15.2, 28.45], [15.8, 28.45], [15.8, 29.05], [15.2, 29.05]]
+      eaves: 10.7
+      text: "Op de foto uit 2021 staat achter op het dak een schoorsteen. Waar hij precies stond, is niet zeker."
+      source: [commons-kerkstraat-1-hapert, ahn4, ahn5]
+      certainty: possible
+    adjoiningRoof:
+      outline: [[12.3, 18.4], [16.6, 18.4], [16.6, 29.75], [12.3, 29.75]]
+      eaves: 4.2
+      years: { from: 2022 }
+      text: "Tegen de achterkant van de pastorie ligt het platte dak van de nieuwbouw. Het stuk vlak langs het huis hebben we zelf getekend."
+      source: [luchtfoto-pdok, 3dbag]
+      certainty: probable
+    sideWallWindows:
+      attachedTo: house
+      openings: [[1, 9.75, 0.8, 1.15, 3.55], [1, 5.7, 0.7, 1.15, 3.5], [1, 2.8, 0.9, 1.55, 3.55], [1, 9.95, 0.8, 4.65, 6.7], [1, 5.8, 1.0, 4.65, 6.7]]
+      text: "In de linkerkant van het huis zitten beneden drie ramen en boven twee. Hun plek en maat hebben we op een foto uit 2021 gemeten."
+      source: [commons-kerkstraat-1-hapert, erfgoedregister-bladel-2017]
+      certainty: probable
+    cellarWindow:
+      attachedTo: house
+      openings: [[1, 8.25, 0.8, 0.15, 0.55]]
+      text: "Het erfgoedregister noemt aan de linkerkant ook een kelderraam. Op de foto is het niet te zien. We hebben zelf een plek gekozen."
+      source: [erfgoedregister-bladel-2017]
+      certainty: possible
+    guessedWindows:
+      attachedTo: house
+      openings: [[3, 5.5, 1.1, 0.8, 3.3], [3, 5.5, 1.1, 4.6, 6.7], [0, 2.6, 1.1, 4.6, 6.7], [0, 4.6, 0.9, 4.6, 6.7]]
+      text: "Het erfgoedregister noemt ramen aan de rechterkant en aan de achterkant van het huis. Waar ze precies zitten, weten we niet. We hebben ze zelf een plek gegeven."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+    guessedRearWingWindows:
+      attachedTo: rearWing
+      openings: [[1, 3.55, 1.6, 0.8, 3.3]]
+      text: "Volgens het erfgoedregister zit beneden aan de achterkant ook een breed stalen raam. Waar precies, weten we niet. We hebben zelf een plek gekozen."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+    outbuildingWindows:
+      attachedTo: oldOutbuilding
+      openings: [[2, 7.0, 1.0, 1.0, 2.6], [2, 4.0, 0.9, 0, 2.4]]
+      text: "In de linkerkant van het bijgebouw zaten een raam en een houten deur. Waar precies, weten we niet. We hebben ze zelf een plek gegeven."
+      source: [erfgoedregister-bladel-2017]
+      certainty: reconstruction
+claims:
+  - about: start
+    when: 1926
+    text: "De pastorie, het huis van de pastoor, is in 1926 gebouwd naar een ontwerp van architect Vorstermans uit Den Bosch."
+    heading: "De nieuwe pastorie"
+    short: "Nieuwe pastorie"
+    source: [erfgoedregister-bladel-2017, wiki-hapert-plaats]
+    certainty: probable
+  - about: start
+    when: 1922
+    text: "In de BAG, het landelijke register van gebouwen, staat 1922 als bouwjaar. Volgens het erfgoedregister van de gemeente is de pastorie in 1926 gebouwd."
+    short: "Pastorie uit 1922?"
+    source: [bag, erfgoedregister-bladel-2017]
+    certainty: possible
+  - about: start
+    when: 1930
+    circa: true
+    text: "Volgens het BHIC, een archief in Den Bosch, is de pastorie rond 1930 gebouwd."
+    short: "Of rond 1930 gebouwd"
+    source: bhic-pnb001038438
+    certainty: possible
+  - about: shape
+    when: 1926
+    text: "Een bijna vierkant bakstenen huis met een begane grond, een verdieping en een zolder. Het dak loopt naar alle vier de kanten af. Aan de voorkant zit links een erker, een uitbouw met ramen."
+    short: "Vorm van het huis"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 1951
+    text: "De pastorie is in 1951 verbouwd."
+    short: "Verbouwing"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 1962
+    text: "De pastorie is in 1962 opnieuw verbouwd."
+    short: "Weer verbouwd"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    text: "Aan de rechterkant is later een topgevel, een muur die bovenaan in een punt uitloopt, weggehaald. Wanneer dat was, weten we niet."
+    short: "Topgevel weg"
+    source: erfgoedregister-bladel-2017
+    certainty: probable

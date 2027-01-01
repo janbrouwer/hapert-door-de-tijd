@@ -1,0 +1,30 @@
+title: "Tramstation met tramrails van TM te Hapert"
+kind: "photo"
+yearEstimate:
+  year: 1905
+  earliest: 1897
+  latest: 1920
+  text: "De rails liggen er, dus het is na de opening van de tram in 1897. De lange rokken en de fietsen passen bij het begin van de twintigste eeuw."
+publisher: "Stadsarchief Breda, collectie BBA, bba06098"
+url: "https://stadsarchief.breda.nl/collectie/beeld/films-en-foto-s/detail/90cbc134-84e4-11e3-9395-bb707eaba03e"
+license: "copyright"
+attribution: "Stadsarchief Breda, collectie BBA, bba06098"
+image: "breda-bba06098.jpg"
+note: "Het archief noemt geen jaar en geen fotograaf."
+viewpoint:
+  rd: [145076.1, 375872.8]
+  margin: 9
+  eyeHeight: 28.83
+  bearing: 113.06
+  pitch: 6.45
+  roll: 1.53
+  size: [640, 436]
+  focalLength: 840
+  center: [321, 218]
+  certainty: possible
+  text: "De tram in het 3D-model staat niet op deze foto. De plek van de tram in het model hebben we zelf gekozen."
+  provenance: "We hebben deze plek berekend met de dakranden, de nok en een hoek van het café zoals dat er nu staat, en met de afstand tussen de rails op de foto."
+shows:
+  - what: tramstation-de-zwaan
+    text: "Op de gevel staat: Tramstation Hapert, café De Zwaan en stalling"
+    certainty: certain

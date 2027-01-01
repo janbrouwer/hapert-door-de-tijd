@@ -1,0 +1,44 @@
+title: "Rond stenen grond korenmolen Molen van Hapert te Hapert (367696)"
+kind: "photo"
+year: "1980-04-28"
+publisher: "Vereniging De Hollandsche Molen (via Europeana)"
+url: "https://hetverledenvan.nl/hapert/collectie/rond-stenen-grond-korenmolen-molen-van-hapert-te-hapert-gezi-367696"
+versions:
+  - { name: "Europeana", url: "https://www.europeana.eu/nl/item/2021626/AtlantisPubliek_detail_aspx_xmldescid_2367696" }
+license: "CC-BY-SA-3.0-NL"
+creator: "C.A. van Hees"
+attribution: "C.A. van Hees, Vereniging De Hollandsche Molen"
+image: "hm-367696.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel van deze foto wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145633.4, 374999.1]
+  margin: 9.5
+  eyeHeight: 30.22
+  bearing: 347.36
+  pitch: 7.88
+  roll: 0.66
+  size: [400, 280]
+  focalLength: 405.3
+  center: [201.8, 139.7]
+  certainty: possible
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met een raam van de molen, met het gebouw ernaast en met de daken van huizen op de achtergrond die er nog staan. Een schoorsteen van het gebouw naast de molen en de gevel van een huis aan de Molenstraat hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. Bij die gevel hebben we alleen gekeken of hij niet te ver naar links of rechts staat. Op de hoogte hebben we niet gelet, want het dak van dat huis lijkt op de foto lager dan nu. Vooral hoe ver de fotograaf van de molen stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145620, 375082]
+    distances: [100]
+    points:
+      - { name: "raam ZO midden, boven", rd: [145613.17, 375076.77], nap: 35.52, pixel: [188.3, 168.7], error: 1.2, margin: 0.15 }
+      - { name: "raam ZO midden, onder", rd: [145613.27, 375076.66], nap: 34.47, pixel: [188.5, 174], error: 1.2, margin: 0.15 }
+      - { name: "9826 nok links", rd: [145635.33, 375118.06], nap: 38.39, pixel: [300.3, 166.2], error: 1.5, margin: 0.3 }
+      - { name: "4994 nok rechts", rd: [145645.99, 375126.38], nap: 38.36, pixel: [336, 166.7], error: 2, margin: 0.3 }
+      - { name: "0076 nok links", rd: [145649.68, 375129.22], nap: 38.36, pixel: [348, 167.3], error: 1.5, margin: 0.3 }
+      - { name: "gebouw, dakrand hoek molenkant voor", rd: [145623.16, 375083.65], nap: 35.09, pixel: [242.3, 172], error: 1.2, margin: 1 }
+      - { name: "gebouw, dakrand hoek molenkant achter", rd: [145627.36, 375077.43], nap: 35.09, pixel: [260.5, 170.7], error: 1.2, margin: 1 }
+      - { name: "gebouw, schoorsteen midden", rd: [145632.84, 375081.61], nap: 36.09, pixel: [288.8, 164.5], error: 1.5, margin: 1, check: true }
+      - { name: "4848 nok zuidoosteinde", rd: [145553.25, 375185.86], nap: 36.35, pixel: [126, 184.5], error: 1.5, margin: 0.3 }
+    lines:
+      - { name: "6837 linkerschuinte gevel", from: [145651.01, 375097.73, 35.09], to: [145653.38, 375094.68, 38.45], pixels: [[377, 167], [381.5, 160]], error: 1.2, margin: 0.3 }
+      - { name: "5009 zuidoosthoek nok, alleen links-rechts", from: [145564.05, 375173.23, 34.6], to: [145564.05, 375173.23, 38.57], pixels: [[137, 184], [137, 188]], error: 1.5, margin: 0.3, check: true }

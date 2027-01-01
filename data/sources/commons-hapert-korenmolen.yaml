@@ -1,0 +1,26 @@
+title: "Hapert - korenmolen"
+kind: "photo"
+creator: "Quistnix at nl.wikipedia"
+publisher: "Wikimedia Commons"
+year: 2008
+url: "https://commons.wikimedia.org/wiki/File:Hapert_-_korenmolen.jpg"
+license: "CC-BY-SA-2.5"
+attribution: "Quistnix at nl.wikipedia, Wikimedia Commons, CC BY-SA 2.5"
+image: "commons-hapert-korenmolen.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel of de beschrijving van deze foto op Wikimedia Commons wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145623.9, 375109.1]
+  margin: 2.5
+  eyeHeight: 30.99
+  bearing: 203.87
+  pitch: 9.66
+  roll: -0.26
+  size: [1300, 1950]
+  focalLength: 1532.6
+  center: [641.4, 970.3]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de ramen, de kap en de wieken van de molen op de foto. Er staan geen huizen op de foto die we zeker herkennen. De richting leiden we af uit de ramen en de gaatjes onder de kap, die ook op andere foto's te zien zijn."

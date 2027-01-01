@@ -1,0 +1,28 @@
+title: "Close-up van wiekenkruis van ronde stenen grondzeiler in vervallen staat, 135.231"
+kind: "photo"
+creator: "Willem Adrianus Korpershoek"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1970
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/f5a7f630-795b-f922-ae2f-449113ef0cb6/media/dbbb643a-ecb1-7888-9a96-aaab6dcfcf76"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Korenmolen_-_Hapert_-_20100477_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "Willem Adrianus Korpershoek, Rijksdienst voor het Cultureel Erfgoed, 135.231"
+image: "rce-135-231.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In het archief staat bij deze foto: Molenstraat 34"
+    certainty: probable
+viewpoint:
+  rd: [145602.8, 375087.4]
+  margin: 24
+  eyeHeight: 30.75
+  bearing: 131.0
+  pitch: 45.46
+  roll: 3.89
+  size: [1280, 1260]
+  focalLength: 1802.3
+  center: [636.5, 630.9]
+  certainty: possible
+  text: "Vanaf welke kant deze foto is gemaakt, hebben we geschat. In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de gaatjes onder de kap en de wieken op de foto. De fotograaf stond ongeveer 12 meter van de molen. Aan welke kant de fotograaf stond, is niet zeker, want de molen is rond en er is geen raam of huis te zien. We zijn ervan uitgegaan dat de kap in 1970 nog net zo stond als in 1965."

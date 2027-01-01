@@ -1,0 +1,15 @@
+name: "Verloskundigen"
+kind: building
+partOf: medisch-centrum
+locality: Hapert
+mapOnly: true
+location:
+  description: "Oude Provincialeweg 77"
+bag: "1728100000001776"
+claims:
+  - about: use
+    when: 2026
+    text: "In 2026 zitten hier de verloskundigen."
+    short: "Verloskundigen"
+    source: mondeling-medisch-centrum
+    certainty: probable

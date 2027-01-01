@@ -1,0 +1,39 @@
+title: "Kerkstraat 1, Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Kerkstraat_1,_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-kerkstraat-1-hapert.jpg"
+shows:
+  - what: pastorie-kerkstraat-1
+    text: "De hoeken en de nok van dit huis komen overeen met de foto, en het adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: certain
+viewpoint:
+  rd: [145560.3, 375743.7]
+  margin: 3.6
+  eyeHeight: 29.93
+  bearing: 98.94
+  pitch: 4.96
+  roll: -0.11
+  size: [1280, 853]
+  focalLength: 1853.7
+  center: [641.6, 428.5]
+  certainty: probable
+  text: "Op deze foto uit 2021 staan links nog de muren van het bijgebouw. In 3D zie je die niet, want daar laten we het bijgebouw maar tot en met 2020 zien. Ook de rechter schoorsteen, het dakraam en de hekken staan niet in 3D."
+  provenance: "We hebben deze plek berekend met de hoeken en de nok van het huis en met de punt van het lage deel links. Daarbij gebruikten we ook hoe ver de fotograaf had ingezoomd. Dat heeft de camera bij de foto opgeslagen. De nok en de goot van de kerk rechts op de achtergrond hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145598, 375735]
+    distances: [25, 40]
+    focalLength: [1852, 56]
+    points:
+      - { name: "nok links", rd: [145598.82, 375738.19], nap: 40.86, pixel: [617, 73], error: 3, margin: 0.3 }
+      - { name: "nok rechts", rd: [145599.57, 375732.82], nap: 40.82, pixel: [851, 98], error: 3, margin: 0.3 }
+      - { name: "punt gevel lage deel links", rd: [145603.13, 375744.91], nap: 35.76, pixel: [296, 337], error: 3, margin: 0.3 }
+    lines:
+      - { name: "muurhoek links voor", from: [145593.09, 375741.13, 29.0], to: [145593.09, 375741.13, 36.0], pixels: [[497, 260], [495, 500]], error: 3, margin: 0.3 }
+      - { name: "muurhoek rechts voor", from: [145594.55, 375728.61, 29.0], to: [145594.55, 375728.61, 36.0], pixels: [[1127, 300], [1127, 550]], error: 3, margin: 0.3 }
+      - { name: "nok kerk", from: [145595.46, 375711.95, 45.84], to: [145628.15, 375716.58, 45.84], pixels: [[1060, 182], [1200, 125]], error: 2, margin: 0.3, check: true }
+      - { name: "goot kerk", from: [145594.03, 375717.20, 40.52], to: [145616.01, 375720.27, 40.54], pixels: [[1140, 243], [1270, 204]], error: 2, margin: 0.4, check: true }

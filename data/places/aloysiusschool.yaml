@@ -1,0 +1,107 @@
+name: "Aloysiusschool"
+kind: building
+icon: school
+locality: Hapert
+location:
+  description: "Kerkstraat 25-27"
+bag: "1728100000000653"
+claims:
+  - about: start
+    when: 1936
+    text: "De Aloysiusschool is gebouwd als rooms-katholieke jongensschool. De architect was F.J. Vervest uit Eindhoven. Vanaf 1992 zaten de bibliotheek en een peuterspeelzaal in het gebouw. Nu zit restaurant DiVino erin."
+    short: "Jongensschool"
+    photo: commons-kerkstraat-25-hapert-2
+    source: [erfgoedregister-bladel-2017, oude-jongensschool-2016, frits-divino-2026]
+    certainty: probable
+  - about: start
+    when: 1950
+    text: "In het landelijke register van gebouwen (de BAG) staat 1950 als bouwjaar. Dat is later dan 1936, het jaar in het erfgoedregister van de gemeente."
+    short: "Ander bouwjaar"
+    source: bag
+    certainty: possible
+  - about: shape
+    when: 1934
+    text: "Architect F.J. Vervest maakte het ontwerp voor de school. De grond was al in 1917 gekocht door de rooms-katholieke gemeente van Hapert. Het was toen nog weiland."
+    heading: "Het ontwerp voor de jongensschool"
+    short: "Ontwerp"
+    source: [visitdekempen-oude-jongensschool, visitdekempen-scholengeschiedenis]
+    certainty: probable
+  - about: use
+    when: 1936-04-20
+    text: "Op 20 april 1936 werd de school plechtig ingezegend. De gebroeders Van Gestel uit Middelbeers hadden het gebouw neergezet."
+    heading: "De school wordt ingezegend"
+    short: "School ingezegend"
+    source: [visitdekempen-oude-jongensschool, visitdekempen-scholengeschiedenis]
+    certainty: probable
+  - about: shape
+    when: 1936
+    text: "De school begon met vier klaslokalen, elk voor 48 leerlingen."
+    short: "Vier klaslokalen"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 1956
+    text: "De klaslokalen zijn vergroot."
+    short: "Lokalen vergroot"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 1959
+    text: "Er zijn opnieuw klaslokalen vergroot."
+    short: "Lokalen weer groter"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: use
+    when: 1990
+    circa: true
+    text: "In Hapert wordt verteld dat de bibliotheek rond 1990 in dit gebouw kwam."
+    short: "Bibliotheek"
+    source: mondeling-het-palet
+    certainty: possible
+  - about: use
+    when: 1992
+    text: "Na een verbouwing zaten de peuterspeelzaal en de bibliotheek in het gebouw."
+    short: "Peuters en boeken"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: change
+    when: 2014
+    text: "Het gebouw is verbouwd."
+    short: "Verbouwing"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: use
+    when: 2017
+    text: "In het gebouw zaten horeca, een kantoor en een woning."
+    short: "Horeca en wonen"
+    source: erfgoedregister-bladel-2017
+    certainty: probable
+  - about: use
+    text: "De jongensschool werd later een school voor jongens en meisjes. Daarna zat de openbare bibliotheek in het gebouw. Nu is het een restaurant en wijnbar."
+    short: "Nu een restaurant"
+    source: wiki-hapert-plaats
+    certainty: probable
+  - about: feature
+    when: 2021
+    text: "Op de gevel stond de naam DIVINO."
+    short: "DIVINO op de gevel"
+    source: commons-kerkstraat-25-hapert-2
+    certainty: certain
+  - about: status
+    when: 2012
+    text: "Het gebouw werd verkocht aan het bedrijf Van Beers uit Hoogeloon."
+    short: "Gebouw verkocht"
+    source: oude-jongensschool-2016
+    certainty: probable
+  - about: use
+    when: 2016
+    text: "Restaurant en wijnbar DiVino zat toen al in het gebouw. In een ander deel kwamen kantoren en werkplekken."
+    short: "Restaurant DiVino"
+    source: oude-jongensschool-2016
+    certainty: probable
+  - about: feature
+    when: 1990
+    text: "Bij een foto uit 1990 noemt het archief dit gebouw De Regenboog. In Hapert wordt verteld dat De Regenboog in 1989 al in het gebouw aan de Bernhardstraat zat. Rond 1991 zou de school samen met de Mariaschool Het Palet zijn geworden."
+    heading: "De Regenboog"
+    source: [bhic-regenboog-1990, mondeling-het-palet, krant-ed-2017-07-06]
+    certainty: possible

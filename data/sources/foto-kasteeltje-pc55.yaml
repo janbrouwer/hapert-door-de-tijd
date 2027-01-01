@@ -1,0 +1,27 @@
+title: "Het kasteeltje in vroeger tijden"
+kind: "photo"
+yearEstimate:
+  year: 1933
+  earliest: 1920
+  latest: 1940
+  text: "Het archief in Eindhoven schat dezelfde foto op ongeveer 1935. De donkere rand onder aan de muur past bij een iets eerder jaar."
+creator: "Onbekend"
+url: "https://www.pc55.nl/images/3dkrant/PC55-krant.pdf"
+attribution: "Fotograaf onbekend, afgedrukt in de PC55-krant, 18 december 2026"
+image: ["kasteeltje-pc55.jpg"]
+note: "Bladzijde 53, kleine afdruk. Het adres toont altijd het nieuwste nummer. Jaar, fotograaf en eigenaar onbekend."
+shows: [{"what": "kasteeltje-hapert", "text": "Het bijschrift gaat over het kasteeltje", "certainty": "probable"}]
+license: "unknown"
+viewpoint:
+  rd: [145913.2, 375514.9]
+  margin: 9
+  eyeHeight: 29.09
+  bearing: 283.0
+  pitch: 1.21
+  roll: -1.03
+  size: [439, 303]
+  focalLength: 524.2
+  center: [195.5, 259.6]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de hoeken, de ramen en het dak van het huis op de foto. Waar het huis stond, weten we van oude kaarten. De oude bomen die er nog staan, kloppen daarmee."

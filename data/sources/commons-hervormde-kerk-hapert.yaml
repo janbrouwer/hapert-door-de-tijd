@@ -1,0 +1,54 @@
+title: "Hervormde Kerk Hapert"
+kind: "photo"
+creator: "Onbekend"
+publisher: "Wikimedia Commons"
+year: 1916
+url: "https://commons.wikimedia.org/wiki/File:Hervormde_Kerk_Hapert.jpg"
+license: "unknown"
+attribution: "Maker onbekend, Wikimedia Commons"
+image: "commons-hervormde-kerk-hapert.jpg"
+note: "Commons noemt alleen PD-US en geen maker: status in Nederland niet vastgesteld."
+shows:
+  - what: protestantse-kerk
+    text: "In de titel van deze foto op Wikimedia Commons wordt de kerk genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145266.8, 375810.5]
+  margin: 8.7
+  eyeHeight: 29.91
+  bearing: 23.72
+  pitch: 4.15
+  roll: 1.10
+  size: [734, 590]
+  focalLength: 1166.1
+  center: [368.3, 294.6]
+  certainty: possible
+  text: "Het 3D-model is gemaakt naar een opmeting uit 1941. Op de foto staan rechts schuren en huizen en staat er groen voor de kerk. Die staan niet in het 3D-model, en ook de windwijzer op het torentje ontbreekt daar."
+  provenance: "We hebben deze plek berekend aan de hand van het dak, de ramen, de deur en het torentje van de kerk, zoals ze in het 3D-model staan. De maten daarvan komen uit de opmeting van 1941, maar we hebben bij het maken van het model ook naar deze foto gekeken. Op de foto staat geen gebouw dat er nu nog is, dus we konden de uitkomst niet met iets anders controleren. De echte plek van de kerk kan ook ongeveer 6 meter afwijken van die in het 3D-model."
+  evidence:
+    subject: [145277, 375843]
+    distances: [10, 25, 40]
+    subjectMargin: 6
+    points:
+      - { name: "goot links", rd: [145271.37, 375838.79], nap: 33.11, pixel: [67, 253], error: 3, margin: 0.15 }
+      - { name: "goot rechts", rd: [145279.31, 375836.36], nap: 33.11, pixel: [407, 250], error: 3, margin: 0.15 }
+      - { name: "punt driehoek", rd: [145275.34, 375837.58], nap: 34.06, pixel: [242, 220.5], error: 3, margin: 0.15 }
+      - { name: "lijst toren links", rd: [145275.79, 375841.87], nap: 37.76, pixel: [208.5, 102.5], error: 3, margin: 0.15 }
+      - { name: "lijst toren rechts", rd: [145277.37, 375841.38], nap: 37.76, pixel: [266, 104], error: 3, margin: 0.15 }
+      - { name: "top helm", rd: [145276.68, 375841.95], nap: 39.16, pixel: [236, 55], error: 3, margin: 0.15 }
+      - { name: "raam links top", rd: [145273.24, 375838.4], nap: 32.29, pixel: [147.5, 285], error: 3, margin: 0.15 }
+      - { name: "raam links onder buiten", rd: [145272.67, 375838.57], nap: 30.66, pixel: [120.5, 349], error: 3, margin: 0.15 }
+      - { name: "raam links onder binnen", rd: [145273.81, 375838.22], nap: 30.66, pixel: [174, 349], error: 3, margin: 0.15 }
+      - { name: "raam rechts top", rd: [145277.54, 375837.08], nap: 32.29, pixel: [333, 282.5], error: 3, margin: 0.15 }
+      - { name: "raam rechts onder binnen", rd: [145276.97, 375837.26], nap: 30.66, pixel: [307, 345.5], error: 3, margin: 0.15 }
+      - { name: "raam rechts onder buiten", rd: [145278.12, 375836.91], nap: 30.66, pixel: [360.5, 345.5], error: 3, margin: 0.15 }
+      - { name: "deur onder", rd: [145275.39, 375837.74], nap: 28.16, pixel: [242.5, 450], error: 6, margin: 0.3 }
+    lines:
+      - { name: "dakrand onder links", from: [145271.37, 375838.79, 33.11], to: [145272.8, 375839.53, 33.81], pixels: [[75, 250], [95, 242]], error: 3, margin: 0.15 }
+      - { name: "dakrand boven links", from: [145272.8, 375839.53, 33.81], to: [145276.55, 375841.54, 36.76], pixels: [[115, 230], [160, 198], [197, 168]], error: 2.5, margin: 0.15 }
+      - { name: "hoek muur links", from: [145271.52, 375838.92, 29.16], to: [145271.52, 375838.92, 33.06], pixels: [[67.5, 262], [65.5, 360]], error: 3, margin: 0.15 }
+      - { name: "rand cement links", from: [145274.17, 375838.11, 29.16], to: [145274.17, 375838.11, 32.66], pixels: [[187.5, 290], [187.5, 380]], error: 3, margin: 0.15 }
+      - { name: "dakrand onder rechts", from: [145279.31, 375836.36, 33.11], to: [145278.54, 375837.77, 33.81], pixels: [[393.5, 246]], error: 3, margin: 0.15 }
+      - { name: "dakrand boven rechts", from: [145278.54, 375837.77, 33.81], to: [145276.55, 375841.54, 36.76], pixels: [[367, 230], [324, 201], [282, 170]], error: 2.5, margin: 0.15 }
+      - { name: "hoek muur rechts", from: [145279.26, 375836.56, 29.16], to: [145279.26, 375836.56, 33.06], pixels: [[406, 262], [408.5, 360]], error: 3, margin: 0.15 }
+      - { name: "rand cement rechts", from: [145276.62, 375837.37, 29.16], to: [145276.62, 375837.37, 32.66], pixels: [[294, 290], [294, 380]], error: 3, margin: 0.15 }
