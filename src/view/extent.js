@@ -8,6 +8,8 @@ import {
   mergeSquares,
   inSquares,
 } from '../landscape/boundary.js';
+import { texts } from '../texts.js';
+import { $ } from '../app/page.js';
 import { left, right, bottom, top, areaSize, landscape, minLevel, exists, maxLevel } from '../app/load.js';
 import { maxScale, FROM_ABOVE, s } from '../app/state.js';
 import { tileView } from './landscape-view.js';
@@ -97,6 +99,12 @@ export function followView() {
   const k = s.view;
   limitView(k);
   followExtent(true);
+  $('zoom-in').disabled = isClosest(k);
+  $('zoom-out').disabled = k.scale >= maxScale - 1;
+  $('compass').querySelector('g').style.transform = `rotate(${k.turn - Math.PI / 2}rad)`;
+  const flat = k.tilt > 1.1;
+  $('tilt').textContent = flat ? '3D' : '2D';
+  $('tilt').setAttribute('aria-label', flat ? texts.viewAtSlant : texts.viewFromAbove);
   showYear();
 }
 /** Zooms and keeps the point under the mouse or fingers in its place. */
