@@ -20,6 +20,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
+| A check of the data | `scripts/data.mjs`, `scripts/data/`, `test/scripts/data/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
 ## Principle: the smallest thing that works
@@ -31,8 +32,8 @@ Before a pull request leaves draft: [Close-out](#close-out).
 
 | Command | Use it to |
 |---|---|
-| `yarn dev` | run the viewer on this computer |
-| `yarn data` | check the data and write `SOURCES.md`; commit it |
+| `yarn dev` | run the viewer on this computer, with newly made data |
+| `yarn data` | check the data and write `public/data.json` and `SOURCES.md`; commit `SOURCES.md` |
 | `yarn check` | only check the data; also fails when `SOURCES.md` is out of date |
 | `yarn test` | run all tests |
 | `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
@@ -78,7 +79,7 @@ Change these only with a reason in the pull request.
 
 - Replacing code deletes the old code in the same change.
 - Renaming or removing a file, key or command: update every reference, in the docs too.
-- Never edit `SOURCES.md`: change `data/`, `scripts/data.mjs` or `scripts/data/`.
+- Never edit `SOURCES.md` or `public/data.json`: change `data/`, `scripts/data.mjs` or `scripts/data/`.
 
 ## Writing
 
@@ -200,5 +201,7 @@ What no check sees:
 - Node 25 and later ship without Corepack: use the version in `.node-version`.
 - Run `yarn install` in every worktree. Never share `node_modules` between worktrees with a symlink.
 - To publish the site again, start `deploy.yml` by hand on `main`. Never re-run an old run: it builds that old commit, so a photo that was taken down would come back.
+- When `yarn data` finds an error, it removes `public/data.json`.
+- When the folder `raw/` exists, `yarn data` also writes `raw/photos-without-place.md`: public photos not yet linked to a place.
 - Control files in `src/` import each other in circles: use an imported name only inside a function that runs later, otherwise the page stays blank.
 - A Dependabot update of Biome can change the format and turn `Check` red: run `yarn format` on its branch.

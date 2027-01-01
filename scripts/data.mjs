@@ -1,15 +1,20 @@
-// Reads data/, checks the sources and then makes what may be published; nothing else decides that. It writes:
+// Reads data/, checks everything and then makes what may be published; nothing else decides that. It writes:
+//   public/data.json              for the viewer
 //   SOURCES.md                    readable overview with all credit lines
+//   raw/photos-without-place.md   work list for the owner, only when the folder raw/ exists
 //
 // yarn data     check and make
 // yarn check    only check, and see that SOURCES.md is up to date
-import { existsSync, lstatSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, lstatSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { error, errors } from './data/checks.mjs';
-import { makeOverview } from './data/overview.mjs';
-import { checkImages, checkPhotoLinks, checkPublic, refuseSymlinks } from './data/publishing.mjs';
-import { readFolder } from './data/read.mjs';
+import { checkLandscape, checkSubsurface } from './data/landscape.mjs';
+import { makeOverview, makeWorkList } from './data/overview.mjs';
+import { makePlaces } from './data/places.mjs';
+import { checkImages, checkPhotoLinks, checkPublic, forViewer, refuseSymlinks } from './data/publishing.mjs';
+import { readArea, readFolder, readList } from './data/read.mjs';
 import { checkSources, warnUnknownBuildings } from './data/sources.mjs';
+import { makeStories } from './data/stories.mjs';
 
 const NAMED_BY_VIEWER = ['topotijdreis', 'bag', 'luchtfoto-pdok']; // src/ asks for these sources by id
 
@@ -31,6 +36,12 @@ for (const id of NAMED_BY_VIEWER)
   if (!sources[id]) error(`data/sources/${id}.yaml`, 'is missing, the viewer names this source');
 checkImages(sources);
 checkPhotoLinks(sources);
+const area = readArea();
+const stories = makeStories(readList('data/stories.yaml'), sources, rawPlaces);
+const storyYears = stories.map((m) => m.year);
+const places = makePlaces(rawPlaces, sources, { cadastreYear: area?.cadastreYear, storyYears });
+checkLandscape(sources);
+const subsurface = checkSubsurface(readList('data/subsurface.yaml'), sources);
 
 if (errors.length) {
   console.error(`${errors.length} ${errors.length === 1 ? 'error' : 'errors'} found:\n`);
@@ -50,6 +61,12 @@ if (checkOnly) {
     process.exit(1);
   }
 } else {
+  mkdirSync('public', { recursive: true });
+  writeFileSync(
+    'public/data.json',
+    JSON.stringify({ area, sources: forViewer(sources, places), places, stories, subsurface }),
+  );
   writeFileSync('SOURCES.md', overview);
+  if (existsSync('raw')) writeFileSync('raw/photos-without-place.md', makeWorkList(sources, places)); // raw/ is not in Git and we do not make it ourselves
 }
-console.log(`OK: ${Object.keys(sources).length} sources.`);
+console.log(`OK: ${Object.keys(sources).length} sources, ${places.length} places, ${stories.length} stories.`);

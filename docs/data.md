@@ -22,7 +22,7 @@ The files under `data/`, the forms and rules all records share, stories, subsurf
 - Keys and enum values are English. Ids, file names of images and texts are Dutch.
 - An unknown key is an error.
 - The sources `topotijdreis`, `bag` and `luchtfoto-pdok` must exist: the viewer names them.
-- Everything under `data/` is public: no phone number, no mail address, no reference to `private/`, no living private person except a credited maker or contributor.
+- Everything under `data/` is public: no phone number, no mail address, no reference to `private/`, no living private person except a credited maker or contributor. The data check refuses a mail address or phone number in any text under `data/`.
 - A new source adds a claim and removes none. Claims that contradict each other both stay.
 
 ## Common forms
@@ -96,7 +96,7 @@ An image in the repository needs an open license or a recorded permission: `mayP
 - A named `image` must be a file in `public/images/`.
 - A file in `public/images/` or `public/images/thumbnails/` that no source names in `image` is refused.
 - A file in those two folders with a GPS position in the EXIF data of a JPEG or in XMP is refused. Other forms are not checked, so always remove the metadata first.
-- A `photo` source without `image` is refused without a `url` when it has `shows` or `viewpoint`.
+- A `photo` source without `image` is refused without a `url` when it has `shows` or `viewpoint`, or when a place or claim names it in `photo`.
 
 | License | Image published |
 |---|---|
