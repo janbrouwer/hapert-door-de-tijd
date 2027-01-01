@@ -2,14 +2,19 @@
 import { groundTint } from '../landscape/subsurface.js';
 import { texts } from '../texts.js';
 import { sharedUniforms, CERTAINTY_COLORS, PERIODS } from './material.js';
+import { groundUniforms } from './subsurface.js';
 import { el, $ } from '../app/page.js';
 import { smooth, cadastreYear, subsurface, data, geotop, landscape } from '../app/load.js';
 import { s } from '../app/state.js';
+import { sourceLine } from '../stories/source-lines.js';
+import { selectBuilding, showCard } from '../stories/open-card.js';
 import { showBaseMap } from './base-map.js';
 import { reselectCells } from './extent.js';
 
 const subsurfaceLine = el('p', { className: 'explanation', hidden: true });
 $('story').parentNode.after(subsurfaceLine);
+// On the card of a ground layer
+const colorLine = el('p', { className: 'explanation', textContent: texts.raisedGroundColor });
 const isSmooth = () => !!smooth && s.year < cadastreYear;
 /** The ground has the color of the top layer from GeoTOP: in every reconstruction, if there is GeoTOP. */
 export const isColored = () => !!subsurface && s.year < cadastreYear;
@@ -20,6 +25,7 @@ export function showShape() {
   subsurfaceLine.hidden = !reconstruction;
   $('shape').textContent = reconstruction ? texts.landscapeShape(isSmooth(), isLowered()) : '';
   $('shape').hidden = !reconstruction;
+  colorLine.hidden = !isColored();
 }
 const isLowered = () => subsurface?.hiddenAt(s.year).size > 0;
 
@@ -59,7 +65,7 @@ export function showLegend() {
       ...(isColored() ? [el('p', { className: 'explanation', textContent: texts.groundColorLegend() })] : []),
       ...subsurface.units.flatMap((e, n) => {
         const r = data.subsurface.find((l) => l.code === e.code);
-        return hiddenLayers.has(n) ? [] : [line(swatch(e.color), r?.name ?? e.name)];
+        return hiddenLayers.has(n) ? [] : [r ? layerButton(swatch(e.color), r.name, n) : line(swatch(e.color), e.name)];
       }),
       el('p', {
         className: 'explanation',
@@ -84,6 +90,21 @@ export function showLegend() {
   if (i === 3) parts.unshift(el('p', { className: 'explanation', textContent: texts.zoomOutForLayers }));
   $('legend').classList.toggle('two', isColored() && (i === 0 || i === 3));
   $('legend').replaceChildren(...parts);
+  showLayerChoice();
+}
+function layerButton(color, name, n) {
+  const button = el(
+    'button',
+    { type: 'button', className: 'legend', onclick: () => selectLayer(groundUniforms.uLayer.value === n ? -1 : n) },
+    el('i', { style: `background:${color}` }),
+    name,
+  );
+  button.dataset.layer = n;
+  return button;
+}
+export function showLayerChoice() {
+  for (const k of $('legend').querySelectorAll('button'))
+    k.setAttribute('aria-pressed', Number(k.dataset.layer) === groundUniforms.uLayer.value);
 }
 VIEW_MODES.forEach((name, i) =>
   $('view-modes').append(el('button', { type: 'button', textContent: name, onclick: () => setViewMode(i) })),
@@ -95,3 +116,46 @@ export const setFactor = (v) => {
   reselectCells();
 };
 $('factor').oninput = (e) => setFactor(Number(e.target.value));
+
+/** A ground layer from GeoTOP, at position `n` in `units` (-1: none): on the walls and the ground only that one keeps its color. */
+export function selectLayer(n) {
+  const r = data.subsurface.find((l) => l.code === subsurface.units[n]?.code);
+  selectBuilding(null);
+  if (!r) return;
+  subsurface.select(n);
+  showLayerChoice();
+  const pages = [r.page ?? []].flat();
+  // With two pages the last word of the address says which one it is: Wierden, Kootwijk
+  const pageLinks = pages.map((url) => {
+    const name = url.split('-').pop();
+    return el(
+      'p',
+      {},
+      el('a', {
+        href: url,
+        target: '_blank',
+        rel: 'noopener',
+        textContent: texts.readMoreAtTno(pages.length > 1 ? name : ''),
+      }),
+    );
+  });
+  showCard(
+    texts.selectedLayer,
+    'card ground-layer',
+    r.name[0].toUpperCase() + r.name.slice(1),
+    el('p', { textContent: r.text }),
+    el('p', { textContent: texts.layerAge(r.age, r.years) }),
+    el('p', { className: 'explanation', textContent: texts.layerNote }),
+    colorLine,
+    ...pageLinks,
+    el(
+      'details',
+      {},
+      el('summary', { textContent: texts.provenance }),
+      el('p', { textContent: texts.officialName(r.officialName) }),
+      r.rationale ? el('p', { textContent: r.rationale }) : null,
+      [r.source].flat().includes('ics-tijdschaal') ? el('p', { textContent: texts.timescaleNote }) : null,
+      el('div', { className: 'claim', style: 'grid-template-columns:1fr' }, sourceLine([r.source, 'geotop'].flat())),
+    ),
+  );
+}

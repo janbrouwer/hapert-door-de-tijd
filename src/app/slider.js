@@ -8,7 +8,7 @@ import { cadastreYear, stories } from './load.js';
 import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { currentRow, onSlider } from '../stories/timeline.js';
-import { markSelection } from '../places/markers.js';
+import { markSelection, labels } from '../places/markers.js';
 import { storyRow, clearSelection, openCard } from '../stories/open-card.js';
 import { setYear } from './year.js';
 import { fitLayout } from './layout.js';
@@ -44,6 +44,8 @@ export function selectYear(year) {
     markSelection();
     fitLayout();
   }
+  if (s.follow) s.follow.photo = null; // from now on the large photo follows the slider
+  labels.close(); // an open list still has the texts of the previous year
   setYear(year);
   if (!stays()) followSlider();
 }

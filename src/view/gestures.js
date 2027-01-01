@@ -1,7 +1,13 @@
 // Mouse, fingers, keys and buttons on the map: what they move and what a tap selects.
+import { layerFromNumber } from '../landscape/subsurface.js';
+import { inside } from '../landscape/boundary.js';
 import { $, container, pointerPosition, tolerance } from '../app/page.js';
+import { buildings, landscape, subsurface } from '../app/load.js';
 import { s, SLOPED, FROM_ABOVE, shownView } from '../app/state.js';
 import { tileView } from './landscape-view.js';
+import { letGo } from '../stories/open-card.js';
+import { follow } from '../stories/follow.js';
+import { selectLayer, isColored } from './view-modes.js';
 import { zoom, followView, clamp, pan, turn } from './extent.js';
 import { stopFlight } from './flight.js';
 
@@ -83,7 +89,20 @@ container.onpointercancel = release;
 labelLayer.onpointermove = container.onpointermove;
 labelLayer.onpointerup = labelLayer.onpointercancel = release;
 container.onpointerup = (e) => {
+  const isTap = fingers.size === 1 && travelled <= tolerance(e) && e.button === 0;
   release(e);
+  if (!isTap) return;
+  const number = tileView.pick(...pointerPosition(e), shownView, e.pointerType === 'mouse' ? 5 : 14);
+  if (buildings[number]) return follow(buildings[number]);
+  const layer = layerFromNumber(number);
+  if (layer !== null) return selectLayer(layer);
+  // Only colored ground can be selected, so not the gray of certainty (1) and period (2). The tab Nu is only open from 1832 on, so to the right of the line there is nothing then either
+  if (!isColored() || s.viewMode === 1 || s.viewMode === 2) return letGo();
+  const point = tileView.groundPointAt(...pointerPosition(e), shownView);
+  if (!point || (landscape.meta.boundary && !inside(landscape.meta.boundary, ...point))) return letGo();
+  const topLayer = subsurface.layerAt(...point);
+  if (topLayer !== null) selectLayer(topLayer);
+  else letGo();
 };
 container.onkeydown = (e) => {
   const step = 60;

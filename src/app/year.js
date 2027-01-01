@@ -1,4 +1,5 @@
 // Setting the year, and the lines below it: how many buildings, what changed, and the group that lights up.
+import { followText } from '../places/links.js';
 import { existsIn, yearText, positionOfYear, countChanges } from './time.js';
 import { PHOTO_YEARS } from '../landscape/aerial-photo.js';
 import { texts } from '../texts.js';
@@ -9,6 +10,7 @@ import { stories, cadastreYear, countedBuildings, subsurface, smooth, demo, sour
 import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { closeCard, selectBuilding } from '../stories/open-card.js';
+import { showName } from '../stories/follow.js';
 import { selectYear, setArrows } from './slider.js';
 import { showShape, showLegend } from '../view/view-modes.js';
 import { showBaseMap } from '../view/base-map.js';
@@ -95,6 +97,7 @@ export function setYear(year) {
   showYear();
 }
 export function showYear() {
+  showName();
   const { year } = s;
   const story = stories.find((m) => m.year === year);
   const isVisible = inView();
@@ -124,23 +127,33 @@ export function showYear() {
       kind,
       texts.withUncertain(`${texts.buildingCount(counts[kind].count)} ${word}`, counts[kind]),
     ]);
+  const followed = !s.selection?.card || s.selection.building === s.follow?.building ? s.follow?.text : null; // at the card of a part this says nothing about the whole place
+  $('when-text').textContent = !followed
+    ? ''
+    : year < s.follow.lifespan.from
+      ? texts.notBuiltYet
+      : year > s.follow.lifespan.to
+        ? texts.demolished
+        : '';
   setLine(
     ...(s.group
       ? [groupLine()]
       : story
         ? [texts.storySource(sourceSeries([story.source].flat().map((b) => sources[b])).map((r) => r.text))]
-        : last <= cadastreYear
-          ? [
-              year === cadastreYear
-                ? demo
-                  ? texts.allOfCadastralMap
-                  : texts.vanishedBuildingsMissing
-                : texts.noChangesAfter(cadastreYear),
-            ]
-          : [
-              last === year ? texts.changesThisYear : texts.lastChangeIn(last),
-              ...parts.flatMap(([kind, text], i) => [i ? ', ' : null, s.follow ? text : groupButton(kind, text)]),
-            ]),
+        : followed && !$('when-text').textContent
+          ? [followText(year, followed)]
+          : last <= cadastreYear
+            ? [
+                year === cadastreYear
+                  ? demo
+                    ? texts.allOfCadastralMap
+                    : texts.vanishedBuildingsMissing
+                  : texts.noChangesAfter(cadastreYear),
+              ]
+            : [
+                last === year ? texts.changesThisYear : texts.lastChangeIn(last),
+                ...parts.flatMap(([kind, text], i) => [i ? ', ' : null, s.follow ? text : groupButton(kind, text)]),
+              ]),
   );
   setArrows();
 }
