@@ -20,6 +20,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
+| The viewer: what goes in which folder, and why it works as it does | [architecture.md](docs/architecture.md), [architecture-landscape.md](docs/architecture-landscape.md) |
 | A 3D model | `src/landscape/models.js`, `shape` in the record of the place, [data-models.md](docs/data-models.md) |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
@@ -62,6 +63,8 @@ Change these only with a reason in the pull request.
 | Language of the data | keys and enum values English; ids, file names of images and texts Dutch | [data.md](docs/data.md#files) |
 | Coordinates in the data | metres in the Dutch grid (RD, EPSG:28992) | [data.md](docs/data.md#common-forms) |
 | Coordinates in the landscape files | metres from `origin`, a point in the Dutch grid | [landscape-format.md](docs/landscape-format.md#grid) |
+| Controls | gray, without a UI library | [architecture.md](docs/architecture.md#screen-and-stories) |
+| Provenance | one click away, not on the card itself | [architecture.md](docs/architecture.md#screen-and-stories) |
 | Format and lint | Biome for JavaScript and CSS; it never sorts imports, because their order is the load order | `biome.jsonc` |
 
 ## Non-negotiables
