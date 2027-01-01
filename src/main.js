@@ -18,6 +18,7 @@ import { setFactor, setViewMode, VIEWS, selectLayer } from './view/view-modes.js
 import { choosePanel, setPanel, largeScreen, closedBefore } from './app/panel.js';
 import { setParcels, parcelsOn, selectParcel } from './view/parcel-switch.js';
 import { setNow, nowButton, nowRest } from './view/now-tab.js';
+import { setTrees } from './view/tree-switch.js';
 import { followView, zoom } from './view/extent.js';
 import { sizeObserver, fitLayout } from './app/layout.js';
 import { currentLink } from './app/current-link.js';
@@ -44,6 +45,7 @@ for (const part of [container, title, footer, timeBar, $('panel')]) sizeObserver
 phone.addEventListener('change', setArrows);
 storyRow.set(timeline);
 fitLayout();
+if (shared.trees === 0) setTrees(false);
 setFactor(shared.height ?? HEIGHT);
 setViewMode(Math.max(0, VIEWS.indexOf(shared.view)));
 setPanel(largeScreen.matches && !closedBefore());

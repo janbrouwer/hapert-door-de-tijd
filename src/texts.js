@@ -97,6 +97,7 @@ export const texts = {
   schematicExample: 'Dit is een getekend voorbeeld. Het komt niet uit het bodemmodel van TNO (GeoTOP).',
   zoomOutForLayers: 'Zoom uit tot je de rand van het gebied ziet: daar zie je de grondlagen onder elkaar.',
   parcelsLoading: 'Percelen laden…',
+  treesFromYear: (year) => `De meeste bomen zie je pas als je ${year} of later kiest.`,
   zoomInForParcels: 'Zoom in om de percelen te zien.',
   parcelsNotLoaded: 'De percelen konden niet worden geladen. Probeer het nog eens.',
   map: 'Kaart',

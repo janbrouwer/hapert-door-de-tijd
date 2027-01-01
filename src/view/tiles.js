@@ -9,6 +9,7 @@ import { BaseRegion, LoadRegionPlugin } from '3d-tiles-renderer/plugins';
 import { cellExists, coveredBySquares, squaresBox, touches } from '../landscape/boundary.js';
 import { Boundaries } from './boundaries.js';
 import { ViewArea } from './view-area.js';
+import { Trees } from './trees.js';
 import { sharedUniforms } from './material.js';
 import { Cell } from './cell.js';
 import { makeWalls } from './walls.js';
@@ -119,6 +120,10 @@ export class TileView {
     }
     this.viewArea = new ViewArea(landscape);
     this.scene.add(this.viewArea.group);
+    if (landscape.meta.trees) {
+      this.trees = new Trees(landscape);
+      this.scene.add(this.trees.group);
+    }
     this.disposed = [];
     this.tiles.addEventListener('dispose-model', ({ scene }) =>
       scene.traverse((o) => {

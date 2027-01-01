@@ -15,6 +15,7 @@ import { selectYear, setArrows } from './slider.js';
 import { showShape, showLegend } from '../view/view-modes.js';
 import { showBaseMap } from '../view/base-map.js';
 import { inExtent, reselectCells } from '../view/extent.js';
+import { showTreesMessage } from '../view/tree-switch.js';
 import { fly, flyToGroup } from '../view/flight.js';
 import { sourceSeries } from '../places/source-label.js';
 
@@ -91,6 +92,7 @@ export function setYear(year) {
   } // at another height other cells come into view
   if (subsurface?.hiddenAt(year).has(groundUniforms.uLayer.value)) selectBuilding(null); // that layer was not there yet
   tileView.setYear(year, reconstruction);
+  showTreesMessage();
   showShape();
   showLegend();
   showBaseMap();

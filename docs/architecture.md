@@ -2,7 +2,7 @@
 
 # Architecture
 
-- Choices on what is drawn (map, models, demolished buildings, tram, soil): [architecture-landscape.md](architecture-landscape.md).
+- Choices on what is drawn (map, models, demolished buildings, tram, soil, trees): [architecture-landscape.md](architecture-landscape.md).
 
 ## From data to screen
 
@@ -20,7 +20,7 @@
 | `src/stories/` | claims, cards, the row of stories, following a place | `src/app/`, `src/places/`, `src/photos/`, `src/view/` | in `story-row.js`: know the map or the years; `open-card.js` hands it what to do |
 | `src/photos/` | where a photographer stood, photos on a card, photo mode | `src/app/`, `src/places/`, `src/stories/`, `src/view/`, `src/landscape/boundary.js`, `three` | in `photo-pose.js`: anything but calculation |
 | `src/landscape/` | reading map files and old maps, making the faces of the models | `src/stories/claims.js` | touch the page or read `s` |
-| `src/view/`, the drawing: `tiles.js`, `material.js`, `map.js`, `parcels.js`, `track.js`, `boundaries.js`, `view-area.js`, `contact-shadow.js`, `subsurface.js`, `photo-camera.js`, `buildings.js`, `cell.js`, `cell-images.js`, `walls.js`, `tile-images.js`, `tile-camera.js`, `tile-pick.js` | everything on the canvas | `src/landscape/`, `three`, `3d-tiles-renderer`, each other; `photo-camera.js` also `src/photos/photo-pose.js` | import `src/app/` or `src/stories/` |
+| `src/view/`, the drawing: `tiles.js`, `material.js`, `map.js`, `parcels.js`, `track.js`, `boundaries.js`, `view-area.js`, `contact-shadow.js`, `subsurface.js`, `photo-camera.js`, `trees.js`, `tree-worker.js`, `buildings.js`, `cell.js`, `cell-images.js`, `walls.js`, `tile-images.js`, `tile-camera.js`, `tile-pick.js`, `tree-shapes.js` | everything on the canvas | `src/landscape/`, `three`, `3d-tiles-renderer`, each other; `photo-camera.js` also `src/photos/photo-pose.js` | import `src/app/` or `src/stories/` |
 | `src/view/landscape-view.js` | the one `tileView`, wired to the page and the data | the drawing, `src/app/page.js`, `src/app/load.js`, `src/landscape/tram.js` | |
 | `src/view/`, the controls: the other files | view modes, base map, extent, flying, gestures, the frame loop | everything except `src/main.js` | |
 | `src/texts.js` | every visitor text the code shows; `index.html` holds its own | nothing | |
