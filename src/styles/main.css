@@ -56,6 +56,8 @@ svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColo
 .panel { position: fixed; right: 20px; top: 72px; width: 268px; max-height: calc(100dvh - var(--footer) - 286px); overflow-y: auto; overscroll-behavior: contain; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
 .segments { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; background: var(--fill); border-radius: 8px; }
 .segments button { min-height: 44px; border-radius: 6px; font-weight: 500; }
+.card .segments { display: flex; flex-direction: column; } /* the three texts never fit side by side */
+.card .segments button { white-space: nowrap; }
 .row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 80px; align-items: center; gap: 8px; }
 .row button { min-height: 44px; padding: 0; border-radius: 6px; font-weight: 500; }
 .row label { min-height: 44px; align-content: center; }
@@ -88,7 +90,8 @@ button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; 
 
 /* One bar for stories and time. The row of cards lies in it and grows out of it at the top */
 .time { position: fixed; left: 24px; right: 84px; bottom: calc(var(--footer) + 12px); height: 130px; border-radius: 22px; }
-.time > .icon { position: absolute; top: 66px; }
+.time > .icon { position: absolute; top: 66px; } #previous { left: 9px; } #next { right: 9px; }
+.icon .narrow { display: none; }
 .scale { position: absolute; left: 60px; right: 60px; top: 66px; }
 #anchors { position: relative; height: 18px; margin: -10px 12px 0; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; pointer-events: none; }
 #anchors span { position: absolute; translate: -50% 0; } #anchors .start { left: -12px; translate: 0 0; } #anchors .end { left: auto; right: -12px; translate: 0 0; }
@@ -97,11 +100,53 @@ button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; 
 #slider::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--faint) var(--from, 0px), var(--track) var(--from, 0px) var(--to, 100%), var(--faint) var(--to, 100%)); }
 #slider::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; }
 #slider::-moz-range-thumb { width: 24px; height: 24px; }
+.story-open #slider::-webkit-slider-thumb { background: radial-gradient(circle, var(--accent) 0 5px, #fff 5.5px); }
+.story-open #slider::-moz-range-thumb { background: radial-gradient(circle, var(--accent) 0 5px, #fff 5.5px); }
 
+/* Only the cards catch the mouse, not the empty space above them: there you drag the map */
+.window { --card-max: calc(100dvh - var(--header) - var(--footer) - 88px); position: absolute; left: 0; right: 0; bottom: 62px; height: calc(var(--card-max) + 8px); min-height: 96px; overflow: auto hidden; overflow-anchor: none; overscroll-behavior-x: contain; pointer-events: none; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent); mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent); }
+.window::-webkit-scrollbar { display: none; }
+.cards { display: flex; align-items: flex-end; gap: 8px; width: max-content; height: 100%; margin: 0; padding: 0 0 6px; list-style: none; }
+.story-tile { flex: none; overflow: hidden; pointer-events: auto; background: var(--card); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 2px 8px rgb(0 0 0 / .1); transition: width var(--grow); }
+.story-tile.unknown { border: 1px dashed var(--soft); }
+.story-tile.near { border: 2px solid var(--soft); } .story-tile.near.unknown { border-style: dashed; }
+.story-tile.open { border: 0; border-radius: 20px; background: none; overflow: visible; box-shadow: none; }
+.more button { width: 100%; min-height: 52px; padding: 6px 10px; font-size: 15px; font-weight: 600; text-wrap: balance; }
+.small { display: flex; width: 100%; height: 52px; padding: 0; text-align: left; transition: height var(--grow); }
+.story-tile.large .small { height: 86px; }
+.small:focus-visible, .more button:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.small img { flex: none; width: 52px; height: 100%; object-fit: cover; object-position: 50% 31%; }
+.small .text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 10px; }
+.small .text span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; transition: font-size var(--grow); }
+.date-label { font-size: 15px; font-weight: 600; letter-spacing: -.015em; font-variant-numeric: tabular-nums; } .short { font-size: 15px; font-weight: 500; }
+.story-tile.large .text { padding: 0 14px; } .story-tile.large .date-label { font-size: 26px; } .story-tile.large .date-label.long { font-size: 19px; } .story-tile.large .short { font-size: 17px; }
+
+.card { max-height: var(--card-max); overflow: hidden auto; overscroll-behavior: contain; background: var(--card); border: 2px solid var(--accent); border-radius: 20px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); animation: grow var(--grow); }
+@keyframes grow { from { clip-path: inset(calc(100% - 86px) 0 0 0 round 20px); } to { clip-path: inset(0 round 20px); } }
+/* The photo on the card, on its own or in the button that shows it large */
+.card > img, .enlarge img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: 50% 31%; }
+.body { padding: 4px 18px 6px; line-height: 1.35; display: flow-root; overflow-wrap: break-word; }
+.body .photo-year { font-size: 15px; color: var(--soft); }
+.body .top { display: flex; align-items: center; margin-right: -12px; }
+.top > :first-child { flex: 1; }
+.top strong { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card h2 { font-size: 17px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; } .top h2 { font-size: 22px; }
+.card h2:focus { outline: none; } /* the title gets the focus for the screen reader, but is no button */
+.card p { margin-top: 4px; text-wrap: pretty; }
+.card h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 600; }
+.card dl { display: grid; grid-template-columns: 76px 1fr; gap: 6px 8px; margin: 4px 0 0; } .card dt { color: var(--soft); } .card dd { margin: 0; font-weight: 500; }
+.close, .step { flex: none; width: 44px; height: 44px; display: grid; place-items: center; } .close { color: var(--soft); }
+.step { display: none; }
+.see-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: 15px; color: var(--soft); }
+.see-also button { min-width: 44px; min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+.provenance { margin-top: 4px; font-size: 15px; line-height: 1.3; color: var(--soft); } .provenance small { display: block; font-size: 15px; }
+.card summary { padding: 13px 0; cursor: pointer; font-size: 15px; color: var(--soft); } .card summary + p { margin-top: 0; }
+.card blockquote { margin: 0; font-style: italic; }
 .claim { border-top: 1px solid var(--edge); padding: 9px 0; display: grid; grid-template-columns: 78px 1fr; gap: 10px; overflow-wrap: break-word; }
 :is(.photo-source, #sources small) { line-height: 2; } :is(.photo-source, #sources small) a { padding: 6px 0; } /* links to versions: easy to hit on a tablet */
 .images { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .images img { display: block; width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
-.claim small { display: block; font-size: 15px; color: var(--soft); }
+.claim b { font-weight: 500; } .claim small { display: block; font-size: 15px; color: var(--soft); }
 
 /* Labels and dots above the map. The layer itself catches no clicks */
 .labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
@@ -124,6 +169,7 @@ dialog::backdrop { background: rgb(0 0 0 / .3); }
 dialog h3 { font-size: 17px; font-weight: 600; margin: 20px 0 2px; } dialog h3 ~ p { color: var(--soft); }
 
 .not-here a, .wiki-link a, #photo-mode .at-source a { display: inline-flex; align-items: center; min-height: 44px; }
+.not-here a, #photo-mode .at-source a { display: flex; width: fit-content; } /* on its own line: in the sentence it pulls the lines apart */
 
 /* Soft edge behind title and footer, so they stay readable on a zoomed-in map too. */
 main::before, main::after { content: ''; position: fixed; left: 0; right: 0; z-index: 1; pointer-events: none; }
@@ -141,6 +187,9 @@ main::after { bottom: 0; height: calc(var(--footer) + 20px); background: linear-
   #now { padding-right: 20px; } /* room to grab beside the swipe-back edge */
   main:has(:is(.panel:not([hidden]), .story-tile.open)) #now { display: none; }
   .footer { left: 12px; right: 12px; bottom: 4px; } .footer p { font-size: 12px; line-height: 1.25; }
+  .icon .wide { display: none; } .icon .narrow { display: block; }
+  .step { display: grid; } .card > img, .enlarge img { height: 124px; } .top h2, .top strong { font-size: 19px; }
+  main:has(.story-tile.open) .title :is(#story, .explanation) { display: none; }
 }
 @media (max-width: 719px) and (orientation: portrait), (max-width: 719px) and (min-height: 501px) {
   .title { top: 16px; max-width: calc(100vw - 168px); } .year { font-size: 48px; } .year.word { font-size: 26px; }
@@ -151,13 +200,16 @@ main::after { bottom: 0; height: calc(var(--footer) + 20px); background: linear-
   #now { bottom: calc(var(--footer) + var(--time) + 220px); }
   .navigation { right: 12px; bottom: calc(var(--footer) + var(--time) + 18px); }
   .time { left: 12px; right: 12px; bottom: calc(var(--footer) + 10px); }
-  .scale { left: 54px; right: 54px; }
+  .scale { left: 54px; right: 54px; } #previous { left: 6px; } #next { right: 6px; }
   /* Room for four lines of sources, so the time bar does not jump while you slide */
   .footer { min-height: 60px; gap: 8px; } .footer p { flex: 1; }
+  /* Between header and open card a strip of landscape stays, for the place the story is about */
+  .window { --card-max: calc(100dvh - var(--header) - var(--footer) - 188px); }
   /* One sheet at a time, above the time bar and the large card that sticks out of it, and never over title and year */
   .panel { left: 12px; top: auto; width: auto; bottom: calc(var(--footer) + var(--time) + 40px); max-height: min(38dvh, 100dvh - var(--header) - var(--footer) - var(--time) - 100px); }
   /* With the panel open, compass, 2D and zoom are above it in a row; with an open card there is no room for them */
   main:has(.panel:not([hidden])) .navigation { bottom: calc(var(--footer) + var(--time) + var(--sheet) + 48px); grid-auto-flow: column; }
+  main:has(.story-tile.open) .navigation { display: none; }
   main:has(.panel:not([hidden])) .zoom { grid-auto-flow: column; }
   main:has(.panel:not([hidden])) .zoom button + button { border-top: 0; border-left: 1px solid var(--edge); }
 }
@@ -178,11 +230,18 @@ main::after { bottom: 0; height: calc(var(--footer) + 20px); background: linear-
   /* Without blur: otherwise the open card would be tied to the bar instead of to the screen */
   .time { left: 12px; right: 12px; bottom: calc(var(--footer) + 6px); height: 68px; -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
   .time > .icon { top: 4px; } .scale { top: 4px; }
+  .card > img, .enlarge img { height: 72px; } /* otherwise the first facts are below the edge */
+  .window { --card-max: calc(100dvh - var(--header) - var(--footer) - 16px); position: fixed; right: auto; width: 364px; bottom: var(--footer); -webkit-mask-image: none; mask-image: none; }
+  /* Only the nearest card, on the left where the open card comes, with the bar beside it. app/layout.js counts with the same 12 to 252 px */
+  .story-tile:not(.open, .near), main:has(.story-tile.open) .story-tile.near { display: none; }
   .time { left: 260px; }
+  main:has(.story-tile.open) .time { left: 364px; }
   main:has(.panel:not([hidden])) .time { right: 288px; }
   .footer p { padding-left: 8px; }
 }
 /* Too narrow for card, slider and panel side by side */
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 759px) {
+  main:has(.panel:not([hidden])) .story-tile.near { display: none; }
   main:has(.panel:not([hidden])) .time { left: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { .story-tile, .small, .small .text span { transition: none; } .card { animation: none; } }

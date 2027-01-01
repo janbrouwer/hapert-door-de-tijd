@@ -1,9 +1,78 @@
 // Flights of the camera: to a spot, a card or a group, fitted to the free space on the screen.
-import { title, portraitPhone, $, landscapePhone } from '../app/page.js';
+import { existsIn } from '../app/time.js';
+import { title, footer, portraitPhone, $, aboveCard, landscapePhone } from '../app/page.js';
 import { s, shownView } from '../app/state.js';
 import { tileView } from './landscape-view.js';
+import { pointAtRd, onGround } from '../places/spots.js';
+import { storyRow } from '../stories/open-card.js';
 import { limitView, followView } from './extent.js';
 
+/** What a fitting flight depends on. Not on the height of the card: the picture stays put when a fold-out opens. */
+export const fitSizes = () => [innerWidth, innerHeight, title.offsetHeight, footer.offsetHeight].join();
+
+/** Flies in 800 ms so that the spot is in the middle of the view, to the right of or above the open card. Never zooms out. */
+export function flyTo(p, down = 0) {
+  const card = storyRow.rect();
+  const k = { ...s.view, x: p.x, y: p.y, scale: Math.min(s.view.scale, 220) };
+  const x =
+    portraitPhone.matches || !card
+      ? tileView.viewWidth / 2
+      : Math.min(tileView.viewWidth - 80, Math.max(tileView.viewWidth / 2, card.right + 200));
+  const y =
+    portraitPhone.matches && card
+      ? (title.getBoundingClientRect().bottom + card.top) / 2
+      : (tileView.viewHeight - tileView.bottomInset) / 2;
+  fly(viewWith(k, tileView.screenPosition(k)(p), [x, y + down]));
+}
+/** To the spot of the open card, or of the story itself if that has a location of its own. If that is unknown, the map stays put. At a photo with a viewpoint the dot, the view area and the subject fit together in the free space. */
+export function flyToCard() {
+  const z = s.viewArea;
+  const card = storyRow.rect();
+  const own = s.selection.card?.location;
+  if (own) {
+    const point = pointAtRd(own.rd);
+    if (point) flyTo(point, 28);
+    return;
+  } // 28: room for the second line of the label, below the title
+  if (!z) return flyTo(s.selection.building);
+  s.fittedTo = fitSizes();
+  const screenPosition = tileView.screenPosition(s.view);
+  const p = z.building;
+  const built = existsIn(p, s.year);
+  const ground = [...z.points.map(onGround), p, s.selection.building]; // also the building of the card: at the postcard of the gate the kasteeltje
+  const points = [
+    ...ground.map((g) => screenPosition(g)),
+    ...(p.faces ?? []).flatMap(([, ring]) =>
+      ring.map(([x, y, height]) => screenPosition({ x, y, groundLevel: p.groundLevel }, built ? height : 0)),
+    ),
+  ];
+  const { titleRect, panelRect, top, right, bottom } = freeSpace();
+  // 30: 12 between the dot and the heading, plus half the dot. 24: room for the dot on the other sides
+  // Above the card: below the heading. Only when it gets more than twice as small there, it goes beside it, below the button Weergave
+  const topRight = () => $('settings').getBoundingClientRect().bottom + 24;
+  const rightLimit = panelRect.width ? panelRect.left : tileView.viewWidth; // after turning a tablet the panel can still be open
+  const fits =
+    card && aboveCard()
+      ? flyToFit(
+          points,
+          [
+            [24, titleRect.bottom + 30, rightLimit - 24, card.top - 24],
+            [titleRect.right + 30, topRight(), rightLimit - 24, card.top - 24, 2],
+          ],
+          100,
+        )
+      : flyToFit(
+          points,
+          card
+            ? [
+                [card.right + 24, titleRect.bottom + 30, right - 24, bottom - 24],
+                [Math.max(card.right, titleRect.right) + 24, top + 24, right - 24, bottom - 24],
+              ]
+            : freeAreas(),
+          220,
+        );
+  if (!fits) flyTo(p);
+}
 /** The free space around the title and the controls, in pixels. */
 function freeSpace() {
   const titleRect = title.getBoundingClientRect();

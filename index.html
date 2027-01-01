@@ -51,7 +51,10 @@
   <div id="labels" class="labels"></div>
 
   <section class="time glass" aria-label="Verhalen en tijd">
+    <div id="story-row" class="window"><ul class="cards" aria-label="Verhalen"></ul></div>
+    <button type="button" id="previous" class="icon"><svg class="wide" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg><svg class="narrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
     <div class="scale"><input id="slider" type="range" min="0" max="1000" step="1" aria-label="Tijd"><div id="anchors" aria-hidden="true"></div></div>
+    <button type="button" id="next" class="icon"><svg class="wide" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg><svg class="narrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
   </section>
 
   <footer class="footer"><button type="button" id="open-sources">Bronnen</button><p id="attribution"></p></footer>
