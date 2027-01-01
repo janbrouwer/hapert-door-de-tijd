@@ -5,6 +5,7 @@ import { sharedUniforms, CERTAINTY_COLORS, PERIODS } from './material.js';
 import { el, $ } from '../app/page.js';
 import { smooth, cadastreYear, subsurface, data, geotop, landscape } from '../app/load.js';
 import { s } from '../app/state.js';
+import { showBaseMap } from './base-map.js';
 import { reselectCells } from './extent.js';
 
 const subsurfaceLine = el('p', { className: 'explanation', hidden: true });
@@ -30,6 +31,7 @@ export function setViewMode(i) {
   document.querySelectorAll('#view-modes button').forEach((k, n) => k.setAttribute('aria-pressed', n === i));
   showLegend();
   showShape();
+  showBaseMap(); // in certainty and period the roofs show no photo
 }
 /** The layers from top to bottom, only those that are there in the chosen year. */
 export function showLegend() {

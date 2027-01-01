@@ -1,10 +1,14 @@
 // Opens and closes the panel Weergave, and remembers on a large screen that it was closed.
-import { $ } from './page.js';
+import { $, phone } from './page.js';
+import { setNow } from '../view/now-tab.js';
 
 export const setPanel = (open) => {
   $('panel').hidden = !open;
   $('settings').setAttribute('aria-expanded', open);
-};
+  if (open && phone.matches) {
+    setNow(null);
+  }
+}; // on the phone the panel hides the tab Nu
 // On a large screen the panel is open, unless you closed it there before. That is all we remember
 export const largeScreen = matchMedia('(min-width: 1000px) and (min-height: 600px)');
 export const closedBefore = () => {

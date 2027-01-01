@@ -5,6 +5,7 @@ import { drawMap } from './map.js';
 import { SMOOTH_GLSL, groundUniforms, GROUND_COLOR_GLSL, REMOVED_GLSL } from './subsurface.js';
 import { sharedUniforms, EMPTY, PHOTO, LIGHT } from './material.js';
 import { makeBuildings } from './buildings.js';
+import { cellImages, discard } from './cell-images.js';
 
 const POINTS = 201;
 const TEXTURE_SIZE = 1024;
@@ -144,11 +145,15 @@ export class Cell {
     this.reliefTexture?.dispose();
     this.reliefTexture?.image.close();
     this.photoYear = null;
+    this.forgetOldMap();
     this.height.dispose();
     this.map.dispose();
+    discard(this.photoTexture);
     this.contact?.cleanUp();
     this.material.dispose();
     this.buildings?.geometry.dispose();
     this.buildings?.material.dispose();
   }
 }
+
+Object.assign(Cell.prototype, cellImages);

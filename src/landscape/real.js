@@ -1,5 +1,6 @@
 // Reads the landscape from public/landscape/. The format is in docs/landscape-format.md.
 import { fetchPhoto } from './aerial-photo.js';
+import { fetchOldMap } from './old-map.js';
 import { texts } from '../texts.js';
 
 const base = './landscape/';
@@ -32,6 +33,8 @@ export async function realLandscape() {
     parcels: () => fetchFile('parcels.json', 'json'), // large, so only when the layer is switched on
     trees: () => fetchFile('trees/all.json', 'json'),
     photo: (x, y, size, year, pixels, signal) => fetchPhoto(meta.origin, x, y, size, year, pixels, signal),
+    oldMap: (x, y, size, year, signal, pixels) =>
+      fetchOldMap(meta.origin[0] + x, meta.origin[1] + y, size, year, pixels, signal),
     // Raw gray values, without color conversion, with the southernmost row first
     relief:
       meta.relief &&
