@@ -1,0 +1,26 @@
+title: "Hapertse molen"
+kind: "photo"
+creator: "Gouwenaar"
+publisher: "Wikimedia Commons"
+year: 2011
+url: "https://commons.wikimedia.org/wiki/File:Hapertse_molen.jpg"
+license: "CC0-1.0"
+attribution: "Gouwenaar, Wikimedia Commons, CC0"
+image: "commons-hapertse-molen.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel of de beschrijving van deze foto op Wikimedia Commons wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145615.22, 374978.24]
+  margin: 4.0
+  eyeHeight: 30.11
+  bearing: 359.11
+  pitch: 7.07
+  roll: 2.05
+  size: [1920, 2641]
+  focalLength: 9590.2
+  center: [956.1, 1371.2]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de ramen, de kap en de wieken van de molen op de foto, en met huizen op de achtergrond die er nog staan. De fotograaf stond ver weg en zoomde in. Daarom weten we de richting goed, maar de afstand minder precies."

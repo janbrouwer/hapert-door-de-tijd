@@ -1,0 +1,54 @@
+title: "Sigarenfabriek Gebr. Claassen Aurora, met De Zwaan op de achtergrond"
+kind: "photo"
+creator: "Onbekend"
+yearEstimate:
+  year: 1920
+  earliest: 1912
+  latest: 1935
+  text: "Het bericht in de groep zegt: ergens tussen 1912 en 1935."
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-aurora.jpg"
+note: "De hoge voorbouw staat er nog niet."
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Op de gevel staat de naam Gebr. Claassen, sigarenfabriek Aurora"
+    certainty: certain
+viewpoint:
+  rd: [145195.2, 375849.8]
+  margin: 5.4
+  eyeHeight: 29.18
+  bearing: 248.08
+  pitch: 8.48
+  roll: -1.68
+  size: [1080, 703]
+  focalLength: 1199.0
+  center: [533.0, 348.3]
+  certainty: possible
+  text: "De ramen zijn van boven licht gebogen, in het 3D-model recht."
+  provenance: "We hebben deze plek berekend met de ramen, de dakranden en de hoek van de fabriek uit het 3D-model. Voor dat model hebben we ook deze foto gebruikt. Daarom hebben we de uitkomst gecontroleerd met iets anders: de schuine dakrand van De Zwaan, op de achtergrond. Die past redelijk. We gaan ervan uit dat de camera ongeveer 1,4 tot 1,6 meter boven de grond was en dat die dakrand van De Zwaan sinds de foto niet veranderd is."
+  evidence:
+    subject: [145165, 375839]
+    distances: [10, 60]
+    subjectMargin: 3
+    points:
+      - { name: "bovenraam u=12.85 boven", rd: [145180.47, 375836.81], nap: 32.66, pixel: [114, 285], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=12.85 onder", rd: [145180.47, 375836.81], nap: 30.76, pixel: [114, 394], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=20.73 boven", rd: [145172.83, 375838.74], nap: 32.66, pixel: [437, 353], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=20.73 onder", rd: [145172.83, 375838.74], nap: 30.76, pixel: [437, 437], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=27.03 boven", rd: [145166.72, 375840.29], nap: 32.66, pixel: [601, 387], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=27.03 onder", rd: [145166.72, 375840.29], nap: 30.76, pixel: [601, 456], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=33.33 boven", rd: [145160.61, 375841.84], nap: 32.66, pixel: [718, 413], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=33.33 onder", rd: [145160.61, 375841.84], nap: 30.76, pixel: [718, 471], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=37.6 boven", rd: [145156.48, 375842.88], nap: 32.66, pixel: [778, 426], error: 4, margin: 0.3 }
+      - { name: "bovenraam u=37.6 onder", rd: [145156.48, 375842.88], nap: 30.76, pixel: [778, 489], error: 4, margin: 0.3 }
+      - { name: "benedenraam u=12.85 boven", rd: [145180.47, 375836.81], nap: 29.66, pixel: [108, 487], error: 4, margin: 0.3 }
+      - { name: "benedenraam u=27.1 boven", rd: [145166.65, 375840.31], nap: 29.66, pixel: [601, 516], error: 4, margin: 0.3 }
+      - { name: "benedenraam u=37.6 boven", rd: [145156.48, 375842.88], nap: 29.66, pixel: [778, 526], error: 4, margin: 0.3 }
+    lines:
+      - { name: "westhoek vleugel", from: [145155.12, 375843.23, 28.81], to: [145155.12, 375843.23, 33.31], pixels: [[804, 560], [803, 420]], error: 3, margin: 0.3 }
+      - { name: "goot voorkant", from: [145181.35, 375836.85, 33.61], to: [145155.18, 375843.47, 33.61], pixels: [[100, 217], [780, 392]], error: 4, margin: 0.4 }
+      - { name: "nok vleugel", from: [145180.84, 375831.97, 38.61], to: [145153.99, 375838.77, 38.61], pixels: [[55, 40], [560, 221]], error: 4, margin: 0.4 }
+      - { name: "dakrand west", from: [145153.75, 375838.83, 38.61], to: [145154.94, 375843.53, 33.61], pixels: [[672, 270], [798, 393]], error: 4, margin: 0.4 }
+      - { name: "controle: dakrand oostgevel De Zwaan", from: [145118.78, 375848.25, 36.70], to: [145119.63, 375844.75, 33.80], pixels: [[843, 501], [912, 453]], error: 4, margin: 0.4, check: true }

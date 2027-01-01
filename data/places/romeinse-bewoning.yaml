@@ -1,0 +1,20 @@
+name: "Romeinse bewoning"
+kind: findspot
+icon: house
+locality: Hapert
+location:
+  description: "Een beschermd terrein aan de Castersedijk in Hapert"
+  rd: [144760, 376668]   # middle of the outline in the national monument register, about 75 by 170 metres
+claims:
+  - about: feature
+    when: 150
+    heading: "Bewoning in de Romeinse tijd"
+    short: "Romeinse tijd"
+    text: "Aan de Castersedijk zitten sporen in de grond van mensen die hier in de Romeinse tijd woonden. Het terrein is een rijksmonument en is daarom beschermd. Het jaartal geeft alleen ongeveer de tijd aan."
+    source: rijksmonument-45708
+    certainty: probable
+  - about: feature
+    short: "Romeinse munten"
+    text: "Aan de Castersedijk, bij de Groote Beerze, zou een schat van 2598 Romeinse munten zijn gevonden. Ze zouden uit de 3e, 4e en 5e eeuw komen."
+    source: wiki-hapert-plaats
+    certainty: possible

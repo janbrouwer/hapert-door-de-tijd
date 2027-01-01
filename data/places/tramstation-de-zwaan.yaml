@@ -1,0 +1,49 @@
+name: "Tramstation en café De Zwaan"
+kind: building
+icon: tram
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 83, hoek Lindenstraat"
+bag: "1728100000001687"
+claims:
+  - about: start
+    when: 1892
+    text: "De Zwaan is gebouwd als boerderij."
+    heading: "De Zwaan wordt gebouwd"
+    short: "De Zwaan gebouwd"
+    photo: foto-de-zwaan-tram
+    source: visitdekempen-de-zwaan
+    certainty: probable
+  - about: start
+    when: { earliest: 1900, latest: 1910 }
+    text: "In 1990 is een overzicht van monumenten gemaakt. Volgens dat overzicht is het pand rond 1900 tot 1910 gebouwd."
+    short: "Ander bouwjaar"
+    source: bhic-de-zwaan-1990
+    certainty: possible
+  - about: use
+    when: { earliest: 1897, latest: 1935 }
+    text: "Hier stopte de stoomtram. Er was ook een café en een stalling voor paarden."
+    short: "Tramstation"
+    source: visitdekempen-de-zwaan
+    certainty: probable
+  - about: change
+    when: 1904
+    text: "Het perceel is gesplitst. Er is een schuur bijgebouwd en een deel van de zijvleugel is afgebroken."
+    short: "Perceel gesplitst"
+    source: visitdekempen-de-zwaan
+    certainty: probable
+  - about: status
+    text: "Het gebouw staat er nog. Het is nu een woonhuis en een gemeentelijk monument."
+    short: "Nu een woonhuis"
+    source: visitdekempen-de-zwaan
+    certainty: probable
+  - about: feature
+    text: "Het adres is Oude Provincialeweg 83, op de hoek met de Lindenstraat."
+    short: "Hoek Lindenstraat"
+    source: bhic-de-zwaan-1990
+    certainty: probable
+  - about: feature
+    text: "Op een foto zonder jaartal zie je het tramstation met de rails. De fotograaf keek naar het oosten."
+    short: "Foto met de rails"
+    source: foto-de-zwaan-tram
+    certainty: probable

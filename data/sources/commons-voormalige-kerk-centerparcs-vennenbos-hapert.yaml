@@ -1,0 +1,41 @@
+title: "Voormalige kerk CenterParcs Vennenbos - Hapert"
+kind: "photo"
+creator: "Joris"
+publisher: "Wikimedia Commons"
+year: 2009
+url: "https://commons.wikimedia.org/wiki/File:Voormalige_kerk_CenterParcs_Vennenbos_-_Hapert.JPG"
+license: "CC-BY-SA-3.0"
+attribution: "Joris, Wikimedia Commons, CC BY-SA 3.0"
+image: "commons-voormalige-kerk-centerparcs-vennenbos-hapert.jpg"
+shows:
+  - what: "1728100000001398"
+    text: "Het zeshoekige puntdak en de hoeken van de muren komen overeen met de foto"
+    certainty: probable
+viewpoint:
+  rd: [145534.8, 372384.9]
+  margin: 2.5
+  eyeHeight: 34.24
+  bearing: 119.20
+  pitch: 4.83
+  roll: -0.61
+  size: [1280, 857]
+  focalLength: 975.3
+  center: [642.8, 428.8]
+  certainty: possible
+  text: "In het 3D-model ontbreken de smalle ramen en de groene rand onder het dak."
+  provenance: "We hebben deze plek berekend met het puntdak en de hoeken van het gebouw, dat er nog staat. Daarbij gebruikten we ook hoe ver de fotograaf had ingezoomd. Dat heeft de camera bij de foto opgeslagen. De lage muur links hebben we niet meegerekend, maar gebruikt als controle. Ook die past op de foto, maar dat zegt minder, omdat die muur bij hetzelfde gebouw hoort. Er is geen ander gebouw goed genoeg te zien om de plek te controleren. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145551, 372373]
+    distances: [20]
+    focalLength: [976, 29]
+    points:
+      - { name: "top van het dak", rd: [145555.0, 372371.2], nap: 40.1, pixel: [730, 286], error: 3, margin: 0.3 }
+      - { name: "dakrand op de hoek", rd: [145547.75, 372375.5], nap: 35.65, pixel: [757, 423], error: 5, margin: 0.3 }
+      - { name: "hoek lage muur links", rd: [145558.48, 372381.14], nap: 34.95, pixel: [277.5, 474], error: 3, margin: 0.3, check: true }
+    lines:
+      - { name: "schuine dakrand rechts", from: [145555.0, 372371.2, 39.9], to: [145550.56, 372368.64, 35.62], pixels: [[750, 300], [897, 430]], error: 3, margin: 0.3 }
+      - { name: "schuine dakrand links", from: [145555.0, 372371.2, 39.9], to: [145554.95, 372376.32, 35.75], pixels: [[709.5, 300], [640, 357]], error: 3, margin: 0.3 }
+      - { name: "hoekpijler links", from: [145547.89, 372375.73, 32.4], to: [145547.89, 372375.73, 35.6], pixels: [[740, 430], [739, 590]], error: 3, margin: 0.2 }
+      - { name: "hoekpijler rechts", from: [145547.61, 372375.30, 32.4], to: [145547.61, 372375.30, 35.6], pixels: [[775, 440], [775, 590]], error: 3, margin: 0.2 }
+      - { name: "muur bij de linkerpijler", from: [145554.93, 372379.50, 32.4], to: [145554.93, 372379.50, 35.7], pixels: [[395, 440], [394, 570]], error: 3, margin: 0.3 }
+      - { name: "dakrand links", from: [145547.89, 372375.73, 35.65], to: [145554.93, 372379.45, 35.78], pixels: [[430, 432], [700, 425]], error: 3, margin: 0.3 }

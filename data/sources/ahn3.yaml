@@ -1,0 +1,8 @@
+# Heights and years of demolished buildings (pipeline/demolished.py)
+title: "Actueel Hoogtebestand Nederland 3 (AHN3)"
+kind: "dataset"
+creator: "Rijkswaterstaat, waterschappen en provincies"
+url: "https://www.ahn.nl/dataroom"
+license: "CC-BY-4.0"
+attribution: "AHN3"
+note: "Hier gevlogen in 2016 en 2017. Het Nationaal Georegister noemt \"Geen beperkingen\". We houden de strengste licentie aan, zoals bij AHN5. Opgehaald via de dataroom van AHN op Ellipsis Drive."

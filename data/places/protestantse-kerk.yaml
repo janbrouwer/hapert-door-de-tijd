@@ -1,0 +1,149 @@
+name: "Protestantse kerk"
+kind: building
+icon: church
+locality: Hapert
+location:
+  description: "Aan de noordkant van de Oude Provincialeweg, tegenover de middeleeuwse kerk"
+  rd: [145277, 375843]   # parcel C 629 on the cadastral map of about 1832, now Hoogeloon F 1338. See docs/models.md
+  margin: 6
+shape:
+  model: church
+  ownColor: true    # the survey names the material of every part: red brick, blue slate, cement, lead and painted oak
+  # All sizes in metres: u right of the middle (seen from the front), y from the front facade towards the back, z upwards
+  # assumptions and margins: docs/models.md
+  facing: 197          # compass bearing the front faces, towards the road: south, a little to the west
+  parts:
+    walls:
+      text: "Kleine kerk van rode baksteen met pilasters: stukken muur die iets naar voren komen, op de hoeken en halverwege de zijkanten. De achterkant was niet recht: links en rechts van de achtermuur liep een schuine muur."
+      source: [rce-bt-007945, rce-bt-007721]
+      certainty: certain
+      length: 11.0
+      shoulder: 8.8               # the slanted sides start here
+      back: 4.9                 # width of the back wall
+      height: 4.95
+      pilasterPosition: 4.5                   # middle of the middle pilaster on the side wall, from the front
+      pilasterSize: [0.65, 0.45, 0.25]    # width of the front and middle pilaster, length of each side of a back corner, projection
+    roof:
+      text: "Het dak van blauwe leien loopt naar alle kanten af en is onderaan minder steil."
+      source: rce-bt-007945
+      certainty: certain
+      foot: [4.15, -0.17, 8.9, 2.6, 11.45]      # half width, front, shoulder, half width at the back, back
+      shoulder: [3.0, 0.95, 8.75, 1.9, 10.56]  # the same five sizes at the bend
+      eaves: 4.95
+      bend: 5.65                              # height of the bend
+      ridge: 8.6
+      along: [3.97, 8.8]                       # start and end of the ridge
+    sideWindows:
+      text: "Aan elke zijkant twee ramen met een ronde boog, en een smal raam in elk van de twee schuine muren aan de achterkant. De ramen waren van geschilderd eikenhout. In welke kleur weten we niet."
+      source: rce-bt-007945
+      certainty: certain
+      openings:                  # [middle from the front, width, bottom, top]
+        - [2.48, 1.35, 1.95, 4.1]
+        - [6.52, 1.35, 1.95, 4.1]
+      panel: [1.1, 1.95, 4.1]       # window in the middle of a slanted side: width, bottom, top
+      arch: [0.24, 0.04, 0.06]    # width of the brick arch, width of the dark reveal, height of the sill
+    front:
+      text: "Twee ramen, met daartussen een stuk muur met een laag cement. Daarin zat een rechthoekige deur van planken, met een dichtgepleisterde boog erboven. Boven die boog zaten een schild en een vaas, met helemaal bovenaan een driehoek. De deur was van geschilderd eikenhout. In welke kleur weten we niet."
+      source: [rce-bt-007945, commons-hervormde-kerk-hapert]
+      certainty: certain
+      openings:                  # [middle from the middle, width, bottom, top]
+        - [-2.25, 1.2, 2.5, 4.13]
+        - [2.25, 1.2, 2.5, 4.13]
+      cement: [2.54, 4.55, 4.78, 2.94]  # width of the field, top of the field, top of the band, width of the band
+      pilasters: 0.99                 # inner edge, from the middle
+      mainCornice: [3.0, 4.78]         # width and bottom, the top is the gutter
+      pediment: [3.0, 4.95, 5.7]           # triangle: width, bottom, point
+      pedimentInsets: [0.07, 0.13]           # dark triangle and the cement face inside it: distance to the sides
+      surround: [1.88, 2.75, 3.54]  # around the door: width, start and top of the arch
+      tympanum: [1.7, 2.77, 3.45]     # plaster in the arch: width, bottom, top
+      beam: [1.82, 2.6, 2.75]         # width, bottom, top
+      door: [1.5, 0.13, 2.6, 0.1]     # width, bottom, top, height of the shadow under the beam
+      threshold: [1.6, 0.13]            # width, height
+      shield: [0.28, 3.42, 3.75]      # width, bottom, top
+      vase: [[0.1, 3.75], [0.06, 3.92], [0.3, 4.0], [0.3, 4.06], [0.17, 4.1], [0.14, 4.2], [0.04, 4.26], [0, 4.38]]  # [width, height]
+    spire:
+      text: "Een houten torentje met acht kanten. De luidklok hing in een open verdieping, met daarboven een dakje van lood in de vorm van een klok."
+      source: [rce-bt-007945, commons-hervormde-kerk-hapert]
+      certainty: certain
+      position: 4.4                               # from the front
+      sides: 8
+      foot: [0.65, 7.6, 8.6]                  # half width, bottom (inside the roof), top
+      edge: [0.69, 8.6, 8.7]                  # half width, bottom, top (the floor)
+      uprights: [0.62, 0.13, 8.7, 9.5]         # half width to the outside, thickness, bottom, top
+      beam: [0.5, 0.12, 9.13, 9.25]           # half length, thickness, bottom, top
+      bell: [[0.08, 9.13], [0.11, 9.0], [0.19, 8.9]]  # [half width, height]
+      cornice: [[0.66, 9.5], [0.83, 9.68], [0.83, 9.72]]
+      helm: [[0.78, 9.72], [0.65, 9.85], [0.56, 10.0], [0.49, 10.25], [0.45, 10.5], [0.35, 10.75], [0.22, 10.9], [0.05, 11.0], [0.04, 11.2], [0.015, 11.32]]  # [half width, height]
+    dormer:
+      text: "Achter op het dak zat een dakhuisje met een luik."
+      source: rce-bt-007945
+      certainty: certain
+      size: [0.62, 6.5, 7.25, 7.55, 10.12]    # width, bottom and top of the hatch, where the little roof meets the roof, distance from the front
+  dimensions:
+    width:
+      number: 7.6
+      unit: m
+      text: "De breedte van de muren zonder de pilasters (stukken muur die iets naar voren komen). Die is gemeten op een tekening uit 1941 en kan er ongeveer 30 centimeter naast zitten. Hoe groot de tekening is ten opzichte van de echte kerk, weten we van de schaalbalk (het lijntje dat een afstand aangeeft) op een andere plattegrond van de kerk."
+      source: [rce-bt-007945, rce-bt-007721]
+      certainty: certain
+claims:
+  - about: start
+    when: 1826-06-07
+    text: "De eerste steen werd gelegd. Dat stond op een steen boven de deur. Het was een Nederlands Hervormde kerk."
+    short: "Eerste steen"
+    source: [hesperdum-haperts-kerkje, monumentenlijst-1931]
+    certainty: probable
+  - about: start
+    when: 1821
+    text: "Volgens een oude beschrijving van Hapert bouwden de protestanten hun kerk al in 1821."
+    short: "Of in 1821"
+    source: panken-hapert
+    certainty: possible
+  - about: use
+    when: 1828
+    text: "In juni 1828 werd de Hervormde kerk ingewijd."
+    short: "Kerk ingewijd"
+    source: wiki-hervormde-kerk-hapert
+    certainty: probable
+  - about: use
+    when: 1914
+    text: "De laatste kerkdienst was voor de soldaten die vanwege de Eerste Wereldoorlog in Hapert waren."
+    heading: "Laatste dienst in de Protestantse kerk"
+    short: "Laatste dienst"
+    source: [wiki-hervormde-kerk-hapert, hesperdum-haperts-kerkje]
+    certainty: probable
+  - about: status
+    when: 1931
+    text: "De kerk kwam op de voorlopige landelijke monumentenlijst. Ze werd toen niet meer gebruikt. In 1940 wilde het kerkbestuur haar laten slopen, maar de gemeente stemde niet in. Later mocht het niet omdat ze op de lijst stond."
+    short: "Op monumentenlijst"
+    source: [monumentenlijst-1931, hesperdum-haperts-kerkje]
+    certainty: probable
+  - about: end
+    when: 1954
+    text: "In februari 1954 werd toestemming gevraagd en gegeven om de kerk te slopen. Daarna is ze afgebroken. De kerk en de grond brachten dat jaar 1500 gulden op."
+    heading: "De Protestantse kerk verdwijnt"
+    short: "Kerk gesloopt"
+    photo: commons-hervormde-kerk-hapert
+    source: [hesperdum-haperts-kerkje, wiki-hervormde-kerk-hapert]
+    certainty: probable
+  - about: end
+    when: 1950
+    text: "Reliwiki, een website over kerkgebouwen, noemt 1950. Er staat niet bij waar dat jaar vandaan komt."
+    short: "Of in 1950"
+    source: reliwiki-hervormde-kerk-hapert
+    certainty: possible
+  - about: shape
+    text: "Een kleine bakstenen kerk met een torentje op het dak. De achterkant had drie zijden."
+    short: "Bakstenen kerkje"
+    source: [monumentenlijst-1931, rce-bt-007945]
+    certainty: certain
+  - about: feature
+    text: "Op de kadasterkaart van rond 1832 staat de kerk vlak aan de weg, op perceel C 629. Dat is ongeveer het perceel waar nu Oude Provincialeweg 80 staat. Die plek past ook bij een foto van rond 1945. Daarop staan de kerk en twee huizen. Die twee huizen zijn er nu nog."
+    short: "Waar de kerk stond"
+    source: [minuutplan-hapert-c03, brk-percelen, bag, commons-kerkeneind-hapert]
+    certainty: probable
+  - about: feature
+    text: "De muren waren van rode Brabantse baksteen en het dak was van blauwe leien. Het houten torentje had een dakje van lood. Het middenstuk van de voorkant was van cement."
+    short: "Baksteen en leien"
+    source: rce-bt-007945
+    certainty: certain

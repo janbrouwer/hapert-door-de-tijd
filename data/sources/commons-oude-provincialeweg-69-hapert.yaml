@@ -1,0 +1,40 @@
+title: "Oude Provincialeweg 69, Hapert"
+kind: "photo"
+year: "2021-03-26"
+creator: "Rosemoon"
+publisher: "Wikimedia Commons"
+url: "https://commons.wikimedia.org/wiki/File:Oude_Provincialeweg_69,_Hapert.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Rosemoon, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-oude-provincialeweg-69-hapert.jpg"
+shows:
+  - location: { description: "Oude Provincialeweg 69, Hapert" }
+    text: "Dit adres staat in de naam van de foto op Wikimedia Commons"
+    certainty: probable
+  - what: "1728100000005496"
+    text: "De hoeken en de nok van dit huis komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145280.9, 375799.4]
+  margin: 7.5
+  eyeHeight: 29.74
+  bearing: 195.79
+  pitch: 5.94
+  roll: -0.56
+  size: [1280, 1920]
+  focalLength: 3676.0
+  center: [640.4, 959.8]
+  certainty: possible
+  text: "In het 3D-model ontbreken de schoorstenen."
+  provenance: "We hebben deze plek berekend met het dak van het huis. Daarbij gebruikten we ook hoe ver de fotograaf had ingezoomd. Dat heeft de camera bij de foto opgeslagen. Er is geen ander gebouw goed genoeg te zien om de plek te controleren. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145268.9, 375757]
+    distances: [15, 50]
+    focalLength: [3677, 110]
+    points:
+      - { name: "nok, kant van de weg", rd: [145266.86, 375760.97], nap: 39.22, pixel: [921, 513], error: 4, margin: 0.3 }
+      - { name: "nok, andere kant", rd: [145268.82, 375753.26], nap: 39.21, pixel: [570, 621], error: 4, margin: 0.3 }
+      - { name: "onderste hoek van het dak naast de kopgevel", rd: [145268.87, 375761.5], nap: 35.85, pixel: [764, 763], error: 5, margin: 0.35 }
+      - { name: "rand van het platte dak bij de muur", rd: [145270.75, 375761.99], nap: 35.88, pixel: [576, 772], error: 6, margin: 0.4 }
+      - { name: "rand van het platte dak, hoek", rd: [145271.69, 375756.4], nap: 35.87, pixel: [400, 814], error: 5, margin: 0.4 }
+      - { name: "schuur ernaast 6493, dakhoek", rd: [145279.42, 375777.77], nap: 31.47, pixel: [62, 1100], error: 8, margin: 0.4, check: true }

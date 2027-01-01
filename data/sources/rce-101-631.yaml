@@ -1,0 +1,25 @@
+title: "Ronde stenen grondzeiler schuin van opzij gefotografeerd, 101.631"
+kind: "photo"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 1965
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/280e2d63-fc85-3ec5-e31a-6f66418edfc5/media/8376cebb-6c54-4362-b75f-912dfc6f9271"
+license: "CC-BY-SA-3.0"
+attribution: "Rijksdienst voor het Cultureel Erfgoed, 101.631"
+image: "rce-101-631.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In het archief staat bij deze foto: Molenstraat 34"
+    certainty: probable
+viewpoint:
+  rd: [145621.2, 375114.8]
+  margin: 2.8
+  eyeHeight: 30.67
+  bearing: 196.77
+  pitch: 15.46
+  roll: -1.59
+  size: [1280, 1257]
+  focalLength: 1726.4
+  center: [645.7, 655.2]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de muur, de ramen, de kap en de wieken van de molen op de foto. Er staan geen huizen op de foto die we zeker herkennen. De richting leiden we af uit de ramen en de gaatjes onder de kap, die ook op andere foto's te zien zijn."

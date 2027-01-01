@@ -1,0 +1,7 @@
+title: "Basisregistratie Adressen en Gebouwen (BAG)"
+kind: "dataset"
+creator: "Kadaster en gemeenten"
+url: "https://api.pdok.nl/kadaster/bag/ogc/v2/"
+license: "CC0-1.0"
+attribution: "BAG, Kadaster"
+note: "Bestaat sinds ongeveer 2010. Eerder gesloopte panden ontbreken. Bouwjaren van oude boerderijen zijn vaak geschat. De grens van de woonplaats Hapert, met ongeveer 50 m eromheen, is de buitengrens van de kaart. De datum bij een gesloopt pand is de datum van het document in het register, niet de dag van de sloop."

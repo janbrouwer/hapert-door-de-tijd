@@ -1,0 +1,230 @@
+name: "Stoomtram Eindhoven-Reusel"
+kind: line
+icon: tram
+locality: Hapert
+related: [tramstation-de-zwaan, tramstation-de-kuil]
+location:
+  description: "Langs de provinciale weg. Op een oude foto zie je dat de rails bij De Zwaan aan de zuidkant lagen. In de rest van Hapert lagen ze waarschijnlijk ook aan die kant."
+  rd: [145112.8, 375866.5]
+  margin: 4
+claims:
+  - about: start
+    when: 1897-06-30
+    text: "De stoomtram maakte zijn eerste rit."
+    heading: "De eerste tram rijdt"
+    short: "Eerste tram"
+    photo: foto-de-zwaan-tram
+    source: wandelpaden-hapert
+    certainty: probable
+  - about: start
+    when: 1897-07-07
+    text: "De tramlijn werd geopend."
+    short: "Tramlijn geopend"
+    source: wiki-tramlijn
+    certainty: probable
+  - about: change
+    when: 1935-05-15
+    text: "De tram stopte met het vervoer van reizigers."
+    heading: "De laatste reizigers in de tram"
+    short: "Laatste reizigers"
+    source: wiki-tramlijn
+    certainty: probable
+  - about: end
+    when: 1937-01-10
+    text: "De tram stopte ook met het vervoer van goederen. Daarna zijn de rails opgebroken."
+    short: "Einde van de tram"
+    source: wiki-tramlijn
+    certainty: probable
+  - about: feature
+    text: "De rails lagen 1067 millimeter uit elkaar. Dat heet kaapspoor. Met die maat kun je op foto's schatten hoe groot andere dingen zijn."
+    source: wiki-tramlijn
+    certainty: probable
+  - about: feature
+    when: 1929
+    text: "In 1929 was dit de nieuwste topografische kaart. Daarop staat het woord stoomtram langs de provinciale weg, ten oosten van De Kuil."
+    short: "Tram op de kaart"
+    source: topotijdreis
+    certainty: certain
+  - about: feature
+    text: "Bij De Zwaan lagen de rails tussen de weg en het café, dus aan de zuidkant van de weg."
+    source: foto-de-zwaan-tram
+    certainty: certain
+  - about: feature
+    text: "De locomotieven 1 tot en met 12 kwamen in 1896 en 1898 van Machinefabriek Breda en waren heel donkergroen."
+    source: schijndel-tramstation
+    certainty: probable
+  - about: feature
+    text: "Een gewone tram had een locomotief, twee rijtuigen en een goederenwagen."
+    source: luciatoren-stoomtram
+    certainty: possible
+  - about: feature
+    text: "Volgens de archieflijst van spoorwegvereniging NVBS zijn er fabriekstekeningen van de locomotieven 1 tot en met 18. Die tekeningen staan in de lijst onder de nummers 2.86.101 tot en met 2.86.103. De tekeningen zelf staan niet online."
+    source: nvbs-materieeltekeningen
+    certainty: probable
+  - about: feature
+    when: 1916
+    text: "De tram liep uit de rails en raakte een boom. Er bestaat een ansichtkaart van."
+    heading: "De tram loopt uit de rails"
+    short: "Tram ontspoort"
+    photo: breda-bba07037
+    source: hapert-in-oude-ansichten
+    certainty: probable
+    location:
+      description: "Op de weg tussen Hapert en Bladel, in de eerste bocht. We denken dat het de eerste bocht is als je uit Bladel komt, ongeveer een kilometer van De Zwaan. Die plek past het best bij de foto, maar zeker weten we het niet."
+  - about: feature
+    when: 1921
+    text: "In april reed de tram van ongeveer 11 uur tussen Bladel en Hapert tegen een eik en liep uit de rails. Enkele mensen hadden kneuzingen. Een van hen moest worden verbonden."
+    heading: "De tram rijdt tegen een eik"
+    short: "Tram tegen eik"
+    source: [krant-arkesteyn-1921-04-27, krant-eindhovensch-dagblad-1921-04-28]
+    certainty: probable
+    location:
+      description: "Tussen Hapert en Bladel, precieze plek onbekend"
+  - about: feature
+    when: 1922
+    text: "Conducteur Van Honk van tramwegmaatschappij De Meijerij verongelukte in Hapert."
+    short: "Ongeluk conducteur"
+    source: foto-conducteur-1922
+    certainty: probable
+    location:
+      description: "Bij tramstation Hapert-Kuil, op of bij de wissel"
+      rd: [146105, 375697]
+      margin: 150
+  - about: feature
+    when: 1922-09-28
+    text: "Op donderdagmiddag moest de conducteur van de goederentram een wagen op de wissel brengen. Hij stond op een hoop zand die ging schuiven, kwam onder de wagens en overleed kort daarna."
+    source: [krant-arkesteyn-1922-09-29, krant-weyerhorst-1922-09-30]
+    certainty: probable
+    heading: "Conducteur van de tram verongelukt"
+    short: "Tramongeluk"
+    location:
+      description: "Bij tramstation Hapert-Kuil, op of bij de wissel"
+      rd: [146105, 375697]
+      margin: 150
+  - about: construction
+    when: { earliest: 1896, latest: 1897 }
+    short: "1896 tot 1897"
+    text: "In 1896 begon de aanleg van de tramlijn, die ook naar Veghel liep. Daar ging het werk op 26 oktober van dat jaar van start. Het stuk tussen Reusel en Eindhoven was het eerst klaar. In mei 1897 waren de eerste proefritten."
+    source: luciatoren-stoomtram
+    certainty: probable
+shape:
+  model: tram
+  ownColor: true
+  explanation: "De tram reed langs de provinciale weg, maar waar de rails precies lagen, weten we niet. Bij De Zwaan kan onze tekening er 4 meter naast zitten, verderop in het dorp 6 meter en buiten het dorp 10 meter. Op de oude foto van De Zwaan zie je de rails, maar geen tram. Waar de tram hier staat en hoeveel wagens hij heeft, hebben we dus zelf gekozen, als voorbeeld. Wanneer de rails zijn weggehaald, weten we niet."
+  # Sizes in metres. `length`: over the buffers. `wheelbase`: between the axles, for a carriage between the two bogies. `wheelDiameter`: diameter of a wheel
+  sizes:
+    locomotive: { width: 2.1 }
+    carriage: { wheelbase: 8.9, wheelDiameter: 0.64 }
+    closed: { length: 6.2, width: 2.1, height: 2.95, wheelbase: 3.2, wheelDiameter: 0.72 }
+    open: { length: 6.2, width: 2.1, height: 1.75, wheelbase: 3.2, wheelDiameter: 0.72 }
+  # `center`: a point near the track, the middle of the tram. The vehicles are in order from the west
+  trams:
+    - name: Stoomtram
+      years: { from: 1897, to: 1935 }
+      center: [145112.8, 375866.5]
+      vehicles: [locomotive, carriage, carriage, closed]
+    - name: Goederentram
+      years: { from: 1936, to: 1936 }
+      center: [145112.8, 375866.5]
+      vehicles: [locomotive, closed, open, open]
+  # Both trams share these parts
+  parts:
+    locomotive:
+      text: "De vorm van deze locomotief komt van een foto van een ontspoorde tram. Daarop zie je één zijkant en één kopkant. De andere kanten hebben we hetzelfde getekend. Volgens een bron was de locomotief heel donkergroen, maar de precieze tint is geschat. Ook de breedte is geschat. De hoogte komt van een kleinere locomotief van dezelfde ontwerper, dus de echte kan hoger zijn geweest. Uit die hoogte volgt de lengte: op de foto is de kast 1,74 keer zo lang als hoog."
+      source: [breda-bba07037, wiki-nzasm-10-tonner, schijndel-tramstation]
+      certainty: probable
+      # Measured on the photo of the derailed tram, after we had computed where the camera stood
+      openings:
+        side: [[0.35, 0.85, 1.78, 2.69, 0.21], [1.97, -0.36, 1.74, 2.67, 0.45]]
+        front: [[0.1, 0.55, 1.83, 2.7, 0.22], [0.78, -0.78, 2.19, 2.77, 0.1], [-0.55, -0.1, 1.83, 2.7, 0.22]]
+    boiler:
+      text: "Elke stoomlocomotief had een ketel, maar op de foto is niet te zien hoe deze eruitzag."
+      source: [wiki-nzasm-10-tonner]
+      certainty: possible
+    inventedLocomotiveDetails:
+      text: "De lampen en handgrepen van de locomotief hebben we zelf bedacht. Dat geldt ook voor drie delen van de ketel: de koepel waarin de stoom zich verzamelt, de metalen banden eromheen en de vuurkist, waar het vuur brandt."
+      source: [breda-bba07037]
+      certainty: reconstruction
+    carriage:
+      text: "De vorm en maten van de rijtuigen komen van een rijtuig uit 1898 van een andere trammaatschappij. Daar lagen de rails even ver uit elkaar als hier. We nemen aan dat er rondom ramen zaten, maar hoeveel weten we niet. De kleur is niet bekend."
+      source: [stoomtram-rijtuig-ab334, luciatoren-stoomtram]
+      certainty: possible
+    inventedCarriageDetails:
+      text: "Het aantal ramen, de deuren, de panelen en de treden van de rijtuigen hebben we zelf bedacht."
+      source: [stoomtram-rijtuig-ab334]
+      certainty: reconstruction
+    wagon:
+      text: "De vorm en maten van de goederenwagens zijn geschat, want we kennen geen tekening of foto van deze wagens. De kleur is niet bekend."
+      source: [luciatoren-stoomtram, wiki-tramlijn]
+      certainty: possible
+    inventedWagonDetails:
+      text: "De planken, deuren en ijzeren banden van de goederenwagens hebben we zelf bedacht."
+      source: [luciatoren-stoomtram, wiki-tramlijn]
+      certainty: reconstruction
+  dimensions:
+    track.gauge:
+      number: 1.067
+      unit: m
+      text: "De afstand tussen de rails. Die maat heet kaapspoor."
+      source: wiki-tramlijn
+      certainty: probable
+    sizes.locomotive.length:
+      number: 5.3
+      unit: m
+      text: "De lengte van de locomotief, met de buffers (de stootblokken voor en achter) erbij. Op de foto is de kast, de opbouw van de locomotief, 1,74 keer zo lang als hoog. De hoogte hebben we overgenomen van een kleinere locomotief van dezelfde ontwerper, en daarmee hebben we de lengte berekend."
+      source: [breda-bba07037, wiki-nzasm-10-tonner]
+      certainty: possible
+    sizes.locomotive.height:
+      number: 3.2
+      unit: m
+      text: "De hoogte van de locomotief tot het dak, zonder de schoorsteen. Die is overgenomen van een kleinere locomotief van dezelfde ontwerper. De echte locomotief kan dus hoger zijn geweest."
+      source: wiki-nzasm-10-tonner
+      certainty: possible
+    sizes.locomotive.wheelbase:
+      number: 1.5
+      unit: m
+      text: "De afstand tussen de assen van de locomotief. Die is overgenomen van een kleinere locomotief van dezelfde ontwerper. Bij de echte locomotief kan de afstand dus groter zijn geweest."
+      source: wiki-nzasm-10-tonner
+      certainty: possible
+    sizes.locomotive.wheelDiameter:
+      number: 0.756
+      unit: m
+      text: "De doorsnee van een wiel van de locomotief. Die is overgenomen van een kleinere locomotief van dezelfde ontwerper. Bij de echte locomotief kunnen de wielen dus groter zijn geweest."
+      source: wiki-nzasm-10-tonner
+      certainty: possible
+    sizes.carriage.length:
+      number: 13.8
+      unit: m
+      text: "De lengte van een rijtuig, met de buffers erbij. Die is overgenomen van een rijtuig uit 1898 van een andere trammaatschappij. Daar lagen de rails even ver uit elkaar als hier."
+      source: stoomtram-rijtuig-ab334
+      certainty: possible
+    sizes.carriage.width:
+      number: 2.1
+      unit: m
+      text: "De breedte van een rijtuig. Die is overgenomen van een rijtuig uit 1898 van een andere trammaatschappij. Daar lagen de rails even ver uit elkaar als hier."
+      source: stoomtram-rijtuig-ab334
+      certainty: possible
+    sizes.carriage.height:
+      number: 2.99
+      unit: m
+      text: "De hoogte van een rijtuig. Die is overgenomen van een rijtuig uit 1898 van een andere trammaatschappij. Daar lagen de rails even ver uit elkaar als hier."
+      source: stoomtram-rijtuig-ab334
+      certainty: possible
+  # The middle of the track in RD, from west to east. `margin`: how many metres it can be off
+  track:
+    sections:
+      - name: "Provincialeweg bij de Beerze"
+        margin: 10
+        points: [[144786.3, 375791.8], [144846.9, 375813.2], [144873.4, 375821.9], [144898.2, 375829.1], [144946.6, 375841.7]]
+      - name: "Bocht en tramstation De Zwaan"
+        margin: 4
+        points: [[144946.6, 375841.7], [144966.0, 375847.0], [144983.3, 375852.2], [145013.7, 375862.1], [145025.1, 375865.4], [145034.6, 375867.7], [145042.3, 375869.3], [145050.1, 375870.5], [145057.8, 375871.5], [145065.6, 375872.1], [145073.4, 375871.7], [145081.1, 375871.0], [145086.8, 375870.2], [145092.6, 375869.3], [145100.3, 375868.0], [145107.9, 375866.5], [145117.5, 375864.3], [145127.0, 375862.0], [145140.0, 375858.4], [145179.0, 375846.4], [145267.3, 375820.3]]
+      - name: "Oude Provincialeweg"
+        margin: 6
+        points: [[145267.3, 375820.3], [145301.9, 375810.4], [145313.6, 375807.3], [145325.3, 375804.6], [145335.2, 375802.6], [145345.1, 375800.9], [145357.0, 375799.3], [145371.0, 375797.7], [145405.0, 375794.8], [145439.1, 375793.1], [145501.1, 375791.4], [145519.0, 375790.7], [145538.8, 375789.2], [145560.5, 375786.5], [145645.5, 375773.8], [145768.1, 375755.0], [145825.4, 375746.0], [145882.5, 375736.2], [146022.3, 375711.2], [146061.8, 375704.6]]
+      - name: "De Kuil en Provincialeweg"
+        margin: 6
+        points: [[146061.8, 375704.6], [146095.4, 375699.3], [146131.2, 375694.4], [146149.1, 375692.5], [146198.8, 375687.7], [146214.6, 375685.8], [146234.4, 375683.0], [146285.8, 375675.4], [146526.9, 375638.1], [146655.5, 375618.6], [146703.0, 375611.6], [146758.2, 375602.5], [146807.7, 375595.3], [146878.8, 375584.2], [147074.6, 375554.4]]
+      - name: "Provincialeweg naar Duizel"
+        margin: 10
+        points: [[147074.6, 375554.4], [147179.5, 375538.8], [147242.9, 375529.8], [147300.5, 375522.3], [147354.1, 375515.7], [147407.0, 375509.9]]

@@ -1,0 +1,46 @@
+title: "Fotokaart Groeten uit Hapert, met rechts sigarenfabriek Claassen"
+kind: "photo"
+creator: "Onbekend"
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-groeten-uit-hapert.jpg"
+note: "De hoge voorbouw staat er al, de lange vleugel heeft nog een schuin dak. Het jaar is onbekend."
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Rechts staat de fabriek, met de hoge voorbouw en de lange vleugel"
+    certainty: probable
+viewpoint:
+  rd: [145129.7, 375862.0]
+  margin: 18.8
+  eyeHeight: 29.21
+  bearing: 105.67
+  pitch: -0.13
+  roll: 0.34
+  size: [1092, 684]
+  focalLength: 1622.0
+  center: [545.5, 342.3]
+  certainty: possible
+  text: "De fotograaf keek over de weg naar het oosten, met de fabriek rechts. De bomen, de palen en de huizen langs de weg staan niet in het 3D-model."
+  provenance: "We hebben deze plek berekend met de voorgevel, de daken en de ramen van de fabriek uit het 3D-model. Andere gebouwen op de foto konden we niet met zekerheid herkennen. Daarom konden we de uitkomst niet controleren. Vooral hoe ver de fotograaf van de fabriek stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145165, 375835]
+    distances: [15, 90]
+    subjectMargin: 3
+    points:
+      - { name: "middelste top voorgevel", rd: [145187.77, 375837.95], nap: 38.21, pixel: [737, 105], error: 4, margin: 0.4 }
+      - { name: "bovenkant pilaster links voorgevel", rd: [145193.30, 375836.56], nap: 36.91, pixel: [721, 154], error: 4, margin: 0.5 }
+      - { name: "bovenkant pilaster rechts voorgevel", rd: [145182.25, 375839.35], nap: 36.91, pixel: [765, 119], error: 4, margin: 0.5 }
+      - { name: "bovenraam u=14.425 boog", rd: [145178.94, 375837.20], nap: 32.66, pixel: [862.5, 232.5], error: 4, margin: 0.4 }
+      - { name: "bovenraam u=19.15 boog", rd: [145174.36, 375838.36], nap: 32.66, pixel: [896.5, 222], error: 4, margin: 0.4 }
+      - { name: "bovenraam u=23.875 boog", rd: [145169.78, 375839.52], nap: 32.66, pixel: [938, 208], error: 4, margin: 0.4 }
+      - { name: "bovenraam u=27.025 boog", rd: [145166.73, 375840.29], nap: 32.66, pixel: [970.6, 197], error: 4, margin: 0.4 }
+      - { name: "bovenraam u=30.175 boog", rd: [145163.67, 375841.06], nap: 32.66, pixel: [1007, 185.6], error: 4, margin: 0.4 }
+      - { name: "bovenraam u=33.325 boog", rd: [145160.62, 375841.83], nap: 32.66, pixel: [1050, 172], error: 4, margin: 0.4 }
+    lines:
+      - { name: "hoek voorgevel links", from: [145193.64, 375836.47, 30.81], to: [145193.64, 375836.47, 36.31], pixels: [[718, 300], [716, 165]], error: 3, margin: 0.3 }
+      - { name: "nok voorbouw", from: [145187.65, 375837.47, 38.01], to: [145186.06, 375831.17, 38.01], pixels: [[765, 106], [900, 104]], error: 4, margin: 0.4 }
+      - { name: "goot voorbouw westkant", from: [145181.91, 375839.44, 34.21], to: [145181.20, 375836.63, 34.21], pixels: [[780, 199], [848, 199]], error: 4, margin: 0.4 }
+      - { name: "goot vleugel", from: [145180.87, 375836.97, 33.61], to: [145156.15, 375843.22, 33.61], pixels: [[858, 205], [1058, 136]], error: 4, margin: 0.4 }
+      - { name: "bovenrand lichtstrook", from: [145179.64, 375836.17, 34.51], to: [145156.17, 375842.10, 34.51], pixels: [[878, 180], [1058, 106]], error: 4, margin: 0.4 }
+      - { name: "nok vleugel", from: [145178.23, 375832.63, 38.61], to: [145153.99, 375838.77, 38.61], pixels: [[924, 103], [1036, 38]], error: 4, margin: 0.4 }

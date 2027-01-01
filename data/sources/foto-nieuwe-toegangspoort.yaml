@@ -1,0 +1,23 @@
+title: "De nieuwe toegangspoort aan de Kasteellaan"
+kind: "photo"
+creator: "Onbekend"
+year: 2026
+url: "https://www.facebook.com/groups/1247145362005654/"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: ["poort-nieuw.jpg"]
+note: "Het adres is dat van de groep, niet van het bericht zelf. Het jaar is afgeleid: de vergunning is in juli 2026 aangevraagd en de foto is in december 2026 gevonden."
+shows: [{"what": "toegangspoort-nieuw", "text": "De nieuwe palen staan op de foto", "certainty": "probable"}]
+license: "unknown"
+viewpoint:
+  rd: [146047.04, 375657.76]   # to the centimetre, because at 5 metres distance the posts otherwise visibly shift next to the photo
+  margin: 1
+  eyeHeight: 30.48
+  bearing: 225.64
+  pitch: 0.49
+  roll: -0.9
+  size: [2048, 1536]
+  focalLength: 1578.5
+  center: [1004.1, 745.4]
+  certainty: probable
+  text: "De twee palen en de huizen op de achtergrond vallen goed samen met het 3D-model."
+  provenance: "We hebben deze plek zo goed mogelijk uit de foto berekend. Daarvoor gebruikten we de daken van vijf gebouwen op de achtergrond, de twee palen, de randen van het fietspad, een zijpaadje en een lantaarnpaal."

@@ -1,0 +1,43 @@
+title: "Brand in sigarenfabriek Cadena-Claassen, vanaf de straat"
+kind: "photo"
+creator: "Onbekend"
+year: "1981-04-27"
+url: "https://www.facebook.com/groups/1247145362005654/"
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was"
+image: "facebook-claassen-brand-2.jpg"
+note: "Volgens een krant van 28 april 1981 was de brand op 27 april 1981. Een ander artikel noemt februari 1982. Er staan mensen op de foto, van achteren gezien. Het kenteken hebben we onleesbaar gemaakt."
+shows:
+  - what: sigarenfabriek-claassen
+    text: "Rechts staat de witte fabriek, met rook erboven"
+    certainty: probable
+viewpoint:
+  rd: [145286.9, 375832.3]
+  margin: 24.0
+  eyeHeight: 29.67
+  bearing: 269.15
+  pitch: 1.17
+  roll: 1.69
+  size: [960, 595]
+  focalLength: 1856.2
+  center: [473.9, 298.4]
+  certainty: possible
+  text: "De fabriek is ver weg en gaat deels schuil achter bomen en rook. Daardoor kun je haar moeilijk met het 3D-model vergelijken."
+  provenance: "We hebben deze plek berekend met het dak van het buurhuis, dat er nog staat, en met de top en de dakrand van de fabriek. Als controle hebben we een huis gebruikt dat verder naar links staat. Dat past redelijk, maar is op de foto slecht te zien. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was. Vooral de afstand is onzeker."
+  evidence:
+    subject: [145200, 375828]
+    distances: [20, 100]
+    subjectMargin: 3
+    center: [480, 297, 80]
+    points:
+      - { name: "buurhuis nok oostpunt", rd: [145216.6, 375822.76], nap: 36.9, pixel: [244, 157], error: 4, margin: 0.4 }
+      - { name: "buurhuis goot voor, oostelijke hoek", rd: [145217.66, 375826.66], nap: 33.81, pixel: [357, 235], error: 6, margin: 0.6 }
+      - { name: "voorbouw top midden", rd: [145187.77, 375837.95], nap: 38.39, pixel: [597, 158], error: 4, margin: 0.5 }
+      - { name: "voorbouw oostelijke pilaster, top", rd: [145193.64, 375836.47], nap: 37.09, pixel: [588, 176], error: 6, margin: 0.6 }
+      - { name: "voorbouw westelijke pilaster, top", rd: [145181.91, 375839.44], nap: 37.09, pixel: [618, 194], error: 5, margin: 0.6 }
+      - { name: "derde verdieping dakrand, westelijke hoek", rd: [145155.12, 375843.23], nap: 37.99, pixel: [657, 224], error: 5, margin: 0.6 }
+    lines:
+      - { name: "buurhuis nok", from: [145216.60, 375822.76, 36.90], to: [145201.48, 375826.93, 36.91], pixels: [[262, 155], [380, 183]], error: 4, margin: 0.4 }
+      - { name: "buurhuis goot voor", from: [145217.66, 375826.66, 33.81], to: [145202.54, 375830.80, 33.82], pixels: [[375, 237], [470, 251]], error: 5, margin: 0.5 }
+      - { name: "huis links (Oude Provincialeweg 71B) goot voor", from: [145227.79, 375824.60, 32.83], to: [145237.38, 375821.75, 32.79], pixels: [[153, 258], [192, 263]], error: 5, margin: 0.5, check: true }
+      - { name: "huis links (Oude Provincialeweg 71B) schuine dakrand", from: [145226.64, 375820.58, 36.21], to: [145227.79, 375824.60, 32.83], pixels: [[190, 180], [215, 213]], error: 8, margin: 0.5, check: true }

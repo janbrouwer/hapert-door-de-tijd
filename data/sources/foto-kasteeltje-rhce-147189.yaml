@@ -1,0 +1,46 @@
+title: "Huize 't Kasteeltje, Oude Provincialeweg: de lange kant met de deur"
+kind: "photo"
+creator: "Onbekend"
+publisher: "Regionaal Historisch Centrum Eindhoven (RHCe)"
+year: "1962-09"
+url: "https://proxy.archieven.nl/48/8FD61F2257684C2E9B3D427FF11F9DFA"
+license: "unknown"
+attribution: "RHCe, Collectie 20096 - 147189, fotograaf onbekend"
+image: "rhce-147189.jpg"
+note: "De maker en de rechten staan er niet bij."
+shows: [{"what": "kasteeltje-hapert", "text": "Je ziet de lange kant met de deur en rechts een muur met een boog. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
+viewpoint:
+  rd: [145888.4, 375542.7]
+  margin: 8.3
+  eyeHeight: 29.36
+  bearing: 177.02
+  pitch: 13.63
+  roll: -0.14
+  size: [302, 300]
+  focalLength: 456.1
+  center: [151.3, 149.9]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de deur, de ramen en een hoek van het huis op de foto. Waar het huis stond, weten we van oude kaarten. We gaan ervan uit dat de camera ongeveer 1,1 meter boven de grond stond. Dat is niet gemeten. Er staat geen ander gebouw op de foto waarmee we de plek kunnen controleren."
+  evidence:
+    subject: [145886, 375523]
+    distances: [8, 18]
+    subjectMargin: 7
+    eyeAboveGround: [1.1, 0.3]
+    points:
+      - { name: "raam beneden dichtbij, onder links", rd: [145888.57, 375529.889], nap: 29.598, pixel: [170, 252], error: 1.5, margin: 0.3 }
+      - { name: "raam beneden dichtbij, onder rechts", rd: [145888.03, 375531.103], nap: 29.598, pixel: [197, 250.5], error: 1.5, margin: 0.3 }
+      - { name: "raam beneden dichtbij, boven links", rd: [145888.57, 375529.889], nap: 32.318, pixel: [171, 155], error: 2.5, margin: 0.4 }
+      - { name: "raam boven dichtbij, onder links", rd: [145888.57, 375529.889], nap: 33.224, pixel: [171, 124], error: 1.5, margin: 0.3 }
+      - { name: "raam boven dichtbij, onder rechts", rd: [145888.03, 375531.103], nap: 33.224, pixel: [196, 109.5], error: 1.5, margin: 0.3 }
+      - { name: "deur, boven links", rd: [145889.961, 375526.765], nap: 32.318, pixel: [131.5, 174.5], error: 1.5, margin: 0.3 }
+      - { name: "deur, onder links", rd: [145889.961, 375526.765], nap: 28.877, pixel: [128, 274.5], error: 1.5, margin: 0.3 }
+      - { name: "raam 2, onder links", rd: [145891.453, 375523.415], nap: 29.598, pixel: [100, 255], error: 1.5, margin: 0.3 }
+      - { name: "raam 2, boven links", rd: [145891.453, 375523.415], nap: 32.318, pixel: [103.5, 191], error: 2, margin: 0.4 }
+      - { name: "raam 1, onder links", rd: [145893.086, 375519.745], nap: 29.598, pixel: [79, 255], error: 1.5, margin: 0.3 }
+      - { name: "raam 1, boven links", rd: [145893.086, 375519.745], nap: 32.318, pixel: [82, 202], error: 2, margin: 0.4 }
+      - { name: "raam boven 2, onder links", rd: [145891.453, 375523.415], nap: 33.224, pixel: [104, 168], error: 1.5, margin: 0.3 }
+      - { name: "raam boven 1, onder links", rd: [145893.086, 375519.745], nap: 33.224, pixel: [83, 184], error: 1.5, margin: 0.3 }
+      - { name: "boog in de lage muur, boven", rd: [145886.783, 375533.902], nap: 30.124, pixel: [271, 220], error: 2, margin: 0.5, check: true }
+    lines:
+      - { name: "staande hoek dichtbij", from: [145887.527, 375532.232, 28.877], to: [145887.527, 375532.232, 36.087], pixels: [[206, 80], [206.5, 150], [207.5, 220]], error: 1.5, margin: 0.2 }

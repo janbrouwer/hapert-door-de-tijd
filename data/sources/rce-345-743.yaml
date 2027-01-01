@@ -1,0 +1,50 @@
+title: "Voor- en zijgevel voormalige smidse met woonhuis gezien vanaf de straat, 345.743"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/4a8b6d66-0c05-dc19-3523-2e7bc01fbf50/media/823c1495-1155-956d-84b0-45bbb222a671"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Overzicht_met_ligging_in_straatbeeld_-_Hapert_-_20332658_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.743"
+image: "rce-345-743.jpg"
+shows:
+  - location: { description: "Oude Provincialeweg 34 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: smidse
+    text: "De hoeken en de nok van nummer 34 komen overeen met de foto"
+    certainty: certain
+  - what: "1728100000003411"
+    text: "De hoeken en de nok van nummer 32 komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145777.9, 375753.2]
+  margin: 4.3
+  eyeHeight: 29.78
+  bearing: 316.35
+  pitch: 0.85
+  roll: 0.63
+  size: [472, 480]
+  focalLength: 355.6
+  center: [238.0, 237.2]
+  certainty: probable
+  text: "Het dak heeft in het echt een knik. In het 3D-model is het dak recht. Ook ontbreken daar de schoorstenen en de dakkapel."
+  provenance: "We hebben deze plek berekend met de hoeken en het dak van het huis en met het dak van Oude Provincialeweg 36, links op de foto. Het dak van nummer 38 en het huis met het ronde raam, rechts, hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We hebben alleen een kleine scan van de foto, dus we konden minder precies meten. Vooral hoe ver de fotograaf van het huis stond, is onzeker. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145759, 375776]
+    distances: [12, 40]
+    points:
+      - { name: "punt van het dak, oostgevel", rd: [145767.63, 375773.97], nap: 36.82, pixel: [346, 132], error: 3, margin: 0.3 }
+      - { name: "westeinde van de nok", rd: [145751.15, 375776.55], nap: 36.75, pixel: [211, 167], error: 4, margin: 0.3 }
+      - { name: "voet voorste oosthoek", rd: [145766.92, 375769.49], nap: 28.38, pixel: [299, 262], error: 3, margin: 0.2 }
+      - { name: "punt van het dak, nummer 36", rd: [145734.37, 375778.71], nap: 36.82, pixel: [139, 194.5], error: 3, margin: 0.3 }
+      - { name: "goothoek voor, nummer 36", rd: [145733.93, 375775.83], nap: 34.11, pixel: [114, 212.5], error: 3, margin: 0.4 }
+      - { name: "punt van het dak, nummer 38", rd: [145714.62, 375782.40], nap: 36.37, pixel: [99, 205], error: 4, margin: 0.3, check: true }
+      - { name: "goothoek huis met het ronde raam", rd: [145769.88, 375776.30], nap: 31.48, pixel: [400, 217], error: 3, margin: 0.4, check: true }
+      - { name: "punt van het dak, huis met het ronde raam", rd: [145772.27, 375775.93], nap: 34.17, pixel: [443, 165], error: 5, margin: 0.3, check: true }
+    lines:
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.33], to: [145750.44, 375772.08, 33.65], pixels: [[163, 216], [163.3, 238]], error: 1.5 }
+      - { name: "hoek voor-oost", from: [145766.92, 375769.49, 28.38], to: [145766.92, 375769.49, 33.78], pixels: [[299.3, 205], [299.3, 250]], error: 1.5 }
+      - { name: "hoek achter-oost", from: [145768.23, 375778.43, 28.38], to: [145768.23, 375778.43, 33.80], pixels: [[386.6, 210], [386.8, 232]], error: 1.5 }

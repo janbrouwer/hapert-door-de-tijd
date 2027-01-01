@@ -1,0 +1,46 @@
+title: "Linkerzij- en achtergevel, 345.748"
+kind: "photo"
+creator: "IJsbrand Heins"
+publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
+year: 2003
+url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/5a987f3a-78ae-eb7f-42e9-0cb49a48865c/media/d374b98b-a989-7a1e-8404-01f490741f8a"
+versions:
+  - { name: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Linkerzij-_en_achtergevel_van_nummer_32_-_Hapert_-_20332663_-_RCE.jpg" }
+license: "CC-BY-SA-3.0"
+attribution: "IJsbrand Heins, Rijksdienst voor het Cultureel Erfgoed, 345.748"
+image: "rce-345-748.jpg"
+shows:
+  - location: { description: "Oude Provincialeweg 32 Hapert" }
+    text: "In de titel van deze foto in het archief wordt dit adres genoemd"
+    certainty: probable
+  - what: smidse
+    text: "De hoeken en de nok van nummer 34 komen overeen met de foto"
+    certainty: certain
+  - what: "1728100000003411"
+    text: "De nok en de achterbouw van nummer 32 komen overeen met de foto"
+    certainty: certain
+viewpoint:
+  rd: [145747.7, 375787.5]
+  margin: 7.1
+  eyeHeight: 30.11
+  bearing: 141.05
+  pitch: -0.99
+  roll: -0.10
+  size: [1280, 1300]
+  focalLength: 938.2
+  center: [634.2, 663.3]
+  certainty: possible
+  text: "Het dak heeft in het echt een knik en loopt daaronder steil door tot de goot. In het 3D-model loopt de muur door tot aan de knik. Ook ontbreken in het model de schoorstenen, de dakkapel en de ijzeren balk aan de zijgevel."
+  provenance: "We hebben deze plek berekend met de hoeken en de punt van de zijgevel en met de nok van de achterbouw. De goot van de achterbouw hebben we niet meegerekend, maar gebruikt als controle. Ook die past op de foto, maar dat zegt minder, omdat die goot bij hetzelfde huis hoort. Er is geen ander gebouw goed genoeg te zien om de plek te controleren. De goot van het huis zelf hebben we weggelaten, omdat die in het echt lager zit dan in het 3D-model. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145751, 375776.5]
+    distances: [12]
+    points:
+      - { name: "punt van het dak, westgevel", rd: [145751.15, 375776.55], nap: 36.75, pixel: [1025, 53], error: 5, margin: 0.3 }
+      - { name: "voet achterste westhoek", rd: [145751.84, 375780.97], nap: 28.33, pixel: [748, 848], error: 4, margin: 0.2 }
+      - { name: "voet voorste westhoek", rd: [145750.44, 375772.08], nap: 28.33, pixel: [1154, 773], error: 4, margin: 0.2 }
+    lines:
+      - { name: "hoek achter-west", from: [145751.84, 375780.97, 28.33], to: [145751.84, 375780.97, 33.72], pixels: [[750, 420], [750, 700]], error: 3 }
+      - { name: "hoek voor-west", from: [145750.44, 375772.08, 28.33], to: [145750.44, 375772.08, 33.65], pixels: [[1156, 520], [1154.5, 750]], error: 3 }
+      - { name: "nok achterbouw", from: [145765.82, 375783.16, 34.06], to: [145765.08, 375778.51, 34.06], pixels: [[5, 409], [210, 440]], error: 3, margin: 0.3 }
+      - { name: "goot achterbouw", from: [145762.72, 375783.65, 31.30], to: [145761.90, 375779.40, 31.17], pixels: [[5, 568], [245, 582]], error: 3, margin: 0.35, check: true }

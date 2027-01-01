@@ -1,0 +1,49 @@
+name: "Medisch centrum Vissers"
+short: "Medisch centrum"
+kind: building
+icon: house
+locality: Hapert
+location:
+  description: "Oude Provincialeweg 77, 79 en 81 en Lindenstraat 1"
+bag: "1728100000001731"
+claims:
+  - about: start
+    when: 1989
+    text: "Mooi of lelijk? Dit witte gebouw is een vroeg ontwerp van architect Wiel Arets. Later ontwierp hij ook het voetbalstadion Euroborg in Groningen, de universiteitsbibliotheek in Utrecht en de V Tower in Eindhoven."
+    heading: "Medisch centrum Vissers"
+    short: "Medisch centrum"
+    source: [architectuurgids-medisch-centrum, architectuur-org-arets, wiel-arets-architects-archief, wiki-wiel-arets, straatbeeld-medisch-centrum-2021-03, bag]
+    certainty: probable
+  - about: shape
+    when: 1987
+    text: "Wiel Arets maakte het ontwerp in 1987. In 1988 en 1989 werd het gebouwd."
+    short: "Het ontwerp"
+    source: archiweb-medisch-centrum
+    certainty: probable
+  - about: feature
+    text: "De gevel op de hoek met de Lindenstraat is gemaakt van glazen bouwstenen. Zo zie je bij de splitsing waar het dorp begint."
+    short: "Muur van glas"
+    source: [architectuurgids-medisch-centrum, straatbeeld-medisch-centrum-2021-03]
+    certainty: probable
+  - about: use
+    when: 2021
+    text: "In 2021 zat Apotheek Hapert op de hoek."
+    short: "Apotheek Hapert"
+    source: straatbeeld-medisch-centrum-2021-03
+    certainty: certain
+  - about: use
+    when: 2026
+    text: "In 2026 zit de apotheek nog steeds op de hoek."
+    short: "Apotheek op de hoek"
+    source: mondeling-medisch-centrum
+    certainty: probable
+  - about: shape
+    text: "Het lange gebouw heeft vier hogere delen. Daar zaten de ingangen van de apotheek, de verloskundige, de tandarts en de huisarts."
+    short: "Vier ingangen"
+    source: architectuurgids-medisch-centrum
+    certainty: probable
+  - about: feature
+    text: "Vanuit de praktijken kijk je uit op een binnentuin. Die ligt tussen het gebouw zelf, een woonhuis en een tuinmuur."
+    short: "Binnentuin"
+    source: architectuurgids-medisch-centrum
+    certainty: probable

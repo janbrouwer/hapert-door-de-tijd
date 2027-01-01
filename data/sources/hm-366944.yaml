@@ -1,0 +1,47 @@
+title: "Rond stenen grond korenmolen Molen van Hapert te Hapert (366944)"
+kind: "photo"
+yearEstimate:
+  year: 1975
+  earliest: 1973
+  latest: 1979
+  text: "Rond de molen staan witte paaltjes, net als op foto's uit 1974 en 1977. In 1980 staat er een hek."
+publisher: "Vereniging De Hollandsche Molen (via Europeana)"
+url: "https://hetverledenvan.nl/hapert/collectie/rond-stenen-grond-korenmolen-molen-van-hapert-te-hapert-gezi-366944"
+versions:
+  - { name: "Europeana", url: "https://www.europeana.eu/nl/item/2021626/AtlantisPubliek_detail_aspx_xmldescid_2366944" }
+license: "CC-BY-SA-3.0-NL"
+attribution: "Vereniging De Hollandsche Molen"
+image: "hm-366944.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel van deze foto wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145560.9, 375071.2]
+  margin: 4.9
+  eyeHeight: 31.02
+  bearing: 79.51
+  pitch: 8.94
+  roll: -1.03
+  size: [397, 400]
+  focalLength: 606.3
+  center: [198.5, 199.5]
+  certainty: probable
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen van de molen en met de daken van huizen op de achtergrond die er nog staan. Drie andere huizen hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [45]
+    points:
+      - { name: "raam ZW midden, boven", rd: [145609.0, 375076.63], nap: 35.52, pixel: [240.5, 239], error: 1.2, margin: 0.15 }
+      - { name: "raam ZW midden, onder", rd: [145608.9, 375076.51], nap: 34.47, pixel: [240.5, 250.5], error: 1.2, margin: 0.15 }
+      - { name: "raam W laag, boven", rd: [145607.63, 375077.74], nap: 32.39, pixel: [223.5, 278], error: 1.5, margin: 0.15 }
+      - { name: "raam W laag, onder", rd: [145607.49, 375077.68], nap: 31.34, pixel: [223.5, 293], error: 1.5, margin: 0.15 }
+      - { name: "raam NW midden, boven", rd: [145609.08, 375081.64], nap: 35.52, pixel: [179, 238.5], error: 1.2, margin: 0.15 }
+      - { name: "raam NW midden, onder", rd: [145608.99, 375081.76], nap: 34.47, pixel: [179, 250], error: 1.2, margin: 0.15 }
+      - { name: "6837 nok", rd: [145653.38, 375094.68], nap: 38.45, pixel: [157, 245.5], error: 1.2, margin: 0.3 }
+      - { name: "9663 nok", rd: [145667.7, 375105.83], nap: 38.43, pixel: [118, 253], error: 1.2, margin: 0.3 }
+      - { name: "6132 nok", rd: [145700.67, 375064.5], nap: 36.92, pixel: [340.5, 270.8], error: 1.5, margin: 0.3 }
+      - { name: "7480 nok", rd: [145682.09, 375116.91], nap: 38.45, pixel: [88, 258], error: 1.2, margin: 0.3, check: true }
+      - { name: "8157 nok", rd: [145669.68, 375076.19], nap: 37.72, pixel: [276.5, 258.5], error: 1.5, margin: 0.3, check: true }
+      - { name: "4991 nok noordeinde", rd: [145696.34, 375061.18], nap: 36.91, pixel: [359, 270.7], error: 1.2, margin: 0.3, check: true }

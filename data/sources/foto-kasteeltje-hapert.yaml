@@ -1,0 +1,32 @@
+title: "Foto van het kasteeltje van Hapert met drie mensen in de tuin"
+kind: "photo"
+yearEstimate:
+  year: 1940
+  earliest: 1928
+  latest: 1955
+  text: "De donkere rand onder aan de muur is weg, net als op foto's uit 1962. Voor de gevel staan sparren die op de oudere foto's nog ontbreken."
+creator: "Onbekend"
+url: "https://www.facebook.com/groups/1247145362005654/"
+versions:
+  - { name: "De Rosdoek 145", url: "https://kkd4-7.synology.me/rosdoek/rosdoek-variant/68-rosdoek-145-2013-03/file" }
+license: "unknown"
+attribution: "Fotograaf onbekend, gedeeld in de Facebookgroep Hapert zoals het was en afgedrukt in De Rosdoek 145, maart 2013, blz. 22"
+note: "Een tweede, bredere versie staat in De Rosdoek 145, maart 2013, blz. 22: https://kkd4-7.synology.me/rosdoek/rosdoek-variant/68-rosdoek-145-2013-03/file"
+image: ["kasteeltje-tuin-rosdoek.jpg", "kasteeltje-tuin-facebook.jpg"]
+shows:
+- what: kasteeltje-hapert
+  text: Het huis is te herkennen aan de korte kant met ronde hoeken bovenaan
+  certainty: probable
+viewpoint:
+  rd: [145925.6, 375500.7]
+  margin: 10
+  eyeHeight: 29.26
+  bearing: 286.7
+  pitch: 3.53
+  roll: 0.05
+  size: [639, 523]
+  focalLength: 871.4
+  center: [304.1, 323.7]
+  certainty: possible
+  text: "Het huis in het 3D-model is een reconstructie."
+  provenance: "We hebben deze plek berekend met de hoeken, de ramen en het dak van het huis op de foto. Waar het huis stond, weten we van oude kaarten. De oude bomen die er nog staan, kloppen daarmee."

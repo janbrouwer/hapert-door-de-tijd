@@ -1,0 +1,15 @@
+name: "Tandarts"
+kind: building
+partOf: medisch-centrum
+locality: Hapert
+mapOnly: true
+location:
+  description: "Oude Provincialeweg 79"
+bag: "1728100000002068"
+claims:
+  - about: use
+    when: 2026
+    text: "In 2026 zit hier de tandarts."
+    short: "Tandarts"
+    source: mondeling-medisch-centrum
+    certainty: probable

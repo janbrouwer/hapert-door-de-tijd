@@ -1,0 +1,44 @@
+title: "Korenmolen Hapert 17-03-2021"
+kind: "photo"
+creator: "Ventix32"
+publisher: "Wikimedia Commons"
+year: 2021
+url: "https://commons.wikimedia.org/wiki/File:Korenmolen_Hapert_17-03-2021.jpg"
+license: "CC-BY-SA-4.0"
+attribution: "Ventix32, Wikimedia Commons, CC BY-SA 4.0"
+image: "commons-korenmolen-hapert-17-03-2021.jpg"
+shows:
+  - what: "molen-van-hapert"
+    text: "In de titel of de beschrijving van deze foto op Wikimedia Commons wordt de molen van Hapert genoemd"
+    certainty: probable
+viewpoint:
+  rd: [145574.7, 375121.5]
+  margin: 5.4
+  eyeHeight: 30.92
+  bearing: 141.80
+  pitch: 7.87
+  roll: -0.44
+  size: [1280, 1706]
+  focalLength: 2673.6
+  center: [637.2, 852.4]
+  certainty: possible
+  text: "In het 3D-model zijn de kap en de wieken gedraaid zoals in 2026, niet zoals op deze foto."
+  provenance: "We hebben deze plek berekend met de ramen en de deur van de molen en met de daken van huizen op de achtergrond die er nog staan. Twee andere huizen hebben we niet meegerekend, maar gebruikt als controle. Ook die passen op de foto. We gaan ervan uit dat de camera ongeveer 1,6 meter boven de grond was."
+  evidence:
+    subject: [145611.0, 375079.1]
+    distances: [40]
+    points:
+      - { name: "raam onder, boven", rd: [145608.81, 375082.00], nap: 32.39, pixel: [512, 1147], error: 2, margin: 0.15 }
+      - { name: "raam onder, onder", rd: [145608.72, 375082.12], nap: 31.34, pixel: [510, 1198], error: 2, margin: 0.15 }
+      - { name: "raam boven, boven", rd: [145609.08, 375081.64], nap: 35.52, pixel: [517, 988], error: 2, margin: 0.15 }
+      - { name: "raam boven, onder", rd: [145608.99, 375081.76], nap: 34.47, pixel: [516, 1034], error: 2, margin: 0.15 }
+      - { name: "deur boven", rd: [145612.47, 375082.40], nap: 32.52, pixel: [366, 1137], error: 3, margin: 0.2 }
+      - { name: "1635 nok links", rd: [145657.80, 374994.82], nap: 37.99, pixel: [866, 1099], error: 3, margin: 0.3 }
+      - { name: "1635 nok rechts", rd: [145650.66, 374988.34], nap: 37.97, pixel: [1036, 1098], error: 4, margin: 0.3 }
+      - { name: "1635 goothoek links", rd: [145655.12, 374997.78], nap: 33.45, pixel: [880, 1178], error: 3, margin: 0.3 }
+      - { name: "1635 goothoek rechts", rd: [145648.01, 374991.32], nap: 33.43, pixel: [1051, 1179], error: 3, margin: 0.3 }
+      - { name: "1635 punt lage gevel", rd: [145643.58, 374984.19], nap: 35.75, pixel: [1185, 1140], error: 2, margin: 0.3 }
+      - { name: "1635 goothoek lage gevel rechts", rd: [145640.44, 374981.75], nap: 32.19, pixel: [1261, 1203], error: 3, margin: 0.4 }
+      - { name: "1548 nok", rd: [145671.71, 374985.47], nap: 37.17, pixel: [763, 1121], error: 3, margin: 0.3, check: true }
+      - { name: "3584 nok voorgevel", rd: [145722.01, 374999.10], nap: 38.10, pixel: [61, 1114], error: 4, margin: 0.3 }
+      - { name: "2963 punt schilddak", rd: [145753.85, 374942.84], nap: 39.52, pixel: [313, 1126], error: 3, margin: 0.3, check: true }

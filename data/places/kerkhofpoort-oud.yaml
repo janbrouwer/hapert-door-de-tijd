@@ -1,0 +1,47 @@
+name: "Oude kerkhofpoort"
+kind: findspot
+icon: gate
+locality: Hapert
+location:
+  description: "Aan de Kerkstraat, links van de oude kerktoren als je er vanaf de straat naar keek"
+  rd: [145653.0, 375473.8]   # 3.5 metres east of the middle of the present entrance on the aerial photo. That is an assumption. The tower is measured from here: if you move the gate, move the tower and the viewpoint of the photo too
+  margin: 20
+shape:
+  model: gate-posts
+  ownColor: gray
+  bearing: 63
+  opening: 2.0
+  post: 0.6
+  height: 2.3
+  plate: [0.8, 0.08]
+  pyramid: 0.3
+  parts:
+    posts:
+      text: "Twee vierkante palen. De maten zijn geschat aan de hand van één foto en niet nagemeten: ongeveer 2,7 meter hoog met de afdekking erbij, 60 centimeter breed en 2 meter uit elkaar. De foto is zwart-wit, daarom zijn de palen grijs. Naar de toren toe liep een hek met spijlen op een muurtje. Dat hebben we niet getekend."
+      source: commons-oude-kerktoren-hapert
+      certainty: probable
+    capping:
+      text: "Op elke paal ligt een plaat die naar het midden oploopt tot een punt. De maten zijn geschat aan de hand van één foto."
+      source: commons-oude-kerktoren-hapert
+      certainty: probable
+claims:
+  - about: start
+    when: { latest: 1956 }
+    text: "Op de foto van de vallende kerktoren staan links twee palen met daarachter het kerkhof. Hoe lang ze er toen al stonden, weten we niet."
+    heading: "De poort naast de kerktoren"
+    short: "Kerkhofpoort"
+    photo: commons-oude-kerktoren-hapert
+    source: commons-oude-kerktoren-hapert
+    certainty: probable
+  - about: end
+    when: { earliest: 1956, latest: 2016 }
+    text: "Op een foto uit 2016 heeft het kerkhof een groen ijzeren hek met ronde palen. De oude poort is dan weg."
+    short: "Kerkhofpoort weg"
+    photo: rce-laat-bg02-0406
+    source: [commons-oude-kerktoren-hapert, rce-laat-bg02-0406]
+    certainty: probable
+  - about: feature
+    text: "We nemen aan dat de oude poort bij de ingang van nu stond. Een bron daarvoor hebben we niet. In het 3D-model staat hij 3,5 meter oostelijker dan die ingang. Anders zou een huis uit 1928 ervoor staan, en op de foto uit 1956 is de poort goed te zien. Op de kaarten van 1901 en 1920 staat de toren ongeveer 17 meter noordelijker. Klopt dat, dan stond de poort ook noordelijker."
+    short: "Aangenomen plek"
+    source: [commons-oude-kerktoren-hapert, luchtfoto-pdok, topotijdreis, bag]
+    certainty: possible
