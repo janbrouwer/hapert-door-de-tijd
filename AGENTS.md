@@ -18,6 +18,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | I want to change | Start in |
 |---|---|
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
+| A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
