@@ -183,6 +183,12 @@ button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; 
 .label.active span { left: 50%; right: auto; top: calc(100% + 9px); bottom: auto; translate: -50% 0; text-align: center; font-size: 17px; line-height: 20px; }
 .label:focus-visible { outline: none; }
 .label:focus-visible i { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px #fff, 0 2px 8px 6px rgb(0 0 0 / .4); } /* white on both sides of the edge, so that you see it on a dark aerial photo too */
+/* Dots where the photographer stood, above the names, so you can always tap them. The cones are one drawing over the whole screen, below the names */
+.labels svg.cones { position: absolute; z-index: -9999; inset: 0; width: 100%; height: 100%; fill: var(--ink); stroke: #fff; stroke-width: 4; paint-order: stroke; }
+.dot { position: absolute; z-index: 1; left: 0; top: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; pointer-events: auto; touch-action: none; }
+.dot span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 0 0 2px #fff, 0 2px 10px rgb(0 0 0 / .28); }
+.dot.active span { width: 32px; height: 32px; background: var(--accent); }
+.dot svg { width: 15px; height: 15px; overflow: visible; stroke-width: 1.2; }
 .label-menu { position: absolute; width: max-content; min-width: 190px; max-width: min(320px, calc(100vw - 16px)); z-index: 2; max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 22px; pointer-events: auto; background: var(--paper); }
 .label-menu button { white-space: pre-line; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 500; text-align: left; }
 .label-menu span { font-size: 15px; color: var(--soft); }

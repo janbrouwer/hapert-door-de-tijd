@@ -2,7 +2,8 @@
 import { reducedMotion, aboveCard, $ } from '../app/page.js';
 import { s, shownView } from '../app/state.js';
 import { tileView } from './landscape-view.js';
-import { labels } from '../places/markers.js';
+import { onGround } from '../places/spots.js';
+import { viewpoints, labels } from '../places/markers.js';
 import { nowRect } from './now-tab.js';
 import { isClosest, inExtent } from './extent.js';
 import { covered } from '../app/layout.js';
@@ -32,12 +33,15 @@ export function draw() {
   const coveredNow = [...covered, nowRect];
   // Outside the extent there is no land, so no dot or name hanging in the air there either
   const onLand = (p, on) => (!tileView.shown || inExtent(p, tileView.shown) ? toScreen(p, on) : [-9999, -9999]);
+  // First the dots: the names stay clear of them, and of the view area. In photo mode both layers are hidden
+  const keepFree = viewpoints.draw(onLand, tileView.viewWidth, tileView.viewHeight, coveredNow);
+  if (s.viewArea) keepFree.push(s.viewArea.points.map((p) => toScreen(onGround(p))));
   labels.draw(
     onLand,
     tileView.viewWidth,
     tileView.viewHeight,
     coveredNow,
-    [],
+    keepFree,
     !!s.viewArea && aboveCard(),
     isClosest(shownView),
   );
