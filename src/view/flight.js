@@ -154,10 +154,11 @@ export function stopFlight() {
   Object.assign(s.view, shownView);
   followView();
 }
+// First: Escape can start a flight again itself. In photo mode the map flies on, and Enter on the stand-here button or on the photo during the flight back must not stop it halfway
 addEventListener(
   'keydown',
   (e) => {
-    if (!s.beforePhoto && !e.target.closest?.('.stand-here, .enlarge')) stopFlight();
+    if (!s.beforePhoto && !$('photo-mode').open && !e.target.closest?.('.stand-here, .enlarge')) stopFlight();
   },
   true,
 );

@@ -3,7 +3,8 @@ import { members, linkedPlaces, mainId } from '../places/links.js';
 import { CERTAINTY } from './claims.js';
 import { photoNearestYear } from './place-photos.js';
 import { photoOf, findCard } from './card.js';
-import { icon } from '../photos/viewpoints.js';
+import { icon, cameraIcon } from '../photos/viewpoints.js';
+import { canStand } from '../photos/photo-pose.js';
 import { texts } from '../texts.js';
 import { sharedUniforms } from '../view/material.js';
 import { el, foldOut, link } from '../app/page.js';
@@ -13,7 +14,7 @@ import { currentRow, general, timeline } from './timeline.js';
 import { spotOf, spotAddresses, spots, mainOf } from '../places/spots.js';
 import { imageOf } from '../places/images.js';
 import { dateText, claimLine, sourceLine, CERTAINTY_TEXT } from './source-lines.js';
-import { yearLine, photoSource, cardPhotos } from '../photos/card-photo.js';
+import { yearLine, setStandButton, photoSource, cardPhotos, photoButton } from '../photos/card-photo.js';
 
 /** The open card, from top to bottom. The rest are the functions behind its buttons, and followSize(card) that watches its height. */
 export function cardContent(k, { step, closeButton, allButton, follow, flyToCard, openCard, showLarge, followSize }) {
@@ -89,6 +90,20 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
         sources[k.archive]?.url ? link(sources[k.archive].url, texts.viewAtSource(sources[k.archive])) : null,
       ),
     );
+  // On the card of the place the photo changes with the slider: there the button is always present, sometimes hidden
+  const standButton =
+    standPhoto && spot && !demo && (k.about || canStand(sources[standPhoto]))
+      ? el(
+          'button',
+          { type: 'button', className: 'stand-here', onclick: () => showLarge(standButton.dataset.photo, k, spot) },
+          cameraIcon(),
+          texts.standHere,
+        )
+      : null;
+  if (standButton) {
+    setStandButton(standButton, standPhoto);
+    parts.push(standButton);
+  }
   if (demo && !place && k.about) parts.push(el('p', { textContent: texts.exampleBuilding }));
   // Only where the date is in dispute. Without a spot on the map there is no other card that can say it
   if (
@@ -200,7 +215,20 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
   const otherClaims = place && !spot ? place.claims.filter((b, n) => !findCard(general, `${place.id}:${n}`)) : [];
   if (otherClaims.length) parts.push(foldOut(texts.moreAbout(place.name), ...otherClaims.map(claimLine)));
 
-  const image = largePhoto && el('img', { src: imageOf(largePhoto), alt: sources[largePhoto].title, loading: 'lazy' });
+  const image = !largePhoto
+    ? null
+    : !standButton || k.about
+      ? photoButton(largePhoto, spot, k, showLarge) // without the stand-here button, and where the photo changes, the photo itself is the button
+      : el('img', {
+          src: imageOf(k.photo),
+          alt: sources[k.photo].title,
+          loading: 'lazy',
+          className: 'go-to',
+          onclick: () => {
+            standButton.focus({ preventScroll: true });
+            standButton.click();
+          },
+        }); // the photo does what the button does, which is there for keyboard and screen reader
   const card = el(
     'div',
     { className: 'card', role: 'region', ariaLabel: k.about ? texts.aboutPlace : texts.story },

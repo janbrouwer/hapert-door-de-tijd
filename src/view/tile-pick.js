@@ -1,6 +1,7 @@
 // The methods of TileView for picking a parcel, ground or building: "this" is the TileView of tiles.js.
 import * as THREE from 'three';
 import { groundAt } from './parcels.js';
+import { pickCamera } from './photo-camera.js';
 import { sharedUniforms } from './material.js';
 
 export const tilePick = {
@@ -25,8 +26,9 @@ export const tilePick = {
     const size = 2 * radius + 1;
     const pixels = new Uint8Array(size * size * 4);
     const target = new THREE.WebGLRenderTarget(size, size);
-    const camera = this.camera;
-    if (!photoCamera) {
+    let camera = this.camera;
+    if (photoCamera) camera = pickCamera(photoCamera, sx, sy, this.viewWidth, this.viewHeight, radius);
+    else {
       this.aim(camera, view);
       camera.setViewOffset(
         this.viewWidth,

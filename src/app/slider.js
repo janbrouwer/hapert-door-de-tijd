@@ -9,7 +9,7 @@ import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { currentRow, onSlider } from '../stories/timeline.js';
 import { markSelection, labels } from '../places/markers.js';
-import { storyRow, clearSelection, openCard } from '../stories/open-card.js';
+import { storyRow, refreshPhoto, clearSelection, openCard } from '../stories/open-card.js';
 import { setYear } from './year.js';
 import { fitLayout } from './layout.js';
 
@@ -32,6 +32,7 @@ export function followSlider({ atOnce = false } = {}) {
   mark(false);
   restTimer = setTimeout(() => {
     mark(!ownCard);
+    refreshPhoto();
   }, 200);
   return k;
 }

@@ -14,7 +14,7 @@
 | The newest photo up to the chosen year. Before 2016 that of 2016, ever grayer, fully gray in 2002; none before the cadastre | there are no open photos from before 2016 | `src/landscape/aerial-photo.js`: `PHOTO_YEARS`, `photoYearFor`, `photoGrayness` |
 | The mix of map and photo is the wish of the visitor from 2016 on. Before that it goes to the map by itself, all map in 1990. Set there, it holds in that year and fades over the same 25 years further back | the slider always shows what is on the screen | `src/landscape/aerial-photo.js`: `photoMix`, `terrainStrength`, `FADED`, `DURATION`; `src/view/base-map.js`: `selectMix` |
 | Roofs show the same photo, read straight from above, only if the building stood in the photo year. They follow the wish, not the fading | not in the view modes for certainty and construction period | `src/view/buildings.js`: `vPhoto` |
-| A photo of 256, 512 or 1024 pixels per cell, after the pixels the cell takes on the screen. Zooming out fetches no smaller one | sharp without more requests than needed | `src/landscape/aerial-photo.js`: `photoSize` |
+| A photo of 256, 512 or 1024 pixels per cell, after the pixels the cell takes on the screen; in photo mode always 1024. Zooming out fetches no smaller one | sharp without more requests than needed | `src/landscape/aerial-photo.js`: `photoSize` |
 | When 1024 is not sharp enough: one photo of the visible ground after 300 ms of rest, in parts when needed | PDOK gives at most 2500 pixels per request | `src/view/tile-images.js`: `followDetail`; `src/landscape/aerial-photo.js`: `detailRequest`, `MAX_PIXELS`, `SERVICE_PIXELS`, `SHARP_ENOUGH` |
 | First a coarse photo of 128 pixels, unless 256 is enough; a cell out of view gets only that one | cells in view do not wait for cells out of view | `src/view/cell-images.js`: `COARSE`, `NO_COARSE` |
 | The browser keeps the last 300 photos and 600 old map tiles | PDOK does not say how long a photo stays valid | `src/landscape/aerial-photo.js`: `KEPT`; `src/landscape/old-map.js`: `fetchTile` |
@@ -51,6 +51,7 @@
 | A vehicle rests on two points of the track, with the ground between them as a straight line | it tilts along with the track | `src/landscape/tram.js`: `axles`; `src/app/load.js`: `axles`; `src/view/buildings.js`: `makeBuildings` |
 | Two rails when they are at least 5 pixels apart on the screen, otherwise one line | closer together they run into each other | `src/view/track.js`: `SEPARATE` |
 | The track lies closer to the ground than the other lines | otherwise the rails lie over the wheels | `src/view/track.js`: `followTerrain` |
+| In photo mode the rails stay, 8 cm wide; parcels, boundaries and view area go | the rails are part of what the photographer saw | `src/view/track.js`: `followPhoto`; `src/photos/stand-here.js`: `showLines` |
 
 - The track shows only in the years of the tram. Route and sizes: [models.md](models.md#tramlijn-eindhoven-reusel).
 

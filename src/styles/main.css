@@ -95,10 +95,10 @@ button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; 
 .time > .icon { position: absolute; top: 66px; } #previous { left: 9px; } #next { right: 9px; }
 .icon .narrow { display: none; }
 .scale { position: absolute; left: 60px; right: 60px; top: 66px; }
-#anchors { position: relative; height: 18px; margin: -10px 12px 0; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; pointer-events: none; }
-#anchors span { position: absolute; translate: -50% 0; } #anchors .start { left: -12px; translate: 0 0; } #anchors .end { left: auto; right: -12px; translate: 0 0; }
-#anchors i { position: absolute; top: -16px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); }
-#anchors i.light { top: -15px; width: 6px; height: 6px; margin-left: -3px; background: var(--soft); }
+:is(#anchors, #photo-mode .marks) { position: relative; height: 18px; margin: -10px 12px 0; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; pointer-events: none; }
+:is(#anchors, #photo-mode .marks) span { position: absolute; translate: -50% 0; } :is(#anchors, #photo-mode .marks) .start { left: -12px; translate: 0 0; } :is(#anchors, #photo-mode .marks) .end { left: auto; right: -12px; translate: 0 0; }
+:is(#anchors, #photo-mode .marks) i { position: absolute; top: -16px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); }
+:is(#anchors, #photo-mode .marks) i.light { top: -15px; width: 6px; height: 6px; margin-left: -3px; background: var(--soft); }
 #slider { height: 44px; position: relative; }
 #slider::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--faint) var(--from, 0px), var(--track) var(--from, 0px) var(--to, 100%), var(--faint) var(--to, 100%)); }
 #slider::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; }
@@ -129,6 +129,8 @@ button.legend[aria-pressed="true"] { background: var(--fill); font-weight: 600; 
 @keyframes grow { from { clip-path: inset(calc(100% - 86px) 0 0 0 round 20px); } to { clip-path: inset(0 round 20px); } }
 /* The photo on the card, on its own or in the button that shows it large */
 .card > img, .enlarge img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: 50% 31%; }
+.enlarge { display: block; width: 100%; padding: 0; border-radius: 18px 18px 0 0; }
+.enlarge:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
 .body { padding: 4px 18px 6px; line-height: 1.35; display: flow-root; overflow-wrap: break-word; }
 .body .photo-year { font-size: 15px; color: var(--soft); }
 .body .top { display: flex; align-items: center; margin-right: -12px; }
@@ -210,11 +212,73 @@ dialog::backdrop { background: rgb(0 0 0 / .3); }
 .dialog-header h2 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; } .dialog-header button { min-height: 44px; font-weight: 500; }
 dialog h3 { font-size: 17px; font-weight: 600; margin: 20px 0 2px; } dialog h3 ~ p { color: var(--soft); }
 
+.card > .go-to { cursor: pointer; }
 .stand-here, .body .all { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 8px; background: var(--fill); font-weight: 600; }
+/* Pale red with the red camera of the dot on the map: the path is CAMERA in viewpoints.js */
+.stand-here { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--view-area); }
+.stand-here svg { box-sizing: border-box; flex: none; width: 28px; height: 28px; padding: 6.5px; border-radius: 50%; background: var(--accent); color: #fff; stroke-width: 1.2; overflow: visible; }
 .body .all { display: none; } /* only visible on an upright phone, see the @media for that further down */
 
+/* Photo mode: a window without a background of its own over the landscape, always dark */
+body.photo-mode :is(.title, .time, .navigation, #settings, #panel, #now, #now-line, .labels, .footer), body.photo-mode main::before, body.photo-mode main::after { visibility: hidden; }
+#photo-mode { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; box-shadow: none; color: #fff; }
+#photo-mode::backdrop { background: none; }
+#photo-mode :focus-visible { outline-color: #fff; }
+#photo-mode img { position: absolute; }
+#photo-mode .haze { left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(34px) brightness(.62); }
+#photo-mode .photo { -webkit-mask-image: linear-gradient(transparent, #000 16% 84%, transparent); mask-image: linear-gradient(transparent, #000 16% 84%, transparent); }
+#photo-mode .shadow { position: absolute; left: 0; right: 0; top: 0; height: 140px; background: linear-gradient(rgb(0 0 0 / .5), transparent); } /* without a photo the white title is on a light sky */
+#photo-mode header { position: absolute; left: 16px; top: 16px; right: 130px; }
+#photo-mode h2 { font-size: 15px; font-weight: 500; }
+#photo-mode header p { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+#photo-mode :is(.back, .arrow) { position: absolute; background: rgb(255 255 255 / .94); color: #1d1d1f; }
+#photo-mode .back { right: 12px; top: 12px; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 12px; border-radius: 22px; font-weight: 500; }
+#photo-mode .arrow { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border-radius: 50%; box-shadow: 0 2px 6px rgb(0 0 0 / .4); }
+#photo-mode header .counter { font-size: 15px; font-weight: 600; letter-spacing: normal; }
+#photo-mode section { position: absolute; left: 12px; right: 12px; bottom: 24px; padding: 14px 18px 16px; border-radius: 22px; background: rgb(28 28 30 / .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+#photo-mode .ends { display: flex; justify-content: space-between; font-weight: 600; }
+#photo-mode section p { margin-top: 2px; font-size: 15px; color: #d6d6da; }
+#photo-mode input { height: 44px; }
+#photo-mode input::-webkit-slider-runnable-track { background: rgb(255 255 255 / .45); }
+#photo-mode input::-moz-range-track { background: rgb(255 255 255 / .45); }
+#photo-mode input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; box-shadow: 0 2px 6px rgb(0 0 0 / .4); }
+#photo-mode input::-moz-range-thumb { width: 24px; height: 24px; box-shadow: none; }
+/* Only the photo: opaque, whole and without a slider */
+#photo-mode.plain { background: #1c1c1e; }
+#photo-mode.plain :is(.ends, input, .model-year, .marks, .buttons, .viewpoint, .demolished, .loading) { display: none; }
+#photo-mode.plain .photo { -webkit-mask-image: none; mask-image: none; }
+/* With the 3D model: the year slider below the fade, the explanation in a layer above the panel */
+#photo-mode:not(.plain) section { padding-bottom: 4px; }
+#photo-mode section .model-year { margin-top: 7px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 15px; font-weight: 600; color: #fff; }
+#photo-mode .marks { color: #d6d6da; }
+#photo-mode .marks i { background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .4); }
+#photo-mode .buttons { display: flex; justify-content: space-between; }
+#photo-mode .buttons button { height: 44px; padding: 0; color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#photo-mode:not(.plain) .about-photo { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); max-height: calc(100dvh - 304px); overflow: auto; padding: 8px 18px 10px; border-radius: 16px; background: rgb(28 28 30 / .94); line-height: 1.35; } /* 304px: the panel and Terug stay free */
+#photo-mode:not(.plain) .about-photo p:not([hidden]) ~ p { margin-top: 8px; }
+/* A photo we may not publish: its source instead of the photo, and no slider to it */
+#photo-mode .at-source b { display: block; font-weight: 600; color: #fff; }
 .not-here a, .wiki-link a, #photo-mode .at-source a { display: inline-flex; align-items: center; min-height: 44px; }
 .not-here a, #photo-mode .at-source a { display: flex; width: fit-content; } /* on its own line: in the sentence it pulls the lines apart */
+#photo-mode .mix[hidden] + .model-year { margin-top: 0; border-top: 0; }
+/* The tapped building: above the panel too, which stays the same size that way */
+#photo-mode .selected { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px 10px 18px; border-radius: 16px; background: rgb(28 28 30 / .94); }
+#photo-mode section .selected p { margin: 0; font-size: 17px; font-weight: 600; color: #fff; }
+#photo-mode .selected button { min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 600; }
+@media (min-aspect-ratio: 1/1) { /* wide: the panel at the bottom left, the photo beside it at full height */
+  #photo-mode section { right: auto; width: 280px; }
+  #photo-mode:not(.plain) .about-photo { max-height: calc(100dvh - 248px); } /* Terug is beside it here */
+  @media (max-height: 500px) { /* phone held sideways */
+    #photo-mode:not(.plain) .about-photo { right: auto; width: min(520px, calc(100vw - 124px)); padding-block: 6px; line-height: 1.25; } /* wider and closer together: then the explanation fits without scrolling */
+    #photo-mode:not(.plain) .about-photo p:not([hidden]) ~ p { margin-top: 4px; }
+    #photo-mode header p { display: inline; } #photo-mode header .counter { margin-left: 10px; white-space: nowrap; } /* counter beside the year: below it, it disappears behind the open explanation */
+    #photo-mode .selected { left: calc(100% + 8px); right: auto; bottom: 0; width: max-content; max-width: 320px; } /* beside the panel: above it, it covers the title */
+  }
+  #photo-mode.plain section { width: 260px; }
+  #photo-mode.plain header { right: auto; width: 260px; } /* beside the photo, not over it */
+  #photo-mode .photo { -webkit-mask-image: linear-gradient(transparent, #000 16% 84%, transparent), linear-gradient(90deg, transparent, #000 6% 94%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 16% 84%, transparent), linear-gradient(90deg, transparent, #000 6% 94%, transparent); mask-composite: intersect; }
+}
 
 /* Soft edge behind title and footer, so they stay readable on a zoomed-in map too. */
 main::before, main::after { content: ''; position: fixed; left: 0; right: 0; z-index: 1; pointer-events: none; }
