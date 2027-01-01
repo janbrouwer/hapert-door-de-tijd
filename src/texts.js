@@ -25,6 +25,24 @@ export const texts = {
   builtIn: (year) => `Gebouwd in ${year}`,
   builtBetween: (earliest, latest) => `Gebouwd tussen ${earliest} en ${latest}`,
 
+  aerialPhotoOf: (photoYear) => `Luchtfoto ${photoYear}: Beeldmateriaal Nederland`,
+  laterAerialPhoto: (photoYear, year) => `Luchtfoto ${photoYear}, niet uit ${year} (Beeldmateriaal Nederland)`,
+  roofPhoto: (photoYear) => `Daken: luchtfoto ${photoYear} (Beeldmateriaal Nederland)`,
+  aerialPhotoMissing: (year) => `Luchtfoto ${year} is niet beschikbaar`,
+
+  farmhouse: 'Langgevelboerderij',
+  barn: 'Stal',
+  house: 'Woonhuis',
+
+  fileNotLoaded: (path, status) => `${path} kon niet worden geladen (${status})`,
+
+  smoothGroundIncomplete: 'Het gladde maaiveld is onvolledig',
+  noSmoothGround: (message) => `Geen glad maaiveld: ${message}`,
+
+  subsurfaceIncomplete: 'De ondergrond is onvolledig',
+  subsurfaceOtherOrigin: 'de ondergrond heeft een andere oorsprong dan het landschap',
+  noSubsurface: (message) => `Geen ondergrond: ${message}`,
+
   builtThisYear: 'gebouwd',
   photoCount: (n) => `${n} ${n === 1 ? 'foto' : "foto's"}`,
   mentionCount: (n) => `${n} ${n === 1 ? 'vermelding' : 'vermeldingen'}`,
