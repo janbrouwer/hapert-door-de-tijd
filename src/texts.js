@@ -1,7 +1,21 @@
 // Every Dutch text that the code under src/ shows to a visitor, in one place to read and correct. index.html holds its own texts.
 export const texts = {
+  buildingCount: (n) => `${n} ${n === 1 ? 'pand' : 'panden'}`,
+  buildingsInView: (n) => `${texts.buildingCount(n)} in beeld.`,
+  firstCadastralMap: (n) => `De eerste kadasterkaart. ${texts.buildingsInView(n)}`,
+  buildingsLeft: (n) =>
+    n
+      ? `Van de panden uit deze tijd ${n === 1 ? 'staat' : 'staan'} er hier nog ${n}.`
+      : 'Uit deze tijd staat er hier geen pand meer.',
   notBuiltYet: 'Nog niet gebouwd',
   alsoAt: 'ook: ',
+  mapDataInView: 'Kaartgegevens die je nu ziet',
+  mapDataNote: (withoutModel) =>
+    `We hebben de kaartgegevens bewerkt: alleen dit gebied is overgenomen, de vormen zijn eenvoudiger gemaakt en alles is geschikt gemaakt voor deze site.${withoutModel ? ` Van ${withoutModel} panden, vooral nieuwbouw, is er nog geen 3D-model. Die zie je niet. Ook panden die voor ongeveer 2010 zijn gesloopt, ontbreken meestal. De gesloopte panden die je wel ziet, zijn meestal getekend als een blok met een plat dak.` : ''}`,
+  noMapData:
+    'Er zijn nog geen echte kaartgegevens. Je ziet een voorbeeldlandschap: het terrein, de percelen en de panden zijn verzonnen. De verhalen zijn wel echt.',
+  groundLayers: 'Grondlagen',
+  officialLayerNames: 'De officiële namen van de lagen uit GeoTOP.',
   historicalSources: 'Historische bronnen',
   photosShownSmaller: "De foto's op deze site zijn verkleind, maar verder niet veranderd.",
   allSources: 'Alle bronnen op een rij',

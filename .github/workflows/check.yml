@@ -21,7 +21,7 @@ jobs:
       - run: yarn test
       - run: yarn build
       - run: node scripts/check-repo.mjs
-      # The build does not notice a missing file
+      # The build does not notice a missing file: without the landscape files the site shows the made-up demo landscape
       - run: ls dist/data.json dist/graph.json dist/llms.txt dist/wiki/index.html dist/landscape/meta.json dist/subsurface/meta.json
 
   pr-message:

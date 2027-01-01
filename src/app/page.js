@@ -26,5 +26,11 @@ export const timeBar = document.querySelector('.time');
 export const footer = document.querySelector('.footer');
 export const title = document.querySelector('.title');
 
+export const container = $('landscape');
+
 /** This many pixels a tap may move before it is dragging. A finger moves more than a mouse. */
 export const tolerance = (e) => (e.pointerType === 'mouse' ? 6 : 12);
+export const pointerPosition = (e) => {
+  const r = container.getBoundingClientRect();
+  return [e.clientX - r.left, e.clientY - r.top];
+};
