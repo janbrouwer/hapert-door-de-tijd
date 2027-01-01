@@ -3,6 +3,7 @@ import { $, footer, timeBar, title, portraitPhone, landscapePhone, container } f
 import { s, shownView } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { showYear } from './year.js';
+import { showNow } from '../view/now-tab.js';
 import { reselectCells } from '../view/extent.js';
 
 let touched = false; // until then you look where the link says, also when some height still changes while loading
@@ -29,6 +30,7 @@ export const fitLayout = () => {
   const card = null;
   style.setProperty('--sheet', `${open ? $('panel').offsetHeight : card ? card.bottom - card.top : 0}px`);
   tileView.measure();
+  showNow();
   // Covered at the bottom: the time bar, or on an upright phone the panel or the open card
   const top =
     portraitPhone.matches && open

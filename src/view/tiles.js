@@ -11,6 +11,7 @@ import { Boundaries } from './boundaries.js';
 import { sharedUniforms } from './material.js';
 import { Cell } from './cell.js';
 import { makeWalls } from './walls.js';
+import { tileImages } from './tile-images.js';
 import { tileCamera } from './tile-camera.js';
 
 /** Describes the existing cells as 3D Tiles. Levels above maxLevel get no content. */
@@ -89,6 +90,9 @@ export class TileView {
         cell.draw(this.year, this.reconstruction);
         cell.contact?.draw(this.renderer, this.year);
         cell.group.userData.owner = cell;
+        this.loadPhoto(cell, true);
+        if (n === this.target.n) this.requestOldMap(cell);
+        this.loadRelief(cell);
         const group = new THREE.Group();
         group.add(cell.group);
         return group;
@@ -170,6 +174,9 @@ export class TileView {
         this.failed = true;
         this.pending.delete(`${n}/${x / size}/${y / size}`);
       });
+    // A cell from memory has often given up its old map: ask again right away, because the new land waits for it
+    const wanted = new Set(squares.map(String));
+    for (const cell of this.cells()) if (wanted.has(String([cell.x0, cell.y0, cell.size]))) this.requestOldMap(cell);
   }
 
   /** Returns a test whether a cell [x, y, size] is in memory already. */
@@ -215,6 +222,7 @@ export class TileView {
     for (const cell of this.cells()) {
       cell.draw(year, reconstruction);
       cell.contact?.draw(this.renderer, year);
+      this.loadRelief(cell);
     }
   }
 
@@ -247,6 +255,7 @@ export class TileView {
 
   swap(view) {
     if (this.previous) {
+      this.carryOver(this.previousCells, view);
       this.scene.remove(this.previous);
       this.previous = this.previousCells = null;
     } // before forgetOldMaps and cleanUpCells: those clean up the old images
@@ -259,6 +268,11 @@ export class TileView {
     this.tiles.group.visible = true;
     this.ready = true;
     this.setYear(this.year, this.reconstruction);
+    this.forgetOldMaps([...this.cells(true)]); // what left the view with the previous extent
+    for (const cell of this.cells(true)) {
+      this.requestOldMap(cell);
+      this.loadPhoto(cell, !!this.next);
+    } // only now the sharp photo, not for the coarse in between step
     this.onSwap?.();
   }
 
@@ -280,7 +294,7 @@ export class TileView {
     this.aim(this.loadCamera, { ...view, x: (x0 + x1) / 2, y: (y0 + y1) / 2, scale: 2 * Math.max(x1 - x0, y1 - y0) });
     this.tiles.setResolutionFromRenderer(this.loadCamera, this.renderer);
     this.tiles.update();
-    if (!this.ready && this.complete() && !(moving && this.loses(view))) this.swap(view);
+    if (!this.ready && this.complete() && this.imagesLoaded(view) && !(moving && this.loses(view))) this.swap(view);
     if (this.next && (this.ready || this.failed)) this.select(this.next);
     if (!this.previous) this.cleanUpCells();
     this.aim(this.camera, view);
@@ -295,7 +309,10 @@ export class TileView {
       this.track?.follow(this.camera, view.scale, (this.camera.top - this.camera.bottom) / this.viewHeight);
       this.trees?.follow(this, view);
       this.render();
+      this.followDetail(view);
     }
+    const reported = this.reported;
+    if (this.oldMapInView() !== reported) this.onOldMapImage?.();
   }
 
   /** With the comparison open: twice the same image, each on one side of the line, with another time. */
@@ -333,4 +350,4 @@ export class TileView {
     }
   }
 }
-Object.assign(TileView.prototype, tileCamera);
+Object.assign(TileView.prototype, tileImages, tileCamera);

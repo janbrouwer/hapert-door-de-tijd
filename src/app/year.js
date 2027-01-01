@@ -9,6 +9,7 @@ import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
 import { selectYear } from './slider.js';
 import { showShape, showLegend } from '../view/view-modes.js';
+import { showBaseMap } from '../view/base-map.js';
 import { inExtent, reselectCells } from '../view/extent.js';
 import { fly, flyToGroup } from '../view/flight.js';
 import { sourceSeries } from '../places/source-label.js';
@@ -86,6 +87,7 @@ export function setYear(year) {
   tileView.setYear(year, reconstruction);
   showShape();
   showLegend();
+  showBaseMap();
   showYear();
 }
 export function showYear() {
