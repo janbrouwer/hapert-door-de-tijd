@@ -8,6 +8,7 @@ import { tileView } from './view/landscape-view.js';
 import { timeline, general } from './stories/timeline.js';
 import { spots } from './places/spots.js';
 import { labels, markSelection } from './places/markers.js';
+import { photoMode } from './photos/stand-here.js';
 import { dismiss, storyRow, closeCard, openCard, selectBuilding } from './stories/open-card.js';
 import { follow } from './stories/follow.js';
 import { setArrows, followSlider } from './app/slider.js';
@@ -59,6 +60,7 @@ if (linkBuilding) {
 draw();
 
 window.viewer = {
+  photoMode,
   s,
   tileView,
   setYear,

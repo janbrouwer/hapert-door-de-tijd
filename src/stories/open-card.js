@@ -1,17 +1,20 @@
 // Opens and closes a card in the row or in the fixed spot, and keeps the selection right.
+import { photoNearestYear } from './place-photos.js';
 import { makeStoryRow } from './story-row.js';
 import { icon } from '../photos/viewpoints.js';
 import { texts } from '../texts.js';
 import { sharedUniforms } from '../view/material.js';
 import { groundUniforms } from '../view/subsurface.js';
 import { $, narrow, landscapePhone, el, phone } from '../app/page.js';
-import { subsurface } from '../app/load.js';
+import { data, sources, subsurface } from '../app/load.js';
 import { s } from '../app/state.js';
 import { tileView } from '../view/landscape-view.js';
 import { timeline } from './timeline.js';
 import { spotOf } from '../places/spots.js';
 import { thumbnailOf } from '../places/images.js';
 import { markSelection } from '../places/markers.js';
+import { setImage, setStandButton, yearLine, photoSource } from '../photos/card-photo.js';
+import { showLarge } from '../photos/stand-here.js';
 import { cardContent } from './card-content.js';
 import { allButton, follow, showFollow } from './follow.js';
 import { step, restTimer, followSlider } from '../app/slider.js';
@@ -24,7 +27,7 @@ import { followSize, fitLayout } from '../app/layout.js';
 export const storyRow = makeStoryRow($('story-row'), {
   select: (k) => openCard(k),
   image: (k) => thumbnailOf(k.photo),
-  content: (k) => cardContent(k, { step, closeButton, allButton, follow, flyToCard, openCard, followSize }),
+  content: (k) => cardContent(k, { step, closeButton, allButton, follow, flyToCard, openCard, showLarge, followSize }),
   center: () => narrow.matches,
   onlyOpen: () => landscapePhone.matches,
 });
@@ -35,6 +38,21 @@ const closeButton = () =>
     { type: 'button', className: 'close', ariaLabel: texts.close, onclick: dismiss },
     icon('m5 5 10 10m0-10L5 15'),
   );
+
+/** The photo on the open card of the place follows the slider. The card itself stays: fold-outs stay open and you stay where you had scrolled. */
+export function refreshPhoto() {
+  const k = s.selection?.card;
+  const card = k?.about === true ? storyRow.card() : undefined;
+  const button = card?.querySelector('.enlarge');
+  if (!button) return;
+  const id = s.follow.photo ?? photoNearestYear(k.item, s.year, data);
+  if (!id || id === button.dataset.photo) return;
+  setImage(button, id);
+  const standButton = card.querySelector('.stand-here');
+  if (standButton) setStandButton(standButton, id);
+  card.querySelector('.photo-year').textContent = yearLine(sources[id]);
+  card.querySelector('.photo-source').replaceChildren(...photoSource(id));
+}
 
 /** Nothing selected any more. Our own idea is only off as long as the card says so. */
 export const clearSelection = () => {

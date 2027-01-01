@@ -153,7 +153,7 @@ Check at De Zwaan:
 | Plan | edges of walls and roofs on a 0.5 m grid, with the BAG outline (margin 0.3 to 0.6 m) | `certain` |
 | Heights (in `shape.parts`) | margin 0.2 to 0.5 m | `certain` or `probable`, see per part |
 | Roof of the apse (the east end of the choir) | point at 12.5 m. With 15.1 m, the ridge of the choir, the roof as a whole came out about 1.3 to 1.6 m higher than AHN2, AHN3 and AHN4 measure; with 12.5 m the difference is under 0.1 m | `probable` |
-| Camera of the photo of 2017 (`commons-sint-severinuskerk-hapert`) | computed back from ten points on roofs and facades; the points differ at most 8 pixels (about 0.4 m). | `probable` |
+| Camera of the photo of 2017 (`commons-sint-severinuskerk-hapert`) | computed back from ten points on roofs and facades; the points differ at most 8 pixels (about 0.4 m). Too coarse for "Ga hier staan" | `probable` |
 
 - Not drawn: roof overhang, gutters, speklagen (light bands in the wall), boogfriezen (rows of small arches under the roof edge), blind fields (shallow niches without a window), the stairs next to the choir, ball and cross on the turret, the plank door on the south side of the annex under the entrance roof, the second window that on the photo seems to belong to the chapel but by the measures falls outside it
 
@@ -234,7 +234,7 @@ Check at De Zwaan:
 
 | Starting point | Value or basis | Certainty |
 |---|---|---|
-| Scale and camera: the aerial photo `commons-sigarenfabriek-claassen`, with a computed position of the plane | uses points of known place: the roofs of Lindenstraat 6, 8 and 10 and the boundary between the road behind the factory and the parcel, on today's cadastral map. Assumed: the light flat roof runs up to that boundary. Direction computed, but the distance to the plane can be about 70 m off | `probable` |
+| Scale and camera: the aerial photo `commons-sigarenfabriek-claassen`, with a computed position of the plane | uses points of known place: the roofs of Lindenstraat 6, 8 and 10 and the boundary between the road behind the factory and the parcel, on today's cadastral map. Assumed: the light flat roof runs up to that boundary. The position for "Ga hier staan" was computed again afterwards, with the factory itself too: about 220 m from the factory and 115 m above the ground. Direction computed, but the distance to the plane can be about 70 m off | `probable` |
 | Place | `location.rd` is the point 19.5 m from the northeast corner, along the facade and to the back. The facade faces north, a bit east (14.2 degrees on the compass). Can be 3 m off | `probable` |
 | Windows, doors, front and the dark band with the name | drawn after the aerial photo and the photos from the Facebook group | `probable` |
 | Years | front building and halls from 1935, sloped roof up to 1968, third storey and raised side wall from 1969. None of these years is known: they are limits that fit the photos and the tender of 1934 | `choice` |

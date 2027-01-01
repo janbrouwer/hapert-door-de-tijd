@@ -306,9 +306,16 @@ export class TileView {
     this.aim(this.camera, view);
     const own = this.ownCamera?.();
     if (own) {
+      // Photo mode looks over the ground from close by: there every cell at its largest
+      if (this.ready && this.ownPhoto !== this.shown) {
+        this.ownPhoto = this.shown;
+        this.loadPhotos();
+      }
+      this.track?.followPhoto();
       this.trees?.follow(this, view, own.userData.eye);
       this.renderer.render(this.scene, own);
     } else {
+      this.ownPhoto = null;
       this.aim(this.camera, view); // ownCamera() may have just closed photo mode, and then the camera has moved
       this.parcels?.follow(this.camera, view.scale);
       this.boundaries?.follow(this.camera, view.scale, (this.camera.top - this.camera.bottom) / this.viewHeight);

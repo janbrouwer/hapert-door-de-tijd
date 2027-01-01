@@ -63,6 +63,32 @@
 
 <dialog id="sources" aria-labelledby="sources-heading"><div class="dialog-header"><h2 id="sources-heading">Bronnen</h2><button type="button" data-close>Sluiten</button></div><div id="sources-content"></div></dialog>
 
+<dialog id="photo-mode" aria-labelledby="photo-mode-name">
+  <img class="haze" alt=""><img class="photo" alt="">
+  <div class="shadow"></div>
+  <header><h2 id="photo-mode-name"></h2><p></p><p class="counter"></p></header>
+  <button type="button" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg>Terug</button>
+  <button type="button" class="arrow previous" aria-label="Vorige foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg></button>
+  <button type="button" class="arrow next" aria-label="Volgende foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></button>
+  <section aria-label="Van foto naar nu">
+    <div class="ends"><span class="year-number"></span><span>3D-model</span></div>
+    <input class="mix" type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Schuif tussen foto en 3D-model">
+    <p class="model-year">3D-model in <span></span></p>
+    <input class="years" type="range" step="1" autocomplete="off" aria-label="Jaar van het 3D-model">
+    <div class="marks" aria-hidden="true"><i></i><span class="start"></span><span class="center">1950</span><span class="end">Nu</span></div>
+    <div class="buttons"><button type="button" class="about" aria-expanded="false" aria-controls="photo-mode-about">Over deze foto</button><button type="button" class="reset-year">Jaar van de foto</button></div>
+    <div class="about-photo" id="photo-mode-about">
+      <p class="at-source" hidden><b></b> <span></span> <a target="_blank" rel="noopener"></a></p>
+      <p class="demolished">Van sommige gesloopte gebouwen weten we te weinig. Die staan niet in het 3D-model.</p>
+      <p class="photo-source"><span class="creator"></span>, <a class="rights" target="_blank" rel="noopener"></a></p>
+      <p class="viewpoint"></p>
+    </div>
+    <div class="selected" hidden><p role="status"></p><button type="button">Bekijk op de kaart</button></div>
+    <p class="loading" role="status">Het landschap laadt nog.</p>
+    <p class="broken" role="status" hidden>De foto kon niet worden geladen.</p>
+  </section>
+</dialog>
+
 <script>
 // An error before the viewer runs means that something did not load. After that src/view/draw.js looks after the landscape
 for (const kind of ['error', 'unhandledrejection']) addEventListener(kind, (e) => {

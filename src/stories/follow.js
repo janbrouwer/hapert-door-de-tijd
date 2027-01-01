@@ -10,7 +10,7 @@ import { s } from '../app/state.js';
 import { general, onSlider, currentRow } from './timeline.js';
 import { mainSpot, spotAddresses, buildingName, spotOf } from '../places/spots.js';
 import { markSelection } from '../places/markers.js';
-import { openCard, storyRow } from './open-card.js';
+import { openCard, refreshPhoto, storyRow } from './open-card.js';
 import { restTimer, followSlider } from '../app/slider.js';
 import { setYear, showYear } from '../app/year.js';
 import { keepVisible } from '../view/flight.js';
@@ -68,6 +68,7 @@ export function follow(p, { card, evidence, moveSlider = true } = {}) {
   if (storyCard)
     setYear(storyCard.year); // after openCard: that clears the selected ground layer, otherwise setYear stops following
   else if (!requested && s.year !== year) setYear(year); // a place with only one card: the year of the link stays
+  refreshPhoto(); // the card was made before the year jumped
   if (moveSlider) keepVisible(p);
 }
 
@@ -113,6 +114,7 @@ function showAllCards(open, { focus } = {}) {
 landscapePhone.addEventListener('change', turnRow);
 /** With the photo open the row waits until it is closed. Rebuilding earlier gives the building in the comparison a color, and then the button that must get the focus back disappears. */
 function turnRow() {
+  if ($('photo-mode').open) return $('photo-mode').addEventListener('close', turnRow, { once: true }); // turning twice adds the same function only once
   if (!s.follow) return;
   const had = ['.enlarge', '.stand-here', 'h2'].find((button) => document.activeElement?.matches(button));
   showAllCards(landscapePhone.matches || s.follow.visible === s.follow.cards);
