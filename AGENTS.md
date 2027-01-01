@@ -20,6 +20,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
+| The knowledge graph | `scripts/graph.mjs` |
 | A check of the data | `scripts/data.mjs`, `scripts/data/`, `test/scripts/data/` |
 | A check of the repository | `scripts/check-repo.mjs`, `test/scripts/check-repo.test.mjs` |
 
@@ -37,6 +38,8 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn check` | only check the data; also fails when `SOURCES.md` is out of date |
 | `yarn test` | run all tests |
 | `yarn format`, `yarn lint` | JavaScript and CSS: `yarn format` writes, `yarn lint` checks |
+| `yarn graph <id>` | print everything known about one record; run `yarn data` first; the first letters of an id list the ids that start the same |
+| `node scripts/graph.mjs` | write `public/graph.json` and `public/llms.txt` from `public/data.json` |
 | `yarn build` | make the whole site in `dist/` |
 | `yarn preview` | serve `dist/` on this computer |
 | `yarn vite preview --host` | look at `dist/` on a phone in the same network |

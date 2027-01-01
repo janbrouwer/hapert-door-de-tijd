@@ -12,13 +12,14 @@
   "scripts": {
     "data": "node scripts/data.mjs",
     "check": "node scripts/data.mjs --check",
-    "dev": "yarn data && vite",
-    "build": "yarn data && vite build",
+    "dev": "yarn data && node scripts/graph.mjs && vite",
+    "build": "yarn data && node scripts/graph.mjs && vite build",
     "preview": "vite preview",
     "postinstall": "git config core.hooksPath .githooks || true",
     "format": "biome check --write .",
     "lint": "biome ci --error-on-warnings .",
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "graph": "node scripts/context.mjs"
   },
   "dependencies": {
     "3d-tiles-renderer": "0.5.5",
