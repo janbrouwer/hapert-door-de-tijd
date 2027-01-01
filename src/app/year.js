@@ -1,21 +1,78 @@
 // Setting the year, and the lines below it: how many buildings, what changed, and the group that lights up.
-import { existsIn, yearText } from './time.js';
+import { existsIn, yearText, positionOfYear, countChanges } from './time.js';
 import { PHOTO_YEARS } from '../landscape/aerial-photo.js';
 import { texts } from '../texts.js';
-import { $ } from './page.js';
-import { stories, cadastreYear, countedBuildings, subsurface, smooth, demo } from './load.js';
+import { sharedUniforms } from '../view/material.js';
+import { NOW, $, el } from './page.js';
+import { stories, cadastreYear, countedBuildings, subsurface, smooth, demo, sources } from './load.js';
 import { s } from './state.js';
 import { tileView } from '../view/landscape-view.js';
+import { selectYear } from './slider.js';
+import { showShape, showLegend } from '../view/view-modes.js';
 import { inExtent, reselectCells } from '../view/extent.js';
+import { fly, flyToGroup } from '../view/flight.js';
+import { sourceSeries } from '../places/source-label.js';
 
 /** Only what you see counts. That way you walk through the history of a single yard. */
 const inView = () => {
   const visible = tileView.onScreen(s.view);
   return (p) => inExtent(p) && visible(p);
 };
+/** Years in which something changes anywhere in the area, also when the year is uncertain. Not only in view: then the number would change with the zoom. */
+function changes() {
+  const years = new Set([...stories.map((m) => m.year), cadastreYear]);
+  for (const p of countedBuildings) {
+    if (p.from > cadastreYear && Number.isFinite(p.from)) years.add(p.from);
+    if (p.to > cadastreYear && p.to <= NOW) years.add(p.to);
+  }
+  return [...years].sort((a, b) => a - b);
+}
+const lastChange = () =>
+  changes()
+    .filter((j) => j <= s.year)
+    .pop();
+
+/** The buildings tapped below the year light up. group: { kind: 'from' or 'to', year }, or null. */
+export function setGroup(group) {
+  s.group = group;
+  sharedUniforms.uHighlightYears.value.set(
+    group?.kind === 'from' ? group.year : 0.5,
+    group?.kind === 'to' ? group.year : 0.5,
+  );
+}
+export function selectGroup(kind) {
+  const line = $('change');
+  const hadFocus = line.contains(document.activeElement);
+  if (s.group) {
+    const { year, backTo, flownTo } = s.group;
+    setGroup(null);
+    selectYear(year);
+    if (Object.keys(flownTo).every((k) => flownTo[k] === s.view[k])) fly(backTo); // looked further yourself: then you stay there
+  } else {
+    const year = lastChange();
+    const group = countedBuildings.filter((p) => p[kind] === year);
+    const backTo = { ...s.view };
+    setGroup({ kind, year });
+    selectYear(year);
+    flyToGroup(group);
+    Object.assign(s.group, { backTo, flownTo: { ...s.view } });
+  }
+  if (hadFocus) (line.querySelector(`[data-kind="${kind}"]`) ?? line.querySelector('button') ?? $('landscape')).focus(); // the button with the focus has been replaced
+}
+function groupButton(kind, ...content) {
+  const button = el('button', { type: 'button', onclick: () => selectGroup(kind) }, ...content);
+  button.dataset.kind = kind;
+  return button;
+}
+/** Only replace when something else comes: this runs at every slide, and the focus must stay. */
+function setLine(...parts) {
+  const next = el('span', {}, ...parts);
+  if ($('change').innerHTML !== next.innerHTML) $('change').replaceChildren(...next.childNodes);
+}
 
 export function setYear(year) {
   if (year !== s.year) s.oldMapGone = false;
+  if (s.group && year !== s.group.year) setGroup(null);
   if (year >= PHOTO_YEARS[0]) s.manual = null;
   s.year = year;
   const story = stories.find((m) => m.year === year);
@@ -27,6 +84,8 @@ export function setYear(year) {
     reselectCells();
   } // at another height other cells come into view
   tileView.setYear(year, reconstruction);
+  showShape();
+  showLegend();
   showYear();
 }
 export function showYear() {
@@ -46,4 +105,50 @@ export function showYear() {
         ? texts.firstCadastralMap(inSight.length)
         : texts.buildingsLeft(inSight.length)
       : texts.buildingsInView(inSight.length);
+  $('slider').value = Math.round(positionOfYear(year, NOW, cadastreYear) * 1000);
+  $('slider').setAttribute('aria-valuetext', headline);
+  const last = lastChange();
+  const counts = countChanges(countedBuildings, last);
+  const parts = [
+    ['from', texts.added],
+    ['to', texts.removed],
+  ]
+    .filter(([kind]) => counts[kind].count)
+    .map(([kind, word]) => [
+      kind,
+      texts.withUncertain(`${texts.buildingCount(counts[kind].count)} ${word}`, counts[kind]),
+    ]);
+  setLine(
+    ...(s.group
+      ? [groupLine()]
+      : story
+        ? [texts.storySource(sourceSeries([story.source].flat().map((b) => sources[b])).map((r) => r.text))]
+        : last <= cadastreYear
+          ? [
+              year === cadastreYear
+                ? demo
+                  ? texts.allOfCadastralMap
+                  : texts.vanishedBuildingsMissing
+                : texts.noChangesAfter(cadastreYear),
+            ]
+          : [
+              last === year ? texts.changesThisYear : texts.lastChangeIn(last),
+              ...parts.flatMap(([kind, text], i) => [i ? ', ' : null, s.follow ? text : groupButton(kind, text)]),
+            ]),
+  );
+}
+
+/** As long as a group lights up: a pressed button with a cross. */
+function groupLine() {
+  const { kind, year } = s.group;
+  const counts = countChanges(countedBuildings, year)[kind];
+  const n = counts.count;
+  const text = kind === 'to' ? texts.lastSeen(n) : texts.newBuildings(n);
+  const button = groupButton(
+    kind,
+    texts.withUncertain(text, counts),
+    el('span', { ariaHidden: 'true', textContent: '\u00a0✕' }),
+  );
+  button.setAttribute('aria-pressed', 'true');
+  return button;
 }

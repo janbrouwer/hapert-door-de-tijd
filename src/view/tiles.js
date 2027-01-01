@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { TilesRenderer } from '3d-tiles-renderer';
 import { BaseRegion, LoadRegionPlugin } from '3d-tiles-renderer/plugins';
 import { cellExists, coveredBySquares, squaresBox, touches } from '../landscape/boundary.js';
+import { Boundaries } from './boundaries.js';
 import { sharedUniforms } from './material.js';
 import { Cell } from './cell.js';
 import { makeWalls } from './walls.js';
@@ -106,6 +107,10 @@ export class TileView {
     // What was in view longer ago leaves memory
     this.tiles.lruCache.minSize = 64;
     this.tiles.lruCache.maxSize = 160;
+    if (landscape.meta.lines) {
+      this.boundaries = new Boundaries(landscape.meta.lines, landscape);
+      this.scene.add(this.boundaries.group);
+    }
     this.disposed = [];
     this.tiles.addEventListener('dispose-model', ({ scene }) =>
       scene.traverse((o) => {
@@ -187,6 +192,17 @@ export class TileView {
   /** The cells on screen now: while a new extent loads still the previous ones. */
   inView() {
     return this.previous ? this.previousCells : this.ready ? [...this.cells(true)] : [];
+  }
+
+  /** Runs run with the values of the right of the line, and then puts everything back. */
+  withComparison(run) {
+    const old = Object.keys(this.comparison.uniformValues).map((k) => [k, sharedUniforms[k].value]);
+    try {
+      for (const [k, v] of Object.entries(this.comparison.uniformValues)) sharedUniforms[k].value = v;
+      return run();
+    } finally {
+      for (const [k, v] of old) sharedUniforms[k].value = v;
+    }
   }
 
   setYear(year, reconstruction) {

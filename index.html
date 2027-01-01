@@ -12,7 +12,7 @@
 </head>
 <body>
 <main>
-  <div id="landscape" class="landscape" tabindex="0" role="application" aria-label="3D-landschap."></div>
+  <div id="landscape" class="landscape" tabindex="0" role="application" aria-label="3D-landschap. Met het toetsenbord: pijltjes, plus en min."></div>
 
   <header class="title">
     <h1>Hapert door de tijd</h1>
@@ -21,10 +21,29 @@
     <p id="load-failed" class="loading" role="alert" hidden>Het landschap kon niet worden geladen. Probeer het later nog eens.</p>
   </header>
 
+  <button type="button" id="settings" class="button glass" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>Weergave</button>
+
   <section id="panel" class="panel glass" aria-label="Weergave" hidden>
+    <div id="view-modes" class="segments" role="group" aria-label="Weergave"></div>
+    <p id="shape" class="explanation" hidden></p>
+    <div id="legend"></div>
+    <div class="row">
+      <label for="factor">Hoogte</label>
+      <input id="factor" type="range" min="1" max="10" step="1">
+      <output id="factor-value"></output>
+    </div>
   </section>
 
+  <div class="navigation">
+    <button type="button" id="compass" class="icon glass round" aria-label="Noorden boven"><svg viewBox="0 0 20 20" aria-hidden="true"><g><path class="north" d="M10 2.5 13 10H7z"/><path class="south" d="M10 17.5 7 10h6z"/></g></svg></button>
+    <button type="button" id="tilt" class="icon glass round" aria-label="Van boven bekijken">2D</button>
+    <div class="zoom glass"><button type="button" id="zoom-in" aria-label="Inzoomen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button type="button" id="zoom-out" aria-label="Uitzoomen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button></div>
+  </div>
+
+  <div id="labels" class="labels"></div>
+
   <section class="time glass" aria-label="Verhalen en tijd">
+    <div class="scale"><input id="slider" type="range" min="0" max="1000" step="1" aria-label="Tijd"><div id="anchors" aria-hidden="true"></div></div>
   </section>
 
   <footer class="footer"><button type="button" id="open-sources">Bronnen</button><p id="attribution"></p></footer>

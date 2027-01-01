@@ -1,14 +1,53 @@
 // Every Dutch text that the code under src/ shows to a visitor, in one place to read and correct. index.html holds its own texts.
 export const texts = {
+  raisedGroundColor: 'Waar mensen later grond hebben neergelegd, kan de kleur zijn overgenomen van de grond ernaast.',
+  reconstructionNote: (isColored) =>
+    `Reconstructie, gebaseerd op de hoogte van nu.${isColored ? ' Planten en water zie je niet.' : ''}`,
+  landscapeShape: (isSmooth, isLowered) =>
+    `Het landschap heeft de hoogte van nu, ${isSmooth ? 'maar dan gladgestreken, zodat de wegen, sloten en bulten van nu wegvallen' : 'met de wegen en sloten van nu'}.${isLowered ? ' De lagen die er later bij kwamen, hebben we weggehaald.' : ''}`,
   buildingCount: (n) => `${n} ${n === 1 ? 'pand' : 'panden'}`,
+  withUncertain: (text, { count, uncertain }) =>
+    uncertain ? `${text} (${uncertain === count ? 'jaar onzeker' : `${uncertain} met onzeker jaar`})` : text,
   buildingsInView: (n) => `${texts.buildingCount(n)} in beeld.`,
   firstCadastralMap: (n) => `De eerste kadasterkaart. ${texts.buildingsInView(n)}`,
   buildingsLeft: (n) =>
     n
       ? `Van de panden uit deze tijd ${n === 1 ? 'staat' : 'staan'} er hier nog ${n}.`
       : 'Uit deze tijd staat er hier geen pand meer.',
+  added: 'erbij',
+  removed: 'gesloopt',
   notBuiltYet: 'Nog niet gebouwd',
+  sourcePrefix: 'Bron: ',
+  storySource: (names) => `${texts.sourcePrefix}${names.join(' en ')}`,
+  allOfCadastralMap: 'Alles wat op de kadasterkaart staat',
+  vanishedBuildingsMissing: 'Verdwenen panden staan er nog niet bij',
+  noChangesAfter: (year) => `Na ${year} nog geen veranderingen bekend`,
+  changesThisYear: 'In dit jaar in heel Hapert: ',
+  lastChangeIn: (year) => `Laatste verandering in heel Hapert, in ${year}: `,
+  lastSeen: (n) => `${texts.buildingCount(n)} voor het laatst te zien`,
+  newBuildings: (n) => `${n} ${n === 1 ? 'nieuw pand' : 'nieuwe panden'}`,
   alsoAt: 'ook: ',
+  prehistory: 'Oertijd',
+  now: 'Nu',
+  landscapeView: 'Landschap',
+  certaintyView: 'Zekerheid',
+  periodView: 'Bouwperiode',
+  subsurfaceView: 'Grondlagen',
+  certainLegend: 'Zeker',
+  probableLegend: 'Waarschijnlijk',
+  possibleLegend: 'Mogelijk',
+  reconstructionLegend: 'Reconstructie',
+  groundColorLegend: () =>
+    `Je ziet de kleur van de grondlaag die toen bovenop lag. Dat weten we uit GeoTOP, een bodemmodel van TNO. De grenzen kloppen ongeveer. In de lijst hieronder staan bij elke grondlaag twee kleuren: links de kleur op het landschap, rechts de kleur aan de rand van het gebied. ${texts.raisedGroundColor}`,
+  geotopLegend: (isColored, depth, isLowered) =>
+    `${isColored ? 'GeoTOP verdeelt' : 'Dit komt uit GeoTOP, een bodemmodel van TNO. Het verdeelt'} de bodem in blokken van 100 bij 100 meter. Het gaat tot ${depth} meter onder NAP (ongeveer zeeniveau).${isLowered ? ' Sommige lagen, zoals stuifzand, werden later nog dikker. We tekenen ze hier al zo dik als ze uiteindelijk werden.' : ''}`,
+  soil: 'Bodem',
+  coverSand: 'Dekzand',
+  riverSand: 'Rivierzand en grind',
+  schematicExample: 'Dit is een getekend voorbeeld. Het komt niet uit het bodemmodel van TNO (GeoTOP).',
+  zoomOutForLayers: 'Zoom uit tot je de rand van het gebied ziet: daar zie je de grondlagen onder elkaar.',
+  viewAtSlant: 'Schuin bekijken',
+  viewFromAbove: 'Van boven bekijken',
   mapDataInView: 'Kaartgegevens die je nu ziet',
   mapDataNote: (withoutModel) =>
     `We hebben de kaartgegevens bewerkt: alleen dit gebied is overgenomen, de vormen zijn eenvoudiger gemaakt en alles is geschikt gemaakt voor deze site.${withoutModel ? ` Van ${withoutModel} panden, vooral nieuwbouw, is er nog geen 3D-model. Die zie je niet. Ook panden die voor ongeveer 2010 zijn gesloopt, ontbreken meestal. De gesloopte panden die je wel ziet, zijn meestal getekend als een blok met een plat dak.` : ''}`,
