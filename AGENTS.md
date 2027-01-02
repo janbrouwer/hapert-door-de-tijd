@@ -20,11 +20,15 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | I want to change | Start in |
 |---|---|
 | A record | `data/places/`, `data/sources/`, `data/stories.yaml` |
+| A record: keys, and the order of work | [data.md](docs/data.md), [data-places.md](docs/data-places.md), [data-sources.md](docs/data-sources.md), [add-knowledge](.agents/skills/add-knowledge/SKILL.md) |
+| Something sent in with an issue | [handle-contribution](.agents/skills/handle-contribution/SKILL.md) |
 | A text on screen | `src/texts.js`, `index.html` |
 | The viewer | `src/` |
 | The viewer: what goes in which folder, and why it works as it does | [architecture.md](docs/architecture.md), [architecture-landscape.md](docs/architecture-landscape.md) |
 | A 3D model | `src/landscape/models.js`, `shape` in the record of the place, [data-models.md](docs/data-models.md) |
+| A 3D model: the order of work, and what each model rests on | [model-lost-building](.agents/skills/model-lost-building/SKILL.md), [models.md](docs/models.md) |
 | A photo viewpoint | `viewpoint` in the record of the photo, `pipeline/photo_pose.py` |
+| A photo viewpoint: the order of work | [place-photo-viewpoint](.agents/skills/place-photo-viewpoint/SKILL.md) |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
 | The landscape files | `pipeline/`, [pipeline.md](docs/pipeline.md) |
@@ -111,6 +115,7 @@ Change these only with a reason in the pull request.
 - At most 400 lines in a code or test file, 16,000 characters in a Markdown file. Longer only with `Limit <number> lines: <why it stays one file>` (or `characters`) in the first ten lines.
 - Docs are lists and tables, with only what a reader acts on or would get wrong without it.
 - Never add a `CLAUDE.md` or `.claude/CLAUDE.md`: Claude Code then stops reading this file. The repository check refuses both.
+- `.claude/skills` is a link to `.agents/skills/` for Claude Code, never a folder of its own.
 
 ## Commits and pull requests
 
@@ -180,7 +185,7 @@ What no check sees:
   - an image or other binary file outside `public/` (not `docs/viewer.jpg`)
   - a mail address or the path of a home folder; an em or en dash
   - a code file (not HTML) or hook without an opening comment; a file over its length limit
-  - Markdown outside `docs/*.md`, `README.md`, `AGENTS.md`, `SOURCES.md` and `data/LICENSE.md`
+  - Markdown outside `docs/*.md`, `.agents/skills/`, `README.md`, `AGENTS.md`, `SOURCES.md` and `data/LICENSE.md`
   - a doc that names, in backticks and with its folder, a file that no longer exists, or a name behind it
   - a test that `yarn test` never runs
 - no `data.json` in `dist/`
