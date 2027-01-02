@@ -1,5 +1,5 @@
 // Old topographic maps of the Kadaster (Topotijdreis), straight from the open tile service of Esri Nederland.
-// One service per year, in RD, tiles of 256 pixels with row 0 in the north.
+// One service per year, in RD, tiles of 256 pixels with row 0 in the north. Which years show something new here is worked out by yarn old-maps.
 import found from './old-maps.json' with { type: 'json' };
 import { fetchUrl } from './aerial-photo.js';
 import { texts } from '../texts.js';

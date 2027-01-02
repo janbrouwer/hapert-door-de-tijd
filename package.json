@@ -24,10 +24,12 @@
     "wiki": "node scripts/wiki.mjs",
     "area": "uv run pipeline/area.py",
     "landscape": "uv run pipeline/landscape.py",
+    "geotop": "uv run pipeline/geotop.py",
     "land-use": "uv run pipeline/land_use.py",
     "relief": "uv run pipeline/relief.py",
     "addresses": "node pipeline/addresses.mjs",
     "demolished": "uv run pipeline/demolished.py",
+    "old-maps": "node pipeline/old-maps.mjs",
     "demo": "node pipeline/demo-landscape.mjs"
   },
   "dependencies": {
