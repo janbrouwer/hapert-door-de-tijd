@@ -30,7 +30,8 @@
     "addresses": "node pipeline/addresses.mjs",
     "demolished": "uv run pipeline/demolished.py",
     "old-maps": "node pipeline/old-maps.mjs",
-    "demo": "node pipeline/demo-landscape.mjs"
+    "demo": "node pipeline/demo-landscape.mjs",
+    "photo-pose": "uv run pipeline/photo_pose.py"
   },
   "dependencies": {
     "3d-tiles-renderer": "0.5.5",

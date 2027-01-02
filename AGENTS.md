@@ -24,6 +24,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | The viewer | `src/` |
 | The viewer: what goes in which folder, and why it works as it does | [architecture.md](docs/architecture.md), [architecture-landscape.md](docs/architecture-landscape.md) |
 | A 3D model | `src/landscape/models.js`, `shape` in the record of the place, [data-models.md](docs/data-models.md) |
+| A photo viewpoint | `viewpoint` in the record of the photo, `pipeline/photo_pose.py` |
 | The wiki | `scripts/wiki.mjs`, `scripts/wiki/` |
 | The knowledge graph | `scripts/graph.mjs` |
 | The landscape files | `pipeline/`, [pipeline.md](docs/pipeline.md) |
@@ -53,6 +54,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn preview` | serve `dist/` on this computer |
 | `yarn vite preview --host` | look at `dist/` on a phone in the same network |
 | `node scripts/check-repo.mjs` | look for what may never be committed |
+| `yarn photo-pose` | compute where a photographer stood; subcommands at the top of `pipeline/photo_pose.py` |
 | `uv run pipeline/thumbnails.py` | make `public/images/thumbnails/` again after adding or changing an image; commit the result |
 
 ## Settled decisions
