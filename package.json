@@ -23,6 +23,7 @@
     "graph": "node scripts/context.mjs",
     "wiki": "node scripts/wiki.mjs",
     "area": "uv run pipeline/area.py",
+    "landscape": "uv run pipeline/landscape.py",
     "land-use": "uv run pipeline/land_use.py",
     "relief": "uv run pipeline/relief.py",
     "addresses": "node pipeline/addresses.mjs",
