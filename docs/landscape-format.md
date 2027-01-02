@@ -28,6 +28,7 @@ What a program that writes, or code that reads, `public/landscape/` and `public/
 | `public/landscape/smooth.bin` | with `smooth` |
 | `public/landscape/parcels.json` | with `hasParcels` |
 | `public/landscape/addresses.json` | no |
+| `public/landscape/demolished.json` | no; input for `yarn demolished`, the viewer does not read it |
 | `public/subsurface/meta.json`, `public/subsurface/columns.bin`, `public/subsurface/layers.bin` | all three or none |
 
 - Every level from `minLevel` to `maxLevel` has every cell that touches `boundary`.

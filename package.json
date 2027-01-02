@@ -24,7 +24,9 @@
     "wiki": "node scripts/wiki.mjs",
     "area": "uv run pipeline/area.py",
     "land-use": "uv run pipeline/land_use.py",
+    "relief": "uv run pipeline/relief.py",
     "addresses": "node pipeline/addresses.mjs",
+    "demolished": "uv run pipeline/demolished.py",
     "demo": "node pipeline/demo-landscape.mjs"
   },
   "dependencies": {
