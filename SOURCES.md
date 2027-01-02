@@ -17,7 +17,6 @@ Dit zijn de bronnen van de site. De foto's op deze site zijn verkleind, maar ver
 | [Basisregistratie Grootschalige Topografie (BGT)](https://api.pdok.nl/lv/bgt/ogc/v1/) | BGT, Kadaster | [Vrij te gebruiken (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/deed.nl) | `bgt` |
 | [Bestuurlijke gebieden: gemeentegrenzen](https://api.pdok.nl/kadaster/brk-bestuurlijke-gebieden/ogc/v1/) | Bestuurlijke gebieden, Kadaster | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl) | `brk-bestuurlijke-gebieden` |
 | [BRO GeoTOP v1.6.1](https://www.broloket.nl/ondergrondmodellen/kaart) | GeoTOP, TNO Geologische Dienst Nederland | [Vrij te gebruiken (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/deed.nl) | `geotop` |
-| [GeoTiles: hoogtemetingen van Nederland (AHN5), in kaartbladen](https://geotiles.citg.tudelft.nl/) | GeoTiles, CC BY 4.0 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl) | `geotiles` |
 | [Historische topografische kaarten (Topotijdreis)](https://www.topotijdreis.nl/) | Kadaster, Topotijdreis | Vrij te gebruiken met bronvermelding | `topotijdreis` |
 | Inschrijving van G. Ros TV-Video-Hifi in het Handelsregister | Handelsregister van de KVK | Rechten onbekend | `kvk-winkel-ros` |
 | [Kadastrale kaart: percelen](https://api.pdok.nl/kadaster/brk-kadastrale-kaart/ogc/v1/) | Kadastrale kaart, Kadaster | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl) | `brk-percelen` |

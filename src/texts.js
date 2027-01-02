@@ -130,8 +130,8 @@ export const texts = {
   whatToSee: 'Kies wat je ziet',
   colorsNotMeasured: 'De kleuren zijn niet gemeten.',
   mapDataInView: 'Kaartgegevens die je nu ziet',
-  mapDataNote: (withoutModel) =>
-    `We hebben de kaartgegevens bewerkt: alleen dit gebied is overgenomen, de vormen zijn eenvoudiger gemaakt en alles is geschikt gemaakt voor deze site.${withoutModel ? ` Van ${withoutModel} panden, vooral nieuwbouw, is er nog geen 3D-model. Die zie je niet. Ook panden die voor ongeveer 2010 zijn gesloopt, ontbreken meestal. De gesloopte panden die je wel ziet, zijn meestal getekend als een blok met een plat dak.` : ''}`,
+  mapDataNote: (withoutModel, trees) =>
+    `We hebben de kaartgegevens bewerkt: alleen dit gebied is overgenomen, de vormen zijn eenvoudiger gemaakt en alles is geschikt gemaakt voor deze site.${withoutModel ? ` Van ${withoutModel} panden, vooral nieuwbouw, is er nog geen 3D-model. Die zie je niet. Ook panden die voor ongeveer 2010 zijn gesloopt, ontbreken meestal. De gesloopte panden die je wel ziet, zijn meestal getekend als een blok met een plat dak.` : ''}${trees ? ' Kleine bomen onder de kronen van grote bomen ontbreken. Is een stuk bos kort na 2011 gekapt, dan ontbreken de bomen daar op de kaart van 2011, of ze staan er lager op dan ze in het echt waren.' : ''}`,
   noMapData:
     'Er zijn nog geen echte kaartgegevens. Je ziet een voorbeeldlandschap: het terrein, de percelen en de panden zijn verzonnen. De verhalen zijn wel echt.',
   groundLayers: 'Grondlagen',

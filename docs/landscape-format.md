@@ -49,7 +49,7 @@ What a program that writes, or code that reads, `public/landscape/` and `public/
 | `mapFrom` | first year for which the drawn map holds; before it the viewer shows the old map | the old map in every year |
 | `mapYear` | year of the data behind the drawn map | no year of the map in view |
 | `heightYear` | year in which the heights were measured | no height year in view, no relief on photo and old map |
-| `trees` | `{ "year": 2024 }`: the year the trees were measured; set only when `trees/` exists. In an earlier year the viewer shows only three trees at the Belhuis, and those from 1890: the two brown beeches and a large tree that is no longer there (seen up to and including 2010) | the viewer does not offer trees |
+| `trees` | `{ "years": [2011, 2017, 2021, 2024] }`: per height flight (AHN2 up to AHN5) the last year of that flight; set only when `trees/` exists. The viewer shows the trees of a flight until the year of the next one, and those of the last flight stay. In a year before the first it shows only three trees at the Belhuis, and those from 1890: the two brown beeches and a large tree that is no longer there (seen up to and including 2010) | the viewer does not offer trees |
 | `hasParcels` | `true` | the viewer does not offer parcels |
 | `countWithoutModel` | number of buildings left out because no 3D model exists | |
 | `relief` | `neutral`, `pixels`, `border`, see Relief | no relief |
@@ -143,14 +143,14 @@ BAG number to a list of addresses. A building without an address is missing.
 
 ## `trees/`
 
-The single trees of now. `yarn landscape` keeps them as long as origin and boundary stay the same.
-Not every entry is a tree: close to a building a roof edge or a post was sometimes taken for one, and in doubt it stayed.
+The single trees of the four height flights, the felled ones too. `yarn landscape` keeps them as long as origin and boundary stay the same.
+Not every entry is a tree.
 A cell `"i_j"` is 400 x 400 m from `origin`. All sizes are whole decimeters; x and y from the south west corner of the cell, z above the ground.
 
-`all.json`: all trees together, per cell a flat list with nine numbers per tree. Enough for the simple shape and the trunk.
+`all.json`: all trees together, per cell a flat list with thirteen numbers per tree. Enough for the simple shape and the trunk.
 
 ```json
-{ "26_25": [670, 2330, 120, 80, 30, 0, -18, 5, 12] }
+{ "26_25": [670, 2330, 120, 80, 30, 0, -18, 5, 5267536, 0, 60, 85, 100] }
 ```
 
 | Place | Meaning |
@@ -159,9 +159,12 @@ A cell `"i_j"` is 400 x 400 m from `origin`. All sizes are whole decimeters; x a
 | 2 | height |
 | 3 | width of the crown |
 | 4 | bottom of the crown |
-| 5 | 1 for the two brown beeches at the Belhuis (source `bomenstichting-1682879`), otherwise 0. Of no other tree do we know the kind |
+| 5 | kind: 0 unknown, 1 one of the two brown beeches at the Belhuis (source `bomenstichting-1682879`), 3 a tree in woodland. Of no other tree than the beeches do we know the species |
 | 6, 7 | trunk, from the middle of the crown |
-| 8 | tint on the aerial photo of the summer of 2024 (source `luchtfoto-pdok`), a whole number: `5 × (light + 2) + (warm + 2)`. `light` and `warm` (yellow green against blue green) run from -2 to 2 compared with the median tree of the area. 12 is the median, also for a tree without a usable measurement |
+| 8 | colour of the leaves on the aerial photo of the summer of 2025 (source `luchtfoto-pdok`), one number `0xRRGGBB` (sRGB). For a felled tree the colour comes from an earlier photo |
+| 9 to 12 | height at every flight in `trees.years` of `meta.json`, a whole number from 0 to 100: the percentage of number 2. 0: the tree is not there then. Only the height changes, not the width |
+
+- The two beeches have 100 four times: their growth is in the viewer.
 
 `<cell>.json`: per tree, in the same order as in `all.json`, the blobs of its crown, six numbers per blob (x, y, z and three radii).
 An empty list: no blobs, the viewer then takes one blob the size of the crown.
@@ -170,7 +173,7 @@ An empty list: no blobs, the viewer then takes one blob the size of the crown.
 [[670, 2330, 70, 30, 30, 20], []]
 ```
 
-Not in here: trees of the past, kinds and seasons, and woodland as a closed canopy.
+Not in here: trees from before the first height flight, kinds and seasons, and woodland as a closed canopy.
 
 ## `parcels.json`
 
