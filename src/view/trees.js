@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { sharedUniforms } from './material.js';
 import { touches } from '../landscape/boundary.js';
-import { BARK, colorOf, threeMaterials, BALL, TRUNK, FULL, perTree, sizeIn } from './tree-shapes.js';
+import { BARK, colorOf, threeMaterials, BALL, TRUNK, perTree } from './tree-shapes.js';
+import { oldTree, setOld } from './old-trees.js';
 
 export const CELL = 400;
 /** Fineness of the grid (m) with at most this many trees of the village merged at once, for the memory. */
@@ -16,11 +17,6 @@ const isWoods = (name) => name.endsWith('/woods');
 const gridFor = (name, fine) => (isWoods(name) ? WOODS_GRID : fine);
 
 export const inYear = (year, from) => year >= from;
-const BEECH_FROM = 1890;
-// A tree that is no longer there, left of the drive of the Belhuis (photo rce-166-595): trunk in RD, sizes in 1975. All estimated, also that it
-// grew like the beeches. Gone before 2011, when we do not know. The color is the median of all measured trees
-const GONE = { rd: [145658, 375450], year: 1975, height: 17, width: 16, base: 4, until: 2010, color: 0x405848 };
-
 /** The tree cells "column_row" that touch one of the squares [x, y, size] on screen. */
 export const cellNames = (names, squares) =>
   names.filter((name) => squares.some((s) => touches([...cornerOf(name), CELL], s)));
@@ -50,11 +46,11 @@ export function readTrees(row, name) {
       height: h / 10,
       width: w / 10,
       base: Math.min(Math.max(b / 10, 0.8), (h / 10) * 0.45),
-      beech: kind === 1,
       woods: kind === 3,
       color,
       flights,
       trunk: [(i + x + dx) / 10, (j + y + dy) / 10],
+      ...oldTree(kind, flights),
     };
   });
 }
@@ -70,8 +66,8 @@ export class Trees {
     this.seen = [];
     const { years } = landscape.meta.trees;
     this.from = years[0];
-    this.measured = years.at(-1);
-    this.materials = threeMaterials(this.from, { years });
+    this.materials = threeMaterials(years);
+    this.oldMaterials = threeMaterials(years, true);
   }
 
   /** After every new extent. */
@@ -105,25 +101,17 @@ export class Trees {
     this.changed = true;
   }
 
-  /** Every old tree gets its own little cell, because it stands there earlier than its neighbours. Those first: they go first when merging. */
+  /** Trees with a planting year are there earlier than their neighbours, so apart. Those first: they go first when merging. */
   add(name) {
     const all = readTrees(this.data[name], name);
     const numbers = [...all.keys()];
-    for (const i of numbers.filter((i) => all[i].beech))
-      this.make(
-        `${name}/${i}`,
-        name,
-        all,
-        [i],
-        BEECH_FROM,
-        threeMaterials(BEECH_FROM, { foot: all[i].trunk, measured: this.measured }),
-      );
-    this.addGone(name);
+    const old = numbers.filter((i) => all[i].planted);
+    this.make(`${name}/old`, name, all, old, Math.min(...old.map((i) => all[i].planted)), this.oldMaterials);
     this.make(
       name,
       name,
       all,
-      numbers.filter((i) => !all[i].beech && !all[i].woods),
+      numbers.filter((i) => !all[i].planted && !all[i].woods),
       this.from,
       this.materials,
     );
@@ -138,35 +126,8 @@ export class Trees {
     );
   }
 
-  /** The vanished tree, when its spot falls in this cell. It is in no file: row [[]] gives the worker a whole crown without blobs. */
-  addGone(name) {
-    const [x, y] = GONE.rd.map((v, a) => v - this.landscape.meta.origin[a]);
-    if (`${Math.floor(x / CELL)}_${Math.floor(y / CELL)}` !== name) return;
-    // The size that the shader draws in `until`, so that the tree has the estimated size in GONE.year
-    const scale = sizeIn(GONE.until) / sizeIn(GONE.year);
-    const tree = {
-      x,
-      y,
-      height: GONE.height * scale,
-      width: GONE.width * scale,
-      base: GONE.base * scale,
-      beech: false,
-      color: GONE.color,
-      trunk: [x, y],
-    };
-    this.make(
-      `${name}/gone`,
-      name,
-      [tree],
-      [0],
-      BEECH_FROM,
-      threeMaterials(BEECH_FROM, { foot: tree.trunk, measured: GONE.until, until: GONE.until }),
-      [[]],
-    );
-  }
-
   /** numbers: which trees of tree cell `cell` are in it. from: the first year in which they are to be seen. */
-  make(name, cell, all, numbers, from, materials, row) {
+  make(name, cell, all, numbers, from, materials) {
     if (!numbers.length) return;
     const trees = numbers.map((i) => all[i]);
     const corner = cornerOf(cell);
@@ -190,13 +151,14 @@ export class Trees {
       },
       materials.trunk,
     );
+    if (materials === this.oldMaterials)
+      for (const m of [far, trunk]) setOld(m.geometry, THREE.InstancedBufferAttribute, trees, this.from);
     trunk.visible = this.withTrunks ?? false;
     this.group.add(far, trunk);
     this.cells.set(name, {
       name,
       cell,
       numbers,
-      row,
       count: all.length,
       from,
       materials,
@@ -215,7 +177,6 @@ export class Trees {
       this.group.remove(m);
       m.geometry.dispose();
     }
-    if (c.materials !== this.materials) for (const m of Object.values(c.materials)) m.dispose();
     this.cells.delete(c.name);
   }
 
@@ -260,7 +221,8 @@ export class Trees {
   follow(tileView, view, eye) {
     if (!tileView.ready) return; // on the way a coarser extent can stand there for a moment, and we do not throw the crowns away for that
     const year = Math.max(sharedUniforms.uYear.value, tileView.comparison?.uniformValues.uYear ?? -Infinity); // left or right of "Nu"
-    const showsFrom = [this.from, BEECH_FROM].find((from) => inYear(year, from)) ?? 0; // the youngest first year of what there is to be seen
+    let showsFrom = 0; // the youngest first year of what there is to be seen
+    for (const { from } of this.cells.values()) if (inYear(year, from)) showsFrom = Math.max(showsFrom, from);
     // In photo mode the choice depends on the viewpoint only, so not on the flight to it
     const image = eye
       ? [eye.x, eye.y]
@@ -335,7 +297,6 @@ export class Trees {
       fine,
       numbers: c.numbers,
       count: c.count,
-      row: c.row,
       trees: c.trees.map(({ x, y, base, height, width }) => ({ x, y, base, height, width })),
       colors: c.trees.map(colorOf),
     });
@@ -356,9 +317,11 @@ export class Trees {
       // Per vertex the height of its tree at every flight: four bytes, so that changing the year merges nothing again
       const flights = new Uint8Array((result.position.length / 3) * 4);
       c.trees.forEach((t, i) => {
-        for (let v = result.first[i]; v < result.first[i + 1]; v++) flights.set(t.flights ?? FULL, v * 4);
+        for (let v = result.first[i]; v < result.first[i + 1]; v++) flights.set(t.flights, v * 4);
       });
       g.setAttribute('flights', new THREE.BufferAttribute(flights, 4, true));
+      if (c.materials === this.oldMaterials)
+        setOld(g, THREE.BufferAttribute, c.trees, this.from, (i) => result.first[i + 1] - result.first[i]);
       this.removeSkin(c);
       c.skin = new THREE.Mesh(g, c.materials.skin);
       c.skin.userData.first = result.first;

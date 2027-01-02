@@ -10,7 +10,7 @@ note: "De maker en de rechten staan er niet bij."
 shows: [{"what": "kasteeltje-hapert", "text": "Je ziet de lange kant met de deur en rechts een muur met een boog. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
 viewpoint:
   rd: [145888.4, 375542.7]
-  margin: 8.3
+  margin: 7
   eyeHeight: 29.36
   bearing: 177.02
   pitch: 13.63

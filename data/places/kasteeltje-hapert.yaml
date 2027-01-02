@@ -6,7 +6,7 @@ photo: foto-oprijlaan-oude-poort
 location:
   description: "Tussen de Nieuwstraat, de Oude Provincialeweg en de Kerkstraat. De Kasteellaan was de oprijlaan."
   rd: [145886, 375523]   # middle of the main house
-  margin: 7
+  margin: 5
 shape:
   model: mansion
   dimensions:
@@ -130,8 +130,8 @@ shape:
           - [window, 1.935, 2.06, 0.045, 0.178]
 claims:
   - about: feature
-    text: "De plek is berekend uit oude topografische kaarten, vooral die van 1963. Het huis kan tot ongeveer 7 meter verderop hebben gestaan."
-    source: topotijdreis
+    text: "De plek is berekend uit oude topografische kaarten, vooral die van 1963, en daarna vergeleken met oude foto's en met bomen die er nog staan. Het huis kan tot ongeveer 5 meter naast deze plek hebben gestaan."
+    source: [topotijdreis, ahn5, foto-kasteeltje-hapert-hoek, foto-kasteeltje-hapert, foto-kasteeltje-rhce-147187]
     certainty: probable
   - about: feature
     text: "Mogelijk keek de korte kant met de ronde hoeken bovenaan naar het zuidzuidoosten en de lange kant met de deur naar de Kasteellaan. Dat leiden we af uit de kaart en de foto's samen."
@@ -302,7 +302,7 @@ claims:
     source: [foto-kasteeltje-rhce-147182, foto-kasteeltje-rhce-147187]
     certainty: probable
   - about: feature
-    text: "Er staan nog oude bomen die passen bij de plek en de richting van het huis. Het duidelijkst is een rij van drie bomen van 17 tot 18 meter hoog, een paar meter uit elkaar. Die rij loopt langs de lange kant van het huis, waar de deur zit, op ongeveer 8 meter afstand. Dat maakt deze plek waarschijnlijker, maar het is geen bewijs."
+    text: "Er staan nog oude bomen die passen bij de plek en de richting van het huis. Het duidelijkst is een rij van drie bomen van 17 tot 18 meter hoog, een paar meter uit elkaar. Die rij loopt in dezelfde richting als de lange kant van het huis, waar de deur zat. De bomen staan ongeveer 8 meter vóór die kant, voorbij de hoek waar het bijgebouw stond. Dat maakt deze plek waarschijnlijker, maar het is geen bewijs."
     source: [ahn5, foto-kasteeltje-hapert-hoek, foto-kasteeltje-pc55, foto-plek-kasteeltje-rosdoek]
     certainty: possible
   - about: shape
@@ -320,4 +320,31 @@ claims:
   - about: shape
     text: "Aan de binnenplaats zat ook een brede donkere opening. Die staat maar voor een deel op de foto. We weten dus niet hoe breed die was en waar die voor diende. Daarom staat de opening niet in het 3D-model."
     source: foto-kasteeltje-rhce-147185
+    certainty: possible
+  - about: feature
+    text: "Ten zuidwesten van de plek van het huis staan nog hoge bomen. Een paar daarvan zie je mogelijk op twee oude foto's. Op de ene foto, waarop ook een hoek van het huis te zien is, staan ze op de achtergrond. Op de andere foto, uit 1962, staat een van die bomen vooraan. Als het dezelfde bomen zijn, is dat nog een aanwijzing dat het huis op deze plek stond."
+    source: [ahn5, foto-kasteeltje-hapert-hoek, foto-kasteeltje-rhce-147187]
+    certainty: possible
+  - about: feature
+    text: "De eiken die nu langs de Kasteellaan staan, zijn mogelijk tussen 1910 en 1935 geplant. Op een ansichtkaart van rond 1935 zie je bij de poort nog geen hoge bomen, op een foto uit september 1962 wel. Dichter bij het huis kunnen al eerder hoge bomen hebben gestaan. Op onze kaart staan de eiken er vanaf 1928, omdat dat jaar het best bij de twee foto's past. Hoe snel ze groeiden, hebben we geschat."
+    source: [foto-oprijlaan-oude-poort, foto-oude-poort-rhce-147186]
+    certainty: possible
+  - about: feature
+    text: "Volgens het groenplan van de gemeente Bladel zijn de eiken langs de Kasteellaan monumentaal."
+    source: groenstructuurplan-bladel
+    certainty: probable
+  - about: feature
+    text: "Op de kaart van 1901 zijn de bomen langs de laan met losse stippen aangegeven. Hoe hoog die bomen waren en waar ze precies stonden, weten we niet. Daarom staan die bomen niet op onze kaart."
+    source: topotijdreis
+    certainty: probable
+  - about: feature
+    when: 1962
+    text: "De drie knoestige bomen die nu nog op het grasveld staan, zijn mogelijk linden uit de tuin van het kasteeltje. Op een foto uit september 1962 hangen vlak voor de camera bladeren die op lindebladeren lijken. Misschien stond de fotograaf toen dicht bij deze bomen."
+    short: "Mogelijk linden"
+    photo: foto-kasteeltje-rhce-147189
+    source: [foto-kasteeltje-rhce-147189, foto-plek-kasteeltje-rosdoek, ahn5]
+    certainty: possible
+  - about: feature
+    text: "Op een foto van rond 1928 staat op de plek van een van de drie bomen al een boom van ongeveer 17 meter hoog. Mogelijk zijn de bomen dus al veel ouder dan die foto. Wanneer ze zijn geplant, weten we niet. Op onze kaart groeien ze vanaf 1857, toen het huis er net stond. Dat jaartal is een aanname."
+    source: [foto-kasteeltje-hapert-hoek, ahn5]
     certainty: possible

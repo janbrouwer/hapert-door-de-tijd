@@ -10,7 +10,7 @@ note: "De maker en de rechten staan er niet bij."
 shows: [{"what": "kasteeltje-hapert", "text": "Je ziet een begroeid bijgebouw, met daarachter het huis. Waarschijnlijk zie je de korte kant die het verst weg ligt. In het archief staat bij deze foto: Huize 't Kasteeltje", "certainty": "probable"}]
 viewpoint:
   rd: [145862.9, 375541.8]
-  margin: 8.5
+  margin: 7
   eyeHeight: 29.33
   bearing: 123.03
   pitch: 9.69
