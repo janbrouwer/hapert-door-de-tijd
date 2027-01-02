@@ -46,29 +46,14 @@ export function merge(blobs, tree, cell) {
     }
   }
   m.update();
-  if (!m.count) return merge([wholeCrown(tree)], tree, cell); // thin blobs fall between the points of a coarse grid
-  // Taking shared vertices together: six times less memory
-  const numbers = new Map();
-  const points = [];
-  const normals = [];
-  const index = [];
-  for (let v = 0; v < m.count; v++) {
-    const [x, y, z] = [m.positionArray[v * 3], m.positionArray[v * 3 + 1], m.positionArray[v * 3 + 2]];
-    const key = (Math.round((x + 1) * 5000) * 10001 + Math.round((y + 1) * 5000)) * 10001 + Math.round((z + 1) * 5000);
-    let number = numbers.get(key);
-    // MarchingCubes gives every axis from -1 to 1, and every axis has its own step: that comes back in here
-    if (number === undefined) {
-      number = numbers.size;
-      numbers.set(key, number);
-      points.push(x * step[0], y * step[1], z * step[2]);
-      normals.push(
-        m.normalArray[v * 3] / step[0],
-        m.normalArray[v * 3 + 1] / step[1],
-        m.normalArray[v * 3 + 2] / step[2],
-      );
-    }
-    index.push(number);
-  }
+  const { count } = m.geometry.drawRange;
+  if (!count) return merge([wholeCrown(tree)], tree, cell); // thin blobs fall between the points of a coarse grid
+  // Copies: the next tree uses the same grid, and beyond this crown the arrays still hold an earlier one
+  const index = m.indexArray.slice(0, count);
+  const used = Math.max(...index) + 1;
+  // MarchingCubes gives every axis from -1 to 1, and every axis has its own step: that comes back in here
+  const points = Array.from(m.positionArray.subarray(0, used * 3), (v, i) => v * step[i % 3]);
+  const normals = Array.from(m.normalArray.subarray(0, used * 3), (v, i) => v / step[i % 3]);
   const span = [0, 1, 2].map(() => [Infinity, -Infinity]);
   points.forEach((w, i) => {
     const g = span[i % 3];

@@ -156,6 +156,24 @@ test('a tree whose skin comes out empty on a coarse grid gets the shape of its m
   assert.ok(index.length > 0);
 });
 
+test('the next tree on the same grid leaves a crown alone and adds nothing of the one before', () => {
+  const tree = { x: 0, y: 0, base: 2, height: 8, width: 6 };
+  // Both about as wide, so on the same grid, and the second has fewer corner points
+  const first = merge(
+    [
+      [-5, 0, 5, 1, 1, 1],
+      [5, 0, 5, 1, 1, 1],
+    ],
+    tree,
+    2,
+  );
+  const kept = structuredClone(first);
+  const second = merge([[0, 0, 5, 3, 3, 3]], tree, 2);
+  assert.deepEqual(first, kept);
+  assert.ok(second.position.length < first.position.length);
+  assert.equal(Math.max(...second.index), second.position.length / 3 - 1);
+});
+
 test('in photo mode the finest crowns around the photographer, chosen once for where they stood', (t) => {
   const p = setup(t);
   p.sight.clear();
