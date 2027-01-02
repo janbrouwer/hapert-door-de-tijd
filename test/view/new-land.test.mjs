@@ -143,6 +143,20 @@ test('a cell that fills the screen is on screen, also without its middle or a co
   assert.equal(onScreen([0, 400, 400]), false);
 });
 
+test('trees in a cell just below the screen still stick into it', () => {
+  // Seen at a slant, height moves up on the screen (smaller y)
+  const tileView = Object.assign(Object.create(TileView.prototype), {
+    viewWidth: 390,
+    viewHeight: 844,
+    landscape: { heightAt: () => 20 },
+    screenPosition:
+      () =>
+      ({ x, y, groundLevel }) => [x, y + 850 - (groundLevel - 20)],
+  });
+  assert.equal(tileView.cellOnScreen({})([0, 0, 400]), false);
+  assert.equal(tileView.cellOnScreen({}, 30)([0, 0, 400]), true);
+});
+
 test('new land does not wait for a cell fully covered by what is there', async (t) => {
   turnPhotoOn(t);
   const { tileView } = twoCells();

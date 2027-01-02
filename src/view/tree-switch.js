@@ -10,7 +10,7 @@ $('trees-section').hidden = !landscape.meta.trees;
 export const treesOn = () => $('trees').checked;
 export function showTreesMessage() {
   const { trees } = landscape.meta;
-  const text = trees && treesOn() && !inYear(s.year, trees.year) ? texts.treesFromYear(trees.year) : '';
+  const text = trees && treesOn() && !inYear(s.year, trees.years[0]) ? texts.treesFromYear(trees.years[0]) : '';
   $('trees-message').textContent = text;
   $('trees-message').hidden = !text;
 }

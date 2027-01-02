@@ -38,7 +38,7 @@ $('sources-content').replaceChildren(
     ? [
         ...datasets.map(([, b]) => sourceCard(b)),
         sourceCard(sources.topotijdreis),
-        el('p', { textContent: texts.mapDataNote(landscape.meta.countWithoutModel) }),
+        el('p', { textContent: texts.mapDataNote(landscape.meta.countWithoutModel, landscape.meta.trees) }),
       ]
     : [el('p', { textContent: texts.noMapData })]),
   ...(subsurface

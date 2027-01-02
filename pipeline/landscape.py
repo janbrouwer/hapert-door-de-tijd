@@ -331,7 +331,11 @@ if (TARGET / "trees").is_dir():
     if old.get("trees") and all(old.get(k) == current.get(k) for k in ("origin", "boundary")):
         shutil.copytree(TARGET / "trees", new / "trees")
         current["trees"] = old["trees"]
-        current["sources"] += [v for v in ("bgt", "geotiles") if v not in current["sources"]]
+        current["sources"] += [
+            v
+            for v in ("ahn2", "ahn3", "ahn4", "bgt", "luchtfoto-pdok")
+            if v in old["sources"] and v not in current["sources"]
+        ]
         (new / "meta.json").write_text(json.dumps(current))
     else:
         print("The tree files lapse: they do not belong to this origin and boundary.")

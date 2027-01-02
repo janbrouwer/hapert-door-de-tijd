@@ -18,7 +18,7 @@ Order, from an empty `raw/`:
 
 - Step 2 needs the parcels of step 1 from the same day as `pipeline/area.geojson`. So with an empty `raw/`, always run step 1 first.
 - Step 2 builds in `raw/` and replaces `public/landscape/` only when everything succeeded.
-- The tree files in `public/landscape/trees/` are made outside this repository, from the AHN5 point cloud from GeoTiles, the BGT, the BAG and the aerial photos of PDOK; the repository holds the result.
+- The tree files in `public/landscape/trees/` are made outside this repository, from the AHN2 to AHN5 height measurements, the BGT, the BAG and the aerial photos of PDOK; the repository holds the result.
 - `yarn landscape` keeps the existing tree files as long as origin and boundary stay the same.
 - Step 3 compares its result with the heights of step 2, so it comes after it.
 

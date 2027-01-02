@@ -78,8 +78,8 @@ export const tileCamera = {
     };
   },
 
-  /** Returns a test whether a cell [x, y, size] touches the window, also beside and below the timeline: the rectangle around its corners, so also if it fills the whole window. */
-  cellOnScreen(view) {
+  /** Returns a test whether a cell [x, y, size] touches the window, also beside and below the timeline: the rectangle around its corners, so also if it fills the whole window. rise: how many metres what stands on it sticks up. */
+  cellOnScreen(view, rise = 0) {
     const position = this.screenPosition(view);
     return ([x, y, size]) => {
       const [px, py] = [0, 1].map((i) =>
@@ -88,7 +88,10 @@ export const tileCamera = {
           [x + size, y],
           [x, y + size],
           [x + size, y + size],
-        ].map(([a, b]) => position({ x: a, y: b, groundLevel: this.landscape.heightAt(a, b) })[i]),
+        ].flatMap(([a, b]) => {
+          const ground = this.landscape.heightAt(a, b);
+          return [ground, ground + rise].map((groundLevel) => position({ x: a, y: b, groundLevel })[i]);
+        }),
       );
       return (
         Math.max(...px) >= 0 &&
