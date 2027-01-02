@@ -49,7 +49,7 @@ What a program that writes, or code that reads, `public/landscape/` and `public/
 | `mapFrom` | first year for which the drawn map holds; before it the viewer shows the old map | the old map in every year |
 | `mapYear` | year of the data behind the drawn map | no year of the map in view |
 | `heightYear` | year in which the heights were measured | no height year in view, no relief on photo and old map |
-| `trees` | `{ "years": [2011, 2017, 2021, 2024] }`: per height flight (AHN2 up to AHN5) the last year of that flight; set only when `trees/` exists. The viewer shows the trees of a flight until the year of the next one, and those of the last flight stay. In a year before the first it shows only three trees at the Belhuis, and those from 1890: the two brown beeches and a large tree that is no longer there (seen up to and including 2010) | the viewer does not offer trees |
+| `trees` | `{ "years": [2011, 2017, 2021, 2024] }`: per height flight (AHN2 up to AHN5) the last year of that flight; set only when `trees/` exists. The viewer shows the trees of a flight until the year of the next one, and those of the last flight stay. In a year before the first it shows only the old trees, see `trees/` | the viewer does not offer trees |
 | `hasParcels` | `true` | the viewer does not offer parcels |
 | `countWithoutModel` | number of buildings left out because no 3D model exists | |
 | `relief` | `neutral`, `pixels`, `border`, see Relief | no relief |
@@ -159,12 +159,13 @@ A cell `"i_j"` is 400 x 400 m from `origin`. All sizes are whole decimeters; x a
 | 2 | height |
 | 3 | width of the crown |
 | 4 | bottom of the crown |
-| 5 | kind: 0 unknown, 1 one of the two brown beeches at the Belhuis (source `bomenstichting-1682879`), 3 a tree in woodland. Of no other tree than the beeches do we know the species |
+| 5 | kind: 0 unknown, 3 a tree in woodland, 10 or higher: the entry at position (number minus 10) of `src/landscape/special-trees.json`. Add new entries at the end: the files hold the position |
 | 6, 7 | trunk, from the middle of the crown |
 | 8 | colour of the leaves on the aerial photo of the summer of 2025 (source `luchtfoto-pdok`), one number `0xRRGGBB` (sRGB). For a felled tree the colour comes from an earlier photo |
-| 9 to 12 | height at every flight in `trees.years` of `meta.json`, a whole number from 0 to 100: the percentage of number 2. 0: the tree is not there then. Only the height changes, not the width |
+| 9 to 12 | height at every flight in `trees.years` of `meta.json`, a whole number from 0 to 100: the percentage of number 2. 0: the tree is not there then, but an old tree that the first flight missed gets the height of the next one. Only the height changes, not the width |
 
-- The two beeches have 100 four times: their growth is in the viewer.
+- An old tree (`planted` or `drawnFrom`) is drawn from that year. Before the first flight the viewer grows it to its size; the sizes in between are estimated.
+- A tree with `measured` has 0 four times: numbers 2 to 4 are its size in that year, and the viewer draws it at full height.
 
 `<cell>.json`: per tree, in the same order as in `all.json`, the blobs of its crown, six numbers per blob (x, y, z and three radii).
 An empty list: no blobs, the viewer then takes one blob the size of the crown.
@@ -173,7 +174,18 @@ An empty list: no blobs, the viewer then takes one blob the size of the crown.
 [[670, 2330, 70, 30, 30, 20], []]
 ```
 
-Not in here: trees from before the first height flight, kinds and seasons, and woodland as a closed canopy.
+`src/landscape/special-trees.json`: the trees we know more about.
+
+| Key | Meaning |
+|---|---|
+| `name` | which tree or row of trees |
+| `planted` | `[earliest, latest]` or `null`; without `drawnFrom` the viewer takes the middle, rounded down |
+| `drawnFrom` | the year the tree starts to grow on the map, when not the middle of `planted` |
+| `until` | the last year it stood, or `null` |
+| `measured` | year of the size, only for a tree that no flight shows |
+| `source`, `certainty` | how we know, and how sure |
+
+Not in here: other trees that were gone before the first height flight, kinds and seasons, and woodland as a closed canopy.
 
 ## `parcels.json`
 

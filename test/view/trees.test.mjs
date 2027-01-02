@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { cellNames, fineness, selectFine, readTrees } from '../../src/view/trees.js';
 import { colorOf } from '../../src/view/tree-shapes.js';
 import { sharedUniforms } from '../../src/view/material.js';
+import SPECIAL from '../../src/landscape/special-trees.json' with { type: 'json' };
 import { makeCell, merge } from '../../src/view/tree-worker.js';
 import { setup, TREE } from './tree-setup.mjs';
 
@@ -37,11 +38,14 @@ test('the nearest cells first, until the number of trees is used up', () => {
 
 test('a tree from all.json, in meters from the origin', () => {
   const [tree, second] = readTrees(
-    [670, 2330, 120, 80, 30, 1, -18, 5, 7, 100, 100, 100, 100, 100, 100, 120, 80, 30, 0, 0, 0, 24, 0, 40, 100, 0],
+    [670, 2330, 120, 80, 30, 10, -18, 5, 7, 100, 100, 100, 100, 100, 100, 120, 80, 30, 0, 0, 0, 24, 0, 40, 100, 0],
     '1_2',
   );
   assert.deepEqual([tree.x, tree.y, tree.trunk], [467, 1033, [465.2, 1033.5]]);
-  assert.deepEqual([tree.base, tree.height, tree.width, tree.beech, tree.color, second.color], [3, 12, 8, true, 7, 24]);
+  assert.deepEqual(
+    [tree.base, tree.height, tree.width, tree.planted, tree.color, second.color],
+    [3, 12, 8, 1885, 7, 24],
+  );
   assert.deepEqual(
     [tree.flights, second.flights],
     [
@@ -169,60 +173,69 @@ test('in photo mode the finest crowns around the photographer, chosen once for w
   assert.ok(!p.cell('0_0').skin && !p.cell('1_0').skin && !p.cell('0_0').trunk.visible);
 });
 
-/** The growth in a year, with the formula of the shader itself. */
-const growthIn = (shader, year) =>
-  new Function('uYear', 'exp', 'clamp', `return ${shader.match(/float grown = (.*);/)[1]}`)(year, Math.exp, (v, l, h) =>
-    Math.min(Math.max(v, l), h),
-  );
-
-test('the brown beeches stand from 1890 already, apart from their neighbours of 2024', (t) => {
-  const p = setup(t, 1889);
-  p.trees.data = { '0_0': [...TREE, 500, 500, 200, 150, 30, 1, 0, 0, 12, 100, 100, 100, 100] };
+test('an old tree grows from its planting, is as large as measured in 2011 and is gone after its last year', (t) => {
+  const p = setup(t, 1884);
+  const row = (kind, percent) => [500, 500, 200, 150, 30, kind, 0, 0, 12, percent, percent, percent, percent];
+  // A beech, the vanished tree and a tree along the lane that the first flight missed
+  p.trees.data = { '0_0': [...TREE, ...row(10, 80), ...row(12, 0), ...row(13, 100).with(-4, 0)] };
   p.trees.set(false);
   p.trees.set(true);
   p.frame();
   assert.equal(p.workers.length, 0);
   sharedUniforms.uYear.value = 1950;
   p.frame();
-  const [request] = p.workers[0].requests;
   assert.deepEqual(
-    [request.numbers, request.count, request.trees.length, request.url],
-    [[1], 2, 1, 'http://test/landscape/trees/0_0.json'],
+    p.workers[0].requests.map((r) => r.numbers),
+    [[1, 2, 3]],
   );
-  p.deliver();
-  assert.equal(p.trees.busy, null, 'the ordinary tree beside it is not merged');
-  const beech = [...p.trees.cells.values()].find((c) => c.skin);
-  assert.ok(beech.skin.material.defines.GROWS && !p.cell('0_0').far.material.defines.GROWS);
-  assert.ok(
-    !beech.skin.material.defines.FLIGHT && !beech.far.material.defines.FLIGHT,
-    'the beech grows in its own way',
-  );
-  assert.deepEqual(beech.skin.material.uniforms.uFoot.value.toArray(), [50, 50]); // it grows around the foot of its trunk
-  // The size of a beech in a year, from the shader itself: fast first, then ever slower
-  const size = (year) => Math.round(100 * growthIn(beech.skin.material.vertexShader, year));
-  assert.deepEqual([1880, 1975, 2024, 2030].map(size), [0, 91, 100, 100]);
-});
-
-test('the vanished tree at the Belhuis stands from 1890 up to and including 2010, as a whole crown', (t) => {
-  const p = setup(t, 1975);
-  p.trees.landscape.meta.origin = [145638, 375420]; // so it falls in tree cell 0_0, at (20, 30)
-  p.trees.data = { '0_0': TREE };
-  p.trees.set(false);
-  p.trees.set(true);
-  p.frame();
-  const [request] = p.workers[0].requests;
-  const gone = p.cell('0_0/gone');
-  assert.deepEqual([gone.from, gone.trees[0].trunk], [1890, [20, 30]]);
-  const { index } = makeCell(request.row, request); // without blobs from a file
-  assert.ok(index.length > 100);
-  const source = gone.far.material.vertexShader;
-  const grown = growthIn(source, 1975);
+  p.deliver([0, 2, 3, 3]); // the beech gets two of the three vertices, the vanished tree one
+  assert.equal(p.trees.busy, null, 'the ordinary tree beside them is not merged');
+  const { far, skin } = p.cell('0_0/old');
+  // The trunk, the planting year, the year of the measured size and the last year: per tree far away, per vertex of the skin
+  const beech = [50, 50, 1885, 2011];
+  const vanished = [50, 50, 1885, 1975];
+  const lane = [50, 50, 1928, 2011];
+  const attributes = (m) => [[...m.geometry.attributes.old.array], [...m.geometry.attributes.until.array]];
+  assert.deepEqual(attributes(far), [
+    [...beech, ...vanished, ...lane],
+    [9999, 2010, 9999],
+  ]);
+  assert.deepEqual(attributes(skin), [
+    [...beech, ...beech, ...vanished],
+    [9999, 9999, 2010],
+  ]);
   assert.deepEqual(
-    [gone.trees[0].height, gone.trees[0].width].map((m) => Math.round(10 * m * grown) / 10),
-    [17, 16],
+    [...far.geometry.attributes.flights.array.slice(4, 8)],
+    [255, 255, 255, 255],
+    'measured on no flight, still there',
   );
-  const hidden = new Function('uYear', 'uEvidence', `return ${source.match(/if \((uYear >= .*)\) gl_Position/)[1]}`);
-  assert.deepEqual([hidden(2010, 1), hidden(2011, 1), hidden(1975, 2)], [false, true, true]);
+  assert.equal(far.geometry.attributes.flights.array[8], 255, 'a missed first flight does not hide it');
+  assert.ok(!p.cell('0_0').far.material.defines.GROWS);
+  // The growth and the hiding, from the shader itself
+  const source = skin.material.vertexShader;
+  const grown = (year, measured) =>
+    new Function('uYear', 'old', 'exp', 'max', `return ${source.match(/float grown = (.*);/)[1]}`)(
+      year,
+      { z: 1885, w: measured },
+      Math.exp,
+      Math.max,
+    );
+  assert.deepEqual(
+    [1880, 1885, 1975, 2011, 2024].map((y) => Math.round(100 * grown(y, 2011))),
+    [0, 0, 92, 100, 100],
+  );
+  assert.equal(grown(1975, 1975), 1);
+  const hidden = (uYear, uEvidence, until = 9999) =>
+    new Function('uYear', 'uEvidence', 'old', 'until', `return ${source.match(/bool hidden = (.*);/)[1]}`)(
+      uYear,
+      uEvidence,
+      { z: 1885 },
+      until,
+    );
+  assert.deepEqual(
+    [hidden(1884, 1), hidden(1885, 1), hidden(2010, 1, 2010), hidden(2011, 1, 2010), hidden(2010, 2), hidden(2011, 2)],
+    [true, false, false, true, true, false],
+  );
 });
 
 test('the worker takes for a part of a cell the blobs of exactly those trees', () => {
@@ -250,17 +263,15 @@ test('an ordinary tree has its own height at every flight', (t) => {
   for (const m of [far, trunk]) assert.deepEqual([...m.geometry.attributes.flights.array], [128, 0, 255, 255]); // per tree
   assert.deepEqual([...skin.geometry.attributes.flights.array], [128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255]); // per vertex of its crown
   for (const m of [far, trunk, skin]) {
-    assert.ok(m.material.defines.FLIGHT && m.geometry.attributes.flights.normalized);
+    assert.ok(m.geometry.attributes.flights.normalized);
     // The choice from the shader itself
     const part = new Function('uYear', 'flights', `return ${m.material.vertexShader.match(/float part = (.*);/)[1]}`);
     assert.deepEqual(
       [2011, 2016, 2017, 2020.5, 2021, 2023, 2024, 2030].map((y) => part(y, { x: 1, y: 2, z: 3, w: 4 })),
       [1, 1, 2, 2, 3, 3, 4, 4],
     );
-    assert.ok(
-      new Function('part', `return ${m.material.vertexShader.match(/if \((part .*)\) gl_Position/)[1]}`)(0),
-      'height 0: not to be seen',
-    );
+    const unseen = m.material.vertexShader.match(/if \((hidden .*)\) gl_Position/)[1];
+    assert.ok(new Function('hidden', 'part', 'uPick', `return ${unseen}`)(false, 0, 0), 'height 0: not to be seen');
   }
 });
 
@@ -276,7 +287,10 @@ test('the trees in public have the shape that the viewer reads', () => {
     const blobs = read(`trees/${cell}.json`);
     const kinds = row.filter((_, i) => i % 13 === 5);
     assert.equal(blobs.length, kinds.length, cell);
-    assert.ok(kinds.every((kind) => [0, 1, 3].includes(kind)) && blobs.every((b) => b.length % 6 === 0), cell);
+    assert.ok(
+      kinds.every((kind) => kind === 0 || kind === 3 || SPECIAL[kind - 10]) && blobs.every((b) => b.length % 6 === 0),
+      cell,
+    );
     // Kind 3 is a tree in woodland: it has blobs like the others
     const woods = blobs.filter((_, i) => kinds[i] === 3);
     assert.ok(!woods.length || woods.some((b) => b.length), `${cell}: not one tree in woodland with blobs`);

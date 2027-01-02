@@ -18,7 +18,7 @@ shows:
   certainty: probable
 viewpoint:
   rd: [145925.6, 375500.7]
-  margin: 10
+  margin: 9
   eyeHeight: 29.26
   bearing: 286.7
   pitch: 3.53

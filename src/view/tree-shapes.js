@@ -3,10 +3,7 @@ import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LIGHT, sharedUniforms } from './material.js';
 
-// The two brown beeches (source bomenstichting-1682879): planted between 1880 and 1890
-const BEECH_PLANTED = 1885;
 const SLOWING = 45; // years: how fast the growth of an old tree slows down, estimated
-export const sizeIn = (year) => 1 - Math.exp(-(year - BEECH_PLANTED) / SLOWING);
 
 const BARK = new THREE.Color('#786b5c');
 const blend = new THREE.Color();
@@ -18,24 +15,24 @@ export function colorOf({ color }) {
     .map((v) => Math.round(v * 255));
 }
 
-/** foot: [x, y] of the trunk of an old tree, which from its planting grows around that foot, fast first and then ever slower, to the size that was measured in `measured`. In between that size is estimated. until: the last year of a tree that is no longer there.
- * years: the four flights. An ordinary tree has its own height at every flight (attribute flights), and is not there at height 0. */
-const treeMaterial = (shape, from, { foot, measured, until, years } = {}) =>
+/** years: the four flights. Every tree has its own height at every flight (attribute flights), and is not there at height 0.
+ * old: trees with a planting year (attribute old: trunk, planting year and the year of the measured size; until: the last year). Before the first
+ * flight they grow around the foot of their trunk, fast first and then ever slower, to the measured size. In between that size is estimated. */
+const treeMaterial = (shape, years, old) =>
   new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3,
-    uniforms: { ...sharedUniforms, ...(foot && { uFoot: { value: new THREE.Vector2(...foot) } }) },
-    defines: { [shape]: 1, ...(foot && { GROWS: 1 }), ...(years && { FLIGHT: 1 }) },
+    uniforms: { ...sharedUniforms },
+    defines: { [shape]: 1, ...(old && { GROWS: 1 }) },
     vertexShader: `uniform float uFactor, uBaseHeight, uYear, uPick, uEvidence; in float groundLevel; out vec3 vColor, vNormal; out float vRise;
     #ifdef SKIN
     in vec4 tint;
     #else
     in vec3 center, radius, tint;
     #endif
-    #ifdef GROWS
-    uniform vec2 uFoot;
-    #endif
-    #ifdef FLIGHT
     in vec4 flights;
+    #ifdef GROWS
+    in vec4 old;
+    in float until;
     #endif
     void main(){
       #ifdef SKIN
@@ -48,23 +45,17 @@ const treeMaterial = (shape, from, { foot, measured, until, years } = {}) =>
       vNormal = normalize(position / radius); vRise = position.z * .85;
       #endif
       #endif
-      #ifdef GROWS
-      float grown = clamp((1. - exp(-(uYear - ${BEECH_PLANTED}.) / ${SLOWING}.)) / (1. - exp(-(${measured}. - ${BEECH_PLANTED}.) / ${SLOWING}.)), 0., 1.);
-      w = vec3(uFoot, 0.) + (w - vec3(uFoot, 0.)) * grown;
-      #endif
-      #ifdef FLIGHT
-      float part = ${years && `uYear >= ${years[3]}. ? flights.w : uYear >= ${years[2]}. ? flights.z : uYear >= ${years[1]}. ? flights.y : flights.x`};
+      float part = uYear >= ${years[3]}. ? flights.w : uYear >= ${years[2]}. ? flights.z : uYear >= ${years[1]}. ? flights.y : flights.x;
       w.z *= part;
+      #ifdef GROWS
+      float grown = uYear < ${years[0]}. ? max(0., (1. - exp((old.z - uYear) / ${SLOWING}.)) / (1. - exp((old.z - old.w) / ${SLOWING}.))) : 1.;
+      w = vec3(old.xy, 0.) + (w - vec3(old.xy, 0.)) * grown;
+      bool hidden = uYear < old.z || uYear >= until + 1. || (uEvidence > 1.5 && uYear < ${years[0]}.); // before the first flight the size is estimated
+      #else
+      bool hidden = uYear < ${years[0]}.;
       #endif
       w.z += (groundLevel - uBaseHeight) * uFactor; gl_Position = projectionMatrix * modelViewMatrix * vec4(w, 1.);
-      if (uYear < ${from}. || uPick > .5) gl_Position = vec4(2., 2., 2., 1.);
-      #ifdef FLIGHT
-      if (part == 0.) gl_Position = vec4(2., 2., 2., 1.);
-      #endif
-      #ifdef GROWS
-      if (uEvidence > 1.5 && uYear < ${measured}.) gl_Position = vec4(2., 2., 2., 1.); // the size of then is estimated
-      ${until ? `if (uYear >= ${until + 1}. || uEvidence > 1.5) gl_Position = vec4(2., 2., 2., 1.); // gone, and all about it is estimated` : ''}
-      #endif
+      if (hidden || part == 0. || uPick > .5) gl_Position = vec4(2., 2., 2., 1.);
       #ifdef TRUNK
       if (uEvidence > 1.5) gl_Position = vec4(2., 2., 2., 1.); // where the trunk stands is sometimes estimated: at most possible
       #endif
@@ -88,9 +79,6 @@ export const BALL = (() => {
 })();
 export const TRUNK = new THREE.CylinderGeometry(0.7, 1, 1, 5, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5);
 
-/** A tree without its own heights: there at every flight. */
-export const FULL = [255, 255, 255, 255];
-
 /** One shape, per tree with its own spot, size and color. */
 export function perTree(shape, trees, sizes, material) {
   const g = new THREE.InstancedBufferGeometry().copy(shape);
@@ -112,7 +100,7 @@ export function perTree(shape, trees, sizes, material) {
   g.setAttribute('groundLevel', new THREE.InstancedBufferAttribute(new Float32Array(trees.length), 1));
   g.setAttribute(
     'flights',
-    new THREE.InstancedBufferAttribute(Uint8Array.from(trees.flatMap((t) => t.flights ?? FULL)), 4, true),
+    new THREE.InstancedBufferAttribute(Uint8Array.from(trees.flatMap((t) => t.flights)), 4, true),
   );
   return new THREE.Mesh(g, material);
 }

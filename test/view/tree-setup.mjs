@@ -57,14 +57,14 @@ export function setup(t, year = 2026) {
     trees.follow(tileView, view, eye);
   };
   /** The worker is done with the cell: an empty mesh is enough. */
-  const deliver = () =>
+  const deliver = (first = [0, 3]) =>
     workers.at(-1).onmessage({
       data: {
         index: new Uint32Array(3),
         position: new Float32Array(9),
         normal: new Int8Array(12),
         color: new Uint8Array(12),
-        first: new Uint32Array([0, 3]),
+        first: new Uint32Array(first),
       },
     });
   return { trees, tileView, view, sight, workers, levels, frame, deliver, cell: (name) => trees.cells.get(name) };

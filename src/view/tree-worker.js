@@ -130,13 +130,9 @@ export function makeCell(row, { corner, fine, trees, colors, numbers, count }) {
 if (typeof WorkerGlobalScope !== 'undefined') {
   self.onmessage = async ({ data }) => {
     try {
-      let { row } = data; // a tree that is in no file
-      if (!row) {
-        const response = await fetch(data.url);
-        if (!response.ok) throw new Error(`${data.url}: ${response.status}`);
-        row = await response.json();
-      }
-      const result = makeCell(row, data);
+      const response = await fetch(data.url);
+      if (!response.ok) throw new Error(`${data.url}: ${response.status}`);
+      const result = makeCell(await response.json(), data);
       self.postMessage(
         result,
         Object.values(result).map((a) => a.buffer),

@@ -1,0 +1,7 @@
+[
+  { "name": "brown beeches", "planted": [1880, 1890], "until": null, "source": "bomenstichting-1682879", "certainty": "possible" },
+  { "name": "tree south of the beeches", "planted": null, "until": null, "source": "ahn5", "certainty": "possible" },
+  { "name": "vanished tree at the Belhuis", "planted": null, "drawnFrom": 1885, "until": 2010, "measured": 1975, "source": "rce-166-595", "certainty": "possible" },
+  { "name": "oaks along the Kasteellaan", "planted": [1910, 1935], "drawnFrom": 1928, "until": null, "source": ["foto-oprijlaan-oude-poort", "foto-oude-poort-rhce-147186"], "certainty": "possible" },
+  { "name": "limes beside the kasteeltje", "planted": null, "drawnFrom": 1857, "until": null, "source": ["foto-kasteeltje-hapert-hoek", "foto-kasteeltje-rhce-147189", "foto-plek-kasteeltje-rosdoek", "ahn5"], "certainty": "possible" }
+]
