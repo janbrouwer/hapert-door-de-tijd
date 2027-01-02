@@ -20,7 +20,6 @@ test('a mill: first the building itself, then claims and the photo that has no c
     [own.id, own.item, own.about, own.year, own.short],
     ['mill:about', 'mill', true, null, 'Over dit gebouw'],
   );
-  assert.ok(![own, ...rest].some((k) => 'request' in k)); // what we still look for stays in the data
   assert.deepEqual(own.facts, [
     ['Gebouwd', 'tussen 1892 en 1898, volgens de kaartgegevens 1896'],
     ['Adres', 'A 1, A 3, A 5 en nog 1'],

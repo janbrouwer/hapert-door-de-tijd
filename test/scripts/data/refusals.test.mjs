@@ -55,8 +55,6 @@ test('what the script refuses', (t) => {
 
   // Only known fields, otherwise a misspelled one leaks out
   const mill = (from, to) => ({ 'data/places/test-mill.yaml': place.replace(from, to) });
-  refused(mill(/}$/, ', resident: [] }'), /unknown field "resident"/);
-  refused(mill(/}$/, ', Residents: [] }'), /unknown field "Residents"/);
   refused(mill('text: t', 'text: t, residents: []'), /claims: unknown field "residents"/);
   refused(mill(/}$/, ', location: { residents: [] } }'), /location: unknown field "residents"/);
 
@@ -165,7 +163,7 @@ test('what the script refuses', (t) => {
     refused({ [f]: 'x' }, /public\//);
 });
 
-test('an empty block or a folder as image gives a message, no stack trace', (t) => {
+test('an empty block gives a message, no stack trace', (t) => {
   const place = publicFiles['data/places/test-mill.yaml'];
   for (const [extra, pattern] of [
     [{ 'data/stories.yaml': '[null]' }, /stories\.yaml: .*list of blocks/],

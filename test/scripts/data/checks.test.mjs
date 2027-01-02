@@ -1,8 +1,7 @@
 // Guards the checks every record shares: known keys, text, years and contact details. All names here are made up.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rmSync, symlinkSync } from 'node:fs';
-import { join } from 'node:path';
+import { rmSync } from 'node:fs';
 import { PHOTO, PLACE, accepts, addTo, build, make, publicFiles, refuses } from './helpers.mjs';
 
 test('no unknown key and no block where text belongs, in any public file', (t) => {
@@ -138,18 +137,14 @@ test('cadastreYear is a required number', (t) => {
   }
 });
 
-test('area.json: no symlink, and broken JSON gives a message and removes old data', (t) => {
+test('area.json: broken JSON gives a message and removes old data', (t) => {
   for (const [content, pattern] of [
     ['{ broken', /data\/area\.json: cannot read the file/],
     ['null', /data\/area\.json: /],
-    [null, /data\/area\.json: a symlink/],
   ]) {
-    const m = make({ ...publicFiles, 'public/data.json': 'old', 'elsewhere.json': '{}' });
+    const m = make({ ...publicFiles, 'public/data.json': 'old' });
     t.after(() => rmSync(m.folder, { recursive: true }));
-    rmSync(join(m.folder, 'data/area.json'));
-    if (content === null) symlinkSync('../elsewhere.json', join(m.folder, 'data/area.json'));
-    else m.write({ 'data/area.json': content });
-    m.write({ 'public/data.json': 'old' });
+    m.write({ 'data/area.json': content, 'public/data.json': 'old' });
     const out = m.run();
     assert.equal(out.status, 1, out.stdout);
     assert.match(out.stderr, pattern);

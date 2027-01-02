@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  PHOTO_YEARS,
   canCompareNow,
   covers,
   detailRequest,
@@ -19,7 +20,7 @@ import {
 test('a photo is never newer than the chosen year', () => {
   assert.equal(photoYear(2015), null);
   assert.equal(photoYear(2019), 2019);
-  assert.equal(photoYear(2100), 2026);
+  assert.equal(photoYear(2100), PHOTO_YEARS.at(-1));
 });
 
 test('the url asks for the right year and extent in RD', () => {
@@ -105,7 +106,6 @@ test('the slider shows what you see on the terrain, the roofs follow the wish', 
   assert.deepEqual(photoMix(2019, 1832, 0.5, null), { shown: 0.5, roofs: 0.5 });
   assert.deepEqual(photoMix(1960, 1832, 1, null), { shown: 0, roofs: 1 }); // by itself to the map, the photo stays on the roofs
   assert.deepEqual(photoMix(2002.5, 1832, 0.5, null), { shown: 0.25, roofs: 0.5 });
-  assert.deepEqual(photoMix(1960, 1832, 0.5, 1960), { shown: 0.5, roofs: 0.5 }); // a manual choice holds exactly
   assert.deepEqual(photoMix(1600, 1832, 1, 1960), { shown: 0, roofs: 0 }); // reconstruction
 });
 

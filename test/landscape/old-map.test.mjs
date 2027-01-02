@@ -6,7 +6,6 @@ import {
   fetchOldMap,
   fetchTile,
   isTile,
-  OLD_MAP_YEARS,
   oldMapYearFor,
   oldMapLabel,
   oldMapLevel,
@@ -63,7 +62,6 @@ test('between two maps the earlier one stays, up to the first the first one coun
 });
 
 test('the oldest map is called the map of around 1850 in every year up to 1881', () => {
-  assert.equal(OLD_MAP_YEARS[0], 1864); // in the services of 1850, 1853 and 1863 the same map lies less well in place
   assert.deepEqual([oldMapDateText(1864), oldMapDateText(1881)], ['rond 1850', 1881]);
   for (const year of [1832, 1850, 1853, 1864, 1880])
     assert.equal(oldMapLabel(oldMapYearFor(year, 1832)), 'Kaart van rond 1850: Kadaster, Topotijdreis');

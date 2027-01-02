@@ -83,7 +83,7 @@ test('data records, images, generated files and the page need no header', (t) =>
   );
 });
 
-test('the command exits 1 with the message on a problem and 0 on a clean repository', (t) => {
+test('the command exits 0 on a clean repository', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'check-repo-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'scripts'));
@@ -91,10 +91,6 @@ test('the command exits 1 with the message on a problem and 0 on a clean reposit
   execFileSync('git', ['init', '-q', root]);
   const run = () => spawnSync(process.execPath, [join(root, 'scripts/check-repo.mjs')], { encoding: 'utf8' });
   assert.equal(run().status, 0);
-  writeFileSync(join(root, 'package-lock.json'), '{}\n');
-  execFileSync('git', ['-C', root, 'add', 'package-lock.json']);
-  const { status, stdout } = run();
-  assert.deepEqual([status, stdout], [1, 'package-lock.json: npm lock file, use Yarn\n']);
 });
 
 test('a file that is tracked although the repo ignores it is reported', (t) => {

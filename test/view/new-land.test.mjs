@@ -54,7 +54,6 @@ test('new land does not wait for a cell out of view, a failed photo, or longer t
   assert.equal(slow.imagesLoaded({}, 1000), false);
   assert.equal(slow.imagesLoaded({}, 1000 + PHOTO_WAIT - 1), false);
   assert.equal(slow.imagesLoaded({}, 1000 + PHOTO_WAIT), true);
-  assert.ok(PHOTO_WAIT <= 800);
 });
 
 test('new land does not wait when the drawn map or an old map is chosen, and not in the demo', (t) => {

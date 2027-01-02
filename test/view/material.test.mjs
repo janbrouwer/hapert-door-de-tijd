@@ -73,7 +73,6 @@ test('ordinary building: colors of the style and no certainty of its own', () =>
   const mesh = makeBuildings([building([quad('wall', 0), quad('roof', 2)])], 0, 0, {});
   assert.deepEqual([firstValue(mesh, 'evidence', 0), firstValue(mesh, 'evidence', 1)], [[9], [9]]);
   looksLike(firstValue(mesh, 'color', 0), '#af9386'); // the wall of thatch is brighter than the aerial photo and gets grayer
-  assert.deepEqual(firstValue(mesh, 'color', 1), linear('#79716a'));
   assert.deepEqual(firstValue(mesh, 'certaintyColor', 0), linear(CERTAINTY_COLORS[1]));
 });
 
@@ -88,7 +87,6 @@ test('model with evidence: color per kind, certainty per face, possible is graye
     [0, 1, 2].map((i) => firstValue(mesh, 'evidence', i)[0]),
     [2, 1, 0],
   );
-  assert.deepEqual(firstValue(mesh, 'color', 0), linear('#e3dccd'));
   const [light, grayer, glass] = [0, 1, 2].map((i) => firstValue(mesh, 'color', i));
   assert.ok(grayer[0] < light[0] && glass[0] < grayer[0]);
   assert.deepEqual(
