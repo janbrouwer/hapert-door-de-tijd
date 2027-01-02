@@ -56,6 +56,7 @@ A photo: who made it and whether it may go on the site, as the sender says, deci
 | from a website or archive that allows it | read the license on that page yourself and fill in that one. Not found: `license: unknown`, and the upload goes (step 2) |
 | no, or nothing | no image. Source with `license: unknown`, no `image` and `url`. A photo without `url`: no `viewpoint`, `shows` or `photo:`, only claims cite it |
 
+- A photo that may not be copied: add `remoteImage` when its publisher is in `REMOTE_IMAGE_STARTS`, see `docs/data.md`, under Publishing.
 - The maker is `creator`. The sender made it: use the name they want to be called. None given: ask which name goes with the photo, and no image until answered.
 - Maker unknown: leave out `creator`. Nobody can have agreed then, so an image needs an open license.
 - Where it comes from: the address of a page is `url`, a website or archive is `publisher`, anything else goes in `note`, without the name of a family: "Uit een familiealbum."
@@ -101,14 +102,14 @@ uv run --with pillow==12.3.0 python -c 'import sys; from PIL import Image, Image
 - Anybody else asks, or it is not clear who asks: show it to the maintainer at once, who decides.
 
 1. Find the source: the id is in a link `wiki/bronnen/<id>/`. No link: `git grep -n -i "<word from the description>" -- data/sources`. Then `yarn graph <id>`.
-2. Set `license: copyright`, remove `image` and remove `permission` if it is there. Keep the record and its `url`: the facts and the link stay.
+2. Set `license: copyright`, remove `image` or `remoteImage`, and remove `permission` if it is there. Keep the record and its `url`: the facts and the link stay.
    - Not a photo source, and a place or claim names it in `photo:`: remove those `photo:` lines too (`yarn check` says which).
    - A photo source without `url`: also remove `viewpoint`, `shows` and every `photo:` that names it. The record and the claims that cite it stay.
    - A 3D model made with the photo and no `viewpoint` on it: add it to `WITHOUT_VIEWPOINT` in `test/photos/photo-pose.test.mjs`.
-3. Tell the maintainer that the file does not belong in this repo, then remove the file and the one with the same name in `public/images/thumbnails/` from Git.
-4. Does another source name the same file? Change that one too: `yarn check` refuses the file otherwise.
+3. Tell the maintainer that the file does not belong in this repo, then remove the file and the one with the same name in `public/images/thumbnails/` from Git. A remote picture (`remoteImage`) has no file: skip this.
+4. Does another source name the same file? Change that one too: `yarn check` refuses the file otherwise. For a remote picture no check finds a second record with the same address: search the file name with `git grep`, because the address differs per size.
 5. Run `yarn data`, `yarn check`, `yarn test` and `yarn build`, and make a pull request with only this.
-6. The photo is off the site after the merge and the deploy. Tell the maintainer that it is still in the history of Git.
+6. The photo is off the site after the merge and the deploy. Tell the maintainer that it is still in the history of Git; a remote picture is not.
 
 ## 6. Answer the sender
 

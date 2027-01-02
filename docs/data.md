@@ -102,12 +102,21 @@ An image in the repository needs an open license or a recorded permission: `mayP
 - A named `image` must be a file in `public/images/`.
 - A file in `public/images/` or `public/images/thumbnails/` that no source names in `image` is refused.
 - A file in those two folders with a GPS position in the EXIF data of a JPEG or in XMP is refused. Other forms are not checked, so always remove the metadata first.
-- A `photo` source without `image` is refused without a `url` when it has `shows` or `viewpoint`, or when a place or claim names it in `photo`.
+- A `photo` source without `image` and without `remoteImage` is refused without a `url` when it has `shows` or `viewpoint`, or when a place or claim names it in `photo`.
+
+Remote pictures (`remoteImage`): the browser of the visitor loads them, nothing is copied.
+
+- Copy (`image`) only with an open license or a permission; when a copy is allowed, never `remoteImage`.
+- Only from an address that starts with an entry of `REMOTE_IMAGE_STARTS` in `scripts/publish-rule.mjs`. A new entry is a change of that list, with what was checked and when.
+- The address is read from the record page of the publisher (`og:image` or the picture the page shows), never guessed. No `?` or `#`.
+- Take down: delete the `remoteImage` lines. No history to rewrite.
+- `node scripts/check-remote-images.mjs` names the records whose picture no longer answers. Run by hand, not in CI.
 
 | License | Image published |
 |---|---|
 | `CC0-1.0`, `public-domain` | yes |
 | `CC-BY-3.0`, `CC-BY-4.0`, `CC-BY-SA-2.5`, `CC-BY-SA-3.0`, `CC-BY-SA-3.0-NL`, `CC-BY-SA-4.0` | yes |
+| `CC-BY-ND-4.0` | yes: only unchanged apart from size, no cropped file |
 | `attribution` | yes: the publisher allows reuse with credit |
 | `permission` | only with `permission.from` and `permission.date` |
 | `copyright`, `unknown` | no |
@@ -116,7 +125,7 @@ An image in the repository needs an open license or a recorded permission: `mayP
 |---|---|
 | fact from any source, in our own words | yes, with a link to the source |
 | image that may be published | yes, `public/images/` |
-| image that may not be published | no file and no `image`: a source card with a link, viewpoint and facts; without a link only the facts |
+| image that may not be published | no file and no `image`: `remoteImage` if the publisher is on the list, otherwise a source card with a link, viewpoint and facts; without a link only the facts |
 | people, former residents | no |
 | restricted material, and a permission itself, such as a mail | no |
 | viewpoint and its evidence | when the source record is public |

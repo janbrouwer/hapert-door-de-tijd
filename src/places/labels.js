@@ -124,6 +124,7 @@ export function makeLabels(layer, { select }) {
     if (!photo) return;
     const owner = m.group.find((g) => g.place.photo === photo);
     Object.assign(new Image(), {
+      referrerPolicy: photo.startsWith('https://') ? 'no-referrer' : '',
       onerror: () => {
         owner.broken = true;
       },

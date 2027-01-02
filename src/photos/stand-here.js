@@ -14,7 +14,7 @@ import { earliestRange, buildingName, spots, mainOf, mainSpot } from '../places/
 import { imageOf } from '../places/images.js';
 import { highlight, numbersOf, markSelection } from '../places/markers.js';
 import { cardPhotos, photoHeading } from './card-photo.js';
-import { refreshPhoto } from '../stories/open-card.js';
+import { refreshPhoto, pictureFailed } from '../stories/open-card.js';
 import { follow } from '../stories/follow.js';
 import { setYear } from '../app/year.js';
 import { setFactor, setViewMode } from '../view/view-modes.js';
@@ -60,6 +60,7 @@ export const photoMode = makePhotoMode($('photo-mode'), {
   currentYear: NOW,
   setYear: setPhotoYear,
   tolerance,
+  pictureFailed: (source) => pictureFailed(source), // read later: open-card.js imports this file back
   name: (p) => buildingName(mainSpot(p)),
   highlight: (p) => highlight(numbersOf(p)),
   buildingAt: (e, camera) =>

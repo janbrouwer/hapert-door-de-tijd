@@ -14,7 +14,9 @@ import {
   followText,
   checkThumbnails,
   imagesOf,
+  thumbnailFor,
   creditParts,
+  creditRights,
 } from '../../src/places/links.js';
 
 const BAG = '9999000000000001';
@@ -344,4 +346,20 @@ test('the licence is printed once when the attribution already ends with it', ()
     ['Maker, Commons', ', ', ''],
   );
   assert.deepEqual(creditParts({ attribution: 'Maker', rights, license }, '. '), ['Maker', '. ', '']);
+});
+
+test('a photo with only a remote picture gives that address, and the small one as thumbnail', () => {
+  const remoteImage = { url: 'https://example.org/groot.jpg', small: 'https://example.org/klein.jpg' };
+  assert.deepEqual(imagesOf({ remoteImage }), [remoteImage.url]);
+  assert.equal(thumbnailFor({ remoteImage }), remoteImage.small);
+  assert.equal(thumbnailFor({ remoteImage: { url: remoteImage.url } }), remoteImage.url);
+  assert.equal(thumbnailFor({ image: 'a.jpg' }), './images/thumbnails/a.jpg');
+  assert.equal(thumbnailFor({}), null);
+});
+
+test('under a picture only a remote one with unknown rights says nothing about rights', () => {
+  const source = { license: 'unknown', rights: 'Rechten onbekend', remoteImage: { url: 'https://example.org/a.jpg' } };
+  assert.equal(creditRights(source), undefined);
+  assert.equal(creditRights({ ...source, remoteImage: undefined }), source.rights);
+  assert.equal(creditRights({ ...source, license: 'copyright' }), source.rights);
 });

@@ -9,7 +9,7 @@
 ## From data to screen
 
 1. `data/` > `scripts/data.mjs` > `public/data.json` > `scripts/graph.mjs` > `public/graph.json` > `scripts/wiki.mjs` > `public/wiki/`. Commands: [AGENTS.md](../AGENTS.md#commands).
-2. `src/app/load.js` reads `public/data.json`, `public/landscape/` and `public/subsurface/`; aerial photos and old maps come live from PDOK and Topotijdreis.
+2. `src/app/load.js` reads `public/data.json`, `public/landscape/` and `public/subsurface/`; aerial photos and old maps come live from PDOK and Topotijdreis, remote pictures (`remoteImage`) from their publishers.
 
 ## Folders under `src/`
 

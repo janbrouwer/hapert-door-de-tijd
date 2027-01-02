@@ -14,7 +14,7 @@ Zie je een fout, weet je meer, of staat er een foto van jou die weg moet? [Laat 
 
 ## Bronnen en rechten
 
-- Bij elk feit staat de bron. Een foto staat er alleen als dat mag, anders alleen een link.
+- Bij elk feit staat de bron. Een foto nemen we alleen over als dat mag. Anders laden we hem vanaf de website waar hij staat, of geven we alleen een link.
 - Code: [MIT](LICENSE).
 - Eigen teksten en gegevens: [CC BY 4.0](data/LICENSE.md).
 - Foto's: per stuk, zie [SOURCES.md](SOURCES.md).

@@ -3,6 +3,7 @@ export const LICENSES = {
   'CC0-1.0': { text: 'Vrij te gebruiken (CC0 1.0)', url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.nl' },
   'public-domain': { text: 'Publiek domein' },
   'CC-BY-4.0': { text: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/deed.nl' },
+  'CC-BY-ND-4.0': { text: 'CC BY-ND 4.0', url: 'https://creativecommons.org/licenses/by-nd/4.0/deed.nl' },
   'CC-BY-SA-4.0': { text: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.nl' },
   'CC-BY-SA-3.0': { text: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/deed.nl' },
   'CC-BY-SA-3.0-NL': { text: 'CC BY-SA 3.0 NL', url: 'https://creativecommons.org/licenses/by-sa/3.0/nl/' },

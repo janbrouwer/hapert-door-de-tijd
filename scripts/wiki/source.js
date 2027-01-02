@@ -18,6 +18,12 @@ const UP = '../../';
 
 const image = (up, file, title) =>
   html`<img src="${up}../images/${encodeURIComponent(file)}" alt="${title}" loading="lazy">`;
+const remoteImage = ({ url }, title) =>
+  html`<img src="${url}" alt="${title}" loading="lazy" referrerpolicy="no-referrer">`;
+const pictures = (up, source) => {
+  if (source.remoteImage) return [remoteImage(source.remoteImage, source.title)];
+  return list(source.image).map((file) => image(up, file, source.title));
+};
 const originalLink = ({ url, kind, sharedUrl }) =>
   /^https?:\/\//.test(url ?? '') &&
   html`<p><a class="button" href="${url}">${sharedUrl ? texts.openSourceSite : kind === 'photo' ? texts.viewAtSource : texts.openAtSource}</a></p>`;
@@ -31,11 +37,11 @@ const viewpointText = ({ viewpoint: { certainty, margin } }) =>
 /** The photo with its credit, or a card with a link when there is no image. */
 export function photoOrCard(data, up, id) {
   const source = data.sources[id];
-  const [file] = list(source.image);
+  const [picture] = pictures(up, source);
   const title = html`<h3>${sourceLink(up, id, source)}</h3><p>${sourceYear(source) || texts.yearUnknown}</p>`;
   const viewpoint = source.viewpoint && viewpointText(source);
-  return file
-    ? html`<figure>${image(up, file, source.title)}<figcaption>${title}<p>${credit(source, rights(source))}</p>${viewpoint}</figcaption></figure>
+  return picture
+    ? html`<figure>${picture}<figcaption>${title}<p>${credit(source, rights(source))}</p>${viewpoint}</figcaption></figure>
 `
     : html`<div class="source-card">${title}<p>${source.publisher}</p>${source.kind === 'photo' && html`<p>${texts.photoElsewhere}</p>`}${viewpoint}${originalLink(source)}</div>
 `;
@@ -44,7 +50,7 @@ export function photoOrCard(data, up, id) {
 export function sourcePage(data, graph, id) {
   const source = data.sources[id];
   const { title, kind, creator, publisher, attribution, shows = [], viewpoint, url, yearEstimate } = source;
-  const images = list(source.image);
+  const images = pictures(UP, source);
   const placeOf = (what) => data.places.find((p) => what && (p.id === what || p.bag === what));
   const shown = shows.map((entry) => {
     const place = placeOf(entry.what);
@@ -64,7 +70,7 @@ export function sourcePage(data, graph, id) {
       [texts.attribution, attribution],
       [texts.rights, source.license === 'unknown' ? texts.rightsUnknown : rights(source)],
     ])}${yearEstimate && html`<p>${texts.yearEstimateReason(yearEstimate)}</p>`}${images.map(
-      (file) => html`<figure>${image(UP, file, title)}</figure>
+      (picture) => html`<figure>${picture}</figure>
 `,
     )}${kind === 'photo' && !images.length && url && html`<p>${texts.photoElsewhere}</p>`}${originalLink(source)}
 ${section(texts.shows, shown)}${viewpoint && section(texts.viewpoint, html`${viewpointText(source)}<p>${viewpoint.provenance}</p><p>${viewpoint.text}</p>`)}${section(

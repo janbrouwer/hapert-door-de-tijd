@@ -1,5 +1,5 @@
 // The content of the open card, from top to bottom. What a button on it does is passed in.
-import { members, linkedPlaces, mainId } from '../places/links.js';
+import { members, linkedPlaces, mainId, hasPicture } from '../places/links.js';
 import { CERTAINTY } from './claims.js';
 import { photoNearestYear } from './place-photos.js';
 import { photoOf, findCard } from './card.js';
@@ -12,7 +12,8 @@ import { places, data, sources, demo } from '../app/load.js';
 import { s } from '../app/state.js';
 import { currentRow, general, timeline } from './timeline.js';
 import { spotOf, spotAddresses, spots, mainOf } from '../places/spots.js';
-import { imageOf } from '../places/images.js';
+import { imageOf, showPicture } from '../places/images.js';
+import { pictureFailed } from './open-card.js';
 import { dateText, claimLine, sourceLine, CERTAINTY_TEXT } from './source-lines.js';
 import { yearLine, setStandButton, photoSource, cardPhotos, photoButton } from '../photos/card-photo.js';
 
@@ -42,8 +43,11 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
       : []),
     closeButton(),
   ];
-  const largePhoto = ownPhoto ?? k.photo;
-  const standPhoto = largePhoto ?? k.archive;
+  // A remote picture that did not load leaves a photo card as a link card
+  const photo = hasPicture(sources[k.photo]) ? k.photo : null;
+  const archive = k.archive ?? (photo ? null : k.photo);
+  const largePhoto = ownPhoto ?? photo;
+  const standPhoto = largePhoto ?? archive;
   const parts = [
     ownPhoto && el('p', { className: 'photo-year', textContent: yearLine(sources[ownPhoto]) }),
     el(
@@ -81,13 +85,13 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
       ),
     );
   parts.push(...(k.subclaims ?? []).map(claimLine));
-  if (k.archive)
+  if (archive)
     parts.push(
       el(
         'p',
         { className: 'not-here' },
         `${texts.photoNotHere} `,
-        sources[k.archive]?.url ? link(sources[k.archive].url, texts.viewAtSource(sources[k.archive])) : null,
+        sources[archive]?.url ? link(sources[archive].url, texts.viewAtSource(sources[archive])) : null,
       ),
     );
   // On the card of the place the photo changes with the slider: there the button is always present, sometimes hidden
@@ -220,7 +224,6 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
     : !standButton || k.about
       ? photoButton(largePhoto, spot, k, showLarge) // without the stand-here button, and where the photo changes, the photo itself is the button
       : el('img', {
-          src: imageOf(k.photo),
           alt: sources[k.photo].title,
           loading: 'lazy',
           className: 'go-to',
@@ -229,6 +232,7 @@ export function cardContent(k, { step, closeButton, allButton, follow, flyToCard
             standButton.click();
           },
         }); // the photo does what the button does, which is there for keyboard and screen reader
+  if (image?.tagName === 'IMG') showPicture(image, sources[photo], imageOf(photo), pictureFailed);
   const card = el(
     'div',
     { className: 'card', role: 'region', ariaLabel: k.about ? texts.aboutPlace : texts.story },

@@ -1,6 +1,7 @@
 // Photo mode: the window with the photos of a place, the flight to where the photographer stood and back, and the sliders from photo to 3D model and through the years. Without a building only the photo at large size.
 // Limit 450 lines: one window, every step reads and changes the same state.
 import { sourceParts } from '../places/source-label.js';
+import { creditRights, isRemote } from '../places/links.js';
 import { MathUtils } from 'three';
 import { firstYear, photoRect } from './photo-pose.js';
 import { texts } from '../texts.js';
@@ -8,7 +9,7 @@ import { texts } from '../texts.js';
 const FLIGHT = 1000;
 const FADE = 250; // ms
 
-/** open(series, index): the photos of a place, each { source, image, building, fromRange, name, year }, and the tapped one. Without a building only the photo. Without an image only the 3D model with a link to the source. year: the heading above it. prepare sets up the landscape, ready() says whether it is there, restore puts everything back. setYear: the 3D model in another year. factor: { read(), set(v) } of the height. buildingAt(e, camera): the tapped building, name(building), highlight(building or null) and showOnMap(building, year) for selecting a building. tolerance(e): this many pixels a tap may move. */
+/** open(series, index): the photos of a place, each { source, image, building, fromRange, name, year }, and the tapped one. Without a building only the photo. Without an image only the 3D model with a link to the source. year: the heading above it. prepare sets up the landscape, ready() says whether it is there, restore puts everything back. setYear: the 3D model in another year. factor: { read(), set(v) } of the height. buildingAt(e, camera): the tapped building, name(building), highlight(building or null) and showOnMap(building, year) for selecting a building. tolerance(e): this many pixels a tap may move. pictureFailed(source): a remote picture did not load. */
 export function makePhotoMode(
   dialog,
   {
@@ -27,6 +28,7 @@ export function makePhotoMode(
     highlight,
     showOnMap,
     tolerance,
+    pictureFailed,
   },
 ) {
   const find = (selector) => dialog.querySelector(selector);
@@ -268,6 +270,7 @@ export function makePhotoMode(
     const target = (index + d + series.length) % series.length;
     const image = (fetching = new Image()); // the previous photo stays until this one is there
     // shortcut: the neighbours are not fetched ahead; only do that when the wait on a slow line is noticed
+    if (isRemote(series[target].image)) image.referrerPolicy = 'no-referrer';
     image.onload = image.onerror = () => {
       if (fetching !== image) return; // closed in the meantime
       fetching = null;
@@ -365,8 +368,8 @@ export function makePhotoMode(
       return a;
     };
     find('.creator').replaceChildren(...sourceParts(source, link));
-    link(source.licenseUrl, source.rights, find('.rights'));
-    find('.creator').nextSibling.textContent = source.attribution && source.rights ? ', ' : '';
+    link(source.licenseUrl, creditRights(source), find('.rights'));
+    find('.creator').nextSibling.textContent = source.attribution && creditRights(source) ? ', ' : '';
     find('.viewpoint').textContent = plain
       ? ''
       : `${source.viewpoint.certainty === 'certain' ? '' : texts.photographerEstimated}${source.viewpoint.text}`;
@@ -396,13 +399,23 @@ export function makePhotoMode(
     photo.hidden = haze.hidden = !image;
     photo.onload = plain ? layout : null;
     haze.style.opacity = plain ? 1 : 0;
+    const remote = isRemote(image);
     photo.onerror = () => {
       if (phase === 'closed') return;
-      broken.hidden = false;
+      if (remote) {
+        pictureFailed(source);
+        current.image = null;
+        if (building && phase !== 'back') return show(); // only the 3D model, with the link
+      }
+      broken.hidden = phase === 'back'; // closing goes on, without a message
       photo.hidden = haze.hidden = true;
     };
     photo.alt = source.title;
-    if (image) photo.src = haze.src = image;
+    if (image) {
+      // only with a new src: on its own a new policy loads the old picture again
+      photo.referrerPolicy = haze.referrerPolicy = remote ? 'no-referrer' : '';
+      photo.src = haze.src = image;
+    }
     if (!plain) {
       if (tileView.ownCamera === nextFrame)
         setYear(photoYear); // the normal view from before the photo has been kept already

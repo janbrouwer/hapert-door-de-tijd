@@ -1,5 +1,7 @@
 // Fills the dialog Bronnen.
-import { imagesOf } from '../places/links.js';
+import { imagesOf, hasPicture } from '../places/links.js';
+import { showPicture } from '../places/images.js';
+import { pictureFailed } from '../stories/open-card.js';
 import { sourceCredit } from '../places/source-label.js';
 import { texts } from '../texts.js';
 import { el, link, $ } from './page.js';
@@ -15,18 +17,25 @@ const sourceCard = (b) =>
       'div',
       {},
       b.title,
-      el('small', {}, ...sourceCredit(b, link, el('br')), b.url ? ', ' : '. ', link(b.licenseUrl, b.rights)),
-      b.image
+      el(
+        'small',
+        {},
+        ...sourceCredit(b, link, el('br')),
+        ...(b.rights ? [b.url ? ', ' : '. ', link(b.licenseUrl, b.rights)] : []),
+      ),
+      hasPicture(b)
         ? el(
             'div',
             { className: 'images' },
-            ...imagesOf(b).map((src) =>
-              el(
-                'a',
-                { href: src, target: '_blank', rel: 'noopener' },
-                el('img', { src, alt: b.title, loading: 'lazy' }),
-              ),
-            ),
+            ...imagesOf(b).map((src) => {
+              const img = el('img', { alt: b.title, loading: 'lazy' });
+              const picture = el('a', { href: src, target: '_blank', rel: 'noopener' }, img);
+              showPicture(img, b, src, (source) => {
+                picture.remove();
+                pictureFailed(source);
+              });
+              return picture;
+            }),
           )
         : null,
     ),

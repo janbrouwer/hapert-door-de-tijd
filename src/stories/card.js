@@ -1,6 +1,6 @@
 // One card of the story line: its years, photo and texts. Pure, without DOM.
 import { yearRange } from './claims.js';
-import { jumpYear } from '../places/links.js';
+import { hasPicture, jumpYear } from '../places/links.js';
 import { yearText } from '../app/time.js';
 import { texts } from '../texts.js';
 import { jumpOf } from './name-claim.js';
@@ -103,10 +103,10 @@ export function photosAt(claim, events) {
 
 export function claimCard(place, claim, events, sources, titles) {
   const photos = photosAt(claim, events);
-  const withImage = photos.filter((id) => sources[id].image);
+  const withImage = photos.filter((id) => hasPicture(sources[id]));
   const photo = withImage.find((id) => sources[id].viewpoint) ?? withImage[0] ?? null; // at a photo with a viewpoint you can go and stand
   const chosen = claim.photo ?? photo ?? photos.find((id) => sources[id].url) ?? null;
-  const hasImage = !!sources[chosen]?.image;
+  const hasImage = hasPicture(sources[chosen]);
   const m = yearRange(claim.when);
   const seen = events.some(
     (f) => f.kind === 'photo' && photos.includes(f.id) && f.range[0] === m?.[0] && f.range[1] === m[0],

@@ -11,7 +11,8 @@ import { s } from '../app/state.js';
 import { tileView } from '../view/landscape-view.js';
 import { timeline } from './timeline.js';
 import { spotOf } from '../places/spots.js';
-import { thumbnailOf } from '../places/images.js';
+import { thumbnailOf, showPicture } from '../places/images.js';
+import { photoOf } from './card.js';
 import { markSelection } from '../places/markers.js';
 import { setImage, setStandButton, yearLine, photoSource } from '../photos/card-photo.js';
 import { showLarge } from '../photos/stand-here.js';
@@ -26,11 +27,24 @@ import { followSize, fitLayout } from '../app/layout.js';
 
 export const storyRow = makeStoryRow($('story-row'), {
   select: (k) => openCard(k),
-  image: (k) => thumbnailOf(k.photo),
+  image: (k) => {
+    const address = thumbnailOf(k.photo);
+    return address && ((img) => showPicture(img, sources[k.photo], address, pictureFailed));
+  },
   content: (k) => cardContent(k, { step, closeButton, allButton, follow, flyToCard, openCard, showLarge, followSize }),
   center: () => narrow.matches,
   onlyOpen: () => landscapePhone.matches,
 });
+
+/** A remote picture did not load: from now on the photo has none, on the row, the open card and the pins. */
+export function pictureFailed(source) {
+  delete source.remoteImage;
+  if (sources[s.follow?.photo] === source) s.follow.photo = null;
+  const k = s.selection?.card;
+  const shown = k?.about ? storyRow.card()?.querySelector('.enlarge')?.dataset.photo : k && photoOf(k);
+  storyRow.withoutPictures(!!shown && sources[shown] === source);
+  if (!s.beforePhoto) markSelection(); // in photo view nothing lights up; leaving it marks again
+}
 
 const closeButton = () =>
   el(

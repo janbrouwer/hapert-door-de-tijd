@@ -4,9 +4,12 @@ creator: "Wies van Leeuwen, Provincie Noord-Brabant"
 publisher: "Brabants Historisch Informatie Centrum (BHIC)"
 year: 1990
 url: "https://www.bhic.nl/memorix/images/search/detail/d23279ac-45fa-11e3-bfb9-13a2c31fcd54"
-license: "unknown"
-attribution: "BHIC, PNB001038464, 29 mei 1990"
-note: "Uit het Monumenten Inventarisatie Project."
+versions:
+  - { name: "Europeana", url: "https://www.europeana.eu/en/item/2021634/foto_d23279ac_45fa_11e3_bfb9_13a2c31fcd54" }
+license: "CC-BY-ND-4.0"
+attribution: "Wies van Leeuwen, collectie BHIC"
+image: "bhic-molen-1990.jpg"
+note: "Foto van 29 mei 1990, uit het Monumenten Inventarisatie Project. Nummer bij het BHIC: PNB001038464."
 shows:
   - what: molen-van-hapert
     text: "In het archief staat bij deze foto de molen op Molenstraat 34"

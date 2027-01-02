@@ -4,8 +4,11 @@ creator: "Kempenmen"
 publisher: "Wikimedia Commons"
 year: 1956
 url: "https://commons.wikimedia.org/wiki/File:Oude_kerktoren_Hapert.jpg"
+remoteImage:
+  url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Oude_kerktoren_Hapert.jpg/960px-Oude_kerktoren_Hapert.jpg"
+  small: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Oude_kerktoren_Hapert.jpg/250px-Oude_kerktoren_Hapert.jpg"
 license: "unknown"
-attribution: "Geplaatst door Kempenmen op Wikimedia Commons"
+attribution: "Geplaatst door Kempenmen op Wikimedia Commons, met licentie CC BY-SA 4.0"
 note: "Wikimedia Commons noemt CC BY-SA 4.0. De uploader noemt de foto eigen werk van 27 januari 2017, maar dat is de dag waarop een gedrukte foto is gefotografeerd: het drukraster is te zien. Wie de foto in 1956 maakte en uit welk boek die komt, weten we niet."
 shows:
   - what: "oude-kerktoren"

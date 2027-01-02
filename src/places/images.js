@@ -1,7 +1,14 @@
 // The address of the image of a source, large and small, for the row, the card and photo mode.
-import { imagesOf } from './links.js';
+import { imagesOf, thumbnailFor, isRemote } from './links.js';
 import { sources } from '../app/load.js';
 
 export const imageOf = (id) => imagesOf(sources[id])[0] ?? null;
-// On a card in the row a photo is small: the thumbnail from pipeline/thumbnails.py will do there.
-export const thumbnailOf = (id) => imageOf(id)?.replace(/^\.\/images\//, './images/thumbnails/') ?? null;
+export const thumbnailOf = (id) => thumbnailFor(sources[id]);
+
+/** Puts a picture on an img. failed(source): only a remote one that does not load. */
+export function showPicture(img, source, address, failed) {
+  const remote = isRemote(address);
+  img.referrerPolicy = remote ? 'no-referrer' : ''; // the publisher need not know which page asked
+  img.onerror = remote ? () => failed(source) : null;
+  img.src = address;
+}

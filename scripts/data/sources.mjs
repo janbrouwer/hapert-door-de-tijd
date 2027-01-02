@@ -4,7 +4,7 @@ import { basename, join } from 'node:path';
 import { checkViewpoint } from '../../src/photos/photo-pose.js';
 import { BAG_NUMBER, checkShows, isRd } from '../../src/places/links.js';
 import { isBlock } from '../place-dimensions.mjs';
-import { mayPublishImage } from '../publish-rule.mjs';
+import { mayPublishImage, REMOTE_IMAGE_STARTS } from '../publish-rule.mjs';
 import { checkFields, error, isListOfBlocks, when } from './checks.mjs';
 import { SOURCE_FIELDS } from './known-keys.mjs';
 import { LICENSES } from './licenses.mjs';
@@ -39,6 +39,29 @@ function checkVersions(versions, f) {
       f,
       '"versions" must be a list of { name, url }: name is at most 40 characters, url starts with http:// or https://',
     );
+}
+
+/** A picture that the visitor's browser loads from the publisher: only a plain address of a publisher on the list. */
+function checkRemoteImage(source, f) {
+  const remote = source.remoteImage;
+  if (remote === undefined) return;
+  if (source.kind !== 'photo') error(f, '"remoteImage" is only possible for a photo');
+  if (source.image) error(f, '"remoteImage" cannot go together with "image": remove one of the two');
+  if (mayPublishImage(source)) error(f, '"remoteImage" is only for a photo that may not be copied: use "image"');
+  if (!source.url) error(f, '"remoteImage" needs "url", the record page of the publisher');
+  if (!isBlock(remote) || !remote.url) return error(f, '"remoteImage" must be a block with "url" and maybe "small"');
+  checkFields(remote, ['url', 'small'], 'remoteImage: ', f);
+  for (const key of ['url', 'small']) {
+    const address = remote[key];
+    if (address === undefined) continue;
+    const plain = typeof address === 'string' && address.startsWith('https://') && !/[?#]|%2f|%5c/i.test(address);
+    const parsed = plain ? URL.parse(address)?.href : undefined;
+    if (!REMOTE_IMAGE_STARTS.some((start) => parsed?.startsWith(`https://${start}`)))
+      error(
+        f,
+        `remoteImage.${key} "${address}" must start with https://, have no ?, #, or encoded slash or backslash (%2f, %5c), and start with https:// and an entry of REMOTE_IMAGE_STARTS in scripts/publish-rule.mjs: ${REMOTE_IMAGE_STARTS.join(', ')}`,
+      );
+  }
 }
 
 /** The estimated year of a photo without a year: to put it in order, not a fact. */
@@ -173,6 +196,7 @@ export function checkSources(sources, places) {
         f,
         'image without open license or recorded permission: remove "image", or use an open license or permission',
       );
+    checkRemoteImage(source, f);
     when(source.year, f, 'year');
     checkYearEstimate(source, f);
     checkVersions(source.versions, f);

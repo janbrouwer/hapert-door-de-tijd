@@ -1,5 +1,6 @@
 // Prints everything known about one record as Markdown, for a person or agent that is about to work on it.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { hasPicture } from '../src/places/links.js';
 import { buildGraph } from './graph.mjs';
 
 const REFERENCE_KEYS = { source: ['source', 'photo'], place: ['place', 'partOf', 'related'] };
@@ -56,7 +57,9 @@ const claimText = ({ fields }) => `**${whenText(fields)}** (${fields.about}, ${f
 const describe = (node) => (node.type === 'claim' ? claimText(node) : node.label);
 
 function sourceLine({ id, label, fields }) {
-  const files = list(fields.image).map((file) => `public/images/${file}`);
+  const files = fields.remoteImage
+    ? [fields.remoteImage.url]
+    : list(fields.image).map((file) => `public/images/${file}`);
   const summary = SOURCE_SUMMARY.filter((key) => fields[key] !== undefined).map(
     (key) => `${key}: ${show(fields[key])}`,
   );
@@ -129,7 +132,7 @@ function packOf(graph, data, node) {
   const cited = named('source').filter((n) => n !== node);
   const self = node.type === 'source' ? [node] : [];
   const byId = (found) => [...new Set(found)].sort((a, b) => (a.id < b.id ? -1 : 1));
-  const shown = [...self.filter((n) => n.fields.image), ...pointingAt(node.id, 'shows', 'source')];
+  const shown = [...self.filter((n) => hasPicture(n.fields)), ...pointingAt(node.id, 'shows', 'source')];
   const photos = byId([...shown, ...named('photo'), ...cited.filter((n) => n.fields.kind === 'photo')]);
   const sources = byId(cited).filter((n) => !photos.includes(n));
   const showsNode = ({ what }) => what && (what === bareId(node.id) || what === node.fields.bag);
