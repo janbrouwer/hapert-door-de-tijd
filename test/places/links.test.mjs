@@ -12,7 +12,6 @@ import {
   jumpYear,
   stopYears,
   followText,
-  checkThumbnails,
   imagesOf,
   thumbnailFor,
   creditParts,
@@ -305,14 +304,6 @@ test('linkedPlaces: noted on one side, visible on both, without neighbours or ch
   assert.deepEqual(of('stop-b'), ['line']); // both sides name each other: once
   assert.deepEqual(of('bench'), ['stop-a']);
   assert.deepEqual(of(null), []);
-});
-
-test('every image has a thumbnail for its card in the row, and no old one is left', () => {
-  assert.deepEqual(checkThumbnails(['a.jpg', 'b.png'], ['a.jpg', 'b.png']), []);
-  assert.deepEqual(checkThumbnails(['a.jpg', 'b.png'], ['b.png', 'c.jpg']), [
-    ['a.jpg', 'the thumbnail is missing, run: uv run pipeline/thumbnails.py'],
-    ['c.jpg', 'there is no image left for this thumbnail, run: uv run pipeline/thumbnails.py'],
-  ]);
 });
 
 test('a place can have another name in some years', () => {

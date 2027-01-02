@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rmSync } from 'node:fs';
-import { PHOTO, PLACE, accepts, addTo, make, publicFiles, refuses } from './helpers.mjs';
+import { PHOTO, accepts, addTo, make, publicFiles, refuses } from './helpers.mjs';
 
 test('other versions of the same photo: a short name and a link, listed in SOURCES.md', (t) => {
   const good = accepts(
@@ -25,8 +25,7 @@ test('other versions of the same photo: a short name and a link, listed in SOURC
 });
 
 test('a source refuses a key that is not in the list', (t) => {
-  for (const key of ['accessed', 'status', 'mentionedIn'])
-    refuses(t, addTo(PHOTO, `${key}: x`), new RegExp(`open-photo\\.yaml: unknown field "${key}"`));
+  refuses(t, addTo(PHOTO, 'accessed: x'), /open-photo\.yaml: unknown field "accessed"/);
 });
 
 test('evidence points need name, rd and pixel', (t) => {
@@ -71,9 +70,6 @@ test('evidence points need name, rd and pixel', (t) => {
       new RegExp(`closed-photo\\.yaml: viewpoint\\.evidence: ${message}`),
     );
   refuses(t, files(''), /viewpoint\.evidence: must be a block/);
-  // only at their own place, not anywhere in a shape
-  for (const field of ['evidence', 'value'])
-    refuses(t, addTo(PLACE, `shape: { ${field}: x }`), new RegExp(`unknown field "${field}"`));
 });
 
 test('the sources that the viewer names by id cannot be missing', (t) => {

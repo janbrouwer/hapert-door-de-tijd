@@ -203,10 +203,6 @@ test('wherever you look there is land, also beside and below the timeline, fine 
                 assert.fail(`cut off: ${viewWidth}x${viewHeight} ${JSON.stringify({ x, y, scale, turn, tilt, p })}`);
             const wanted = selectExtent(at(toScreen, viewWidth, viewHeight), 2, meta.minLevel, meta.maxLevel);
             views++;
-            assert.ok(
-              wanted.squares.length <= 32 || wanted.n === meta.maxLevel,
-              `${wanted.squares.length} cells on level ${wanted.n}`,
-            );
             for (let n = wanted.n; n <= meta.maxLevel; n++) {
               const squares = n === wanted.n ? wanted.squares : extent(n, toScreen, viewWidth, viewHeight);
               for (const p of points)

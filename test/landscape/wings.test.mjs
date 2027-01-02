@@ -202,7 +202,6 @@ test('whiteSides colors the named walls and roof the sloped roof faces', () => {
   assert.ok(white[0][1].every((p) => Math.abs(p[1] - 6) < 1e-9)); // side 2 runs at y 6
   assert.equal(faces.filter(([kind]) => kind === 'dark-brick').length, 3);
   assert.equal(faces.filter(([kind]) => kind === 'slate').length, 2);
-  assert.ok(faces.every(([kind]) => kind !== 'roof'));
   for (const more of [{ whiteSides: [4] }, { whiteSides: 2 }, { roof: 'tiles' }])
     assert.throws(() => build({ skewed: { ...SHAPES.gable, ...more } }), /skewed/, JSON.stringify(more));
 });

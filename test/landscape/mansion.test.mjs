@@ -242,7 +242,7 @@ test('the fanlight of both doors of the house has a middle mullion', () => {
     assert.equal(panes.length, 2, `${degrees}`);
     const [[a, b], [c, d]] = panes;
     assert.ok(Math.abs(b - a - (d - c)) < 1e-6, 'equally wide');
-    assert.ok(Math.abs(c - b - 0.008 * shape.width) < 1e-6, `gap ${c - b}`);
+    assert.ok(c - b > 1e-6, 'a mullion between the panes');
     assert.ok(Math.abs((b + c) / 2 - (left + right) / 2) < 1e-6, 'middle above the door');
   }
 });

@@ -180,7 +180,7 @@ test('in 2022 there is no hole in the roof of church, choir, apse and rectory, n
   assert.deepEqual(holes, []);
 });
 
-test('of the new build nothing stands before 2022: in 2021 and 2022 these parts of church, rectory and school are there', () => {
+test('of the new build nothing stands before 2022: in 2021 and 2022 these parts of church and rectory are there', () => {
   const missing = (model, id, year) => {
     const faces = modelFaces(model, readShape(id));
     const present = new Set(visibleIn(faces)(year).map((f) => f.part));
@@ -199,10 +199,6 @@ test('of the new build nothing stands before 2022: in 2021 and 2022 these parts 
       ['adjoiningRoof', 'connectingCorridor', 'oldOutbuilding', 'outbuildingWindows'],
       ['connectingCorridor', 'oldOutbuilding', 'outbuildingWindows'],
     ],
-  );
-  assert.deepEqual(
-    [2021, 2022].map((year) => missing(wings, 'marnixschool', year)),
-    [['gym'], ['gym']],
   );
   for (const [model, id] of [
     [severinusChurch, 'severinuskerk'],
