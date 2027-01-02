@@ -174,12 +174,18 @@ test('a file or name that the docs mention and the code no longer has is reporte
   );
 });
 
+test('a file in a .claude/skills folder of its own is reported, the link is not', (t) => {
+  assert.deepEqual(check(t, { '.claude/skills/a/run.sh': '# Why.\n' }), [
+    '.claude/skills/a/run.sh: .claude/skills is a link to .agents/skills, put the file there',
+  ]);
+});
+
 test('Markdown outside its places is reported', (t) => {
   assert.deepEqual(
     check(t, {
       'README.md': 'x\n',
       'data/LICENSE.md': 'x\n',
-      '.claude/skills/a/SKILL.md': 'x\n',
+      '.agents/skills/a/SKILL.md': 'x\n',
       'docs/a.md': 'x\n',
       'docs/plans/a.md': 'x\n',
       'notes.md': 'x\n',

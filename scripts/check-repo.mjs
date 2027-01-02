@@ -18,7 +18,7 @@ const COMMENT = {
 
 const IMAGE = /\.(jpe?g|png|webp|gif|avif|svg|tiff?|bmp|heic|heif|ico)$/i;
 
-const MARKDOWN = /^((README|AGENTS|SOURCES|data\/LICENSE)\.md|docs\/[^/]+\.md|\.claude\/skills\/.+)$/;
+const MARKDOWN = /^((README|AGENTS|SOURCES|data\/LICENSE)\.md|docs\/[^/]+\.md|\.agents\/skills\/.+)$/;
 
 // Not a trace: /home/ inside a web address, a git@host clone address, a retina file such as tile@2x.png
 const PRIVATE_TRACE = /(?<![\w.-])\/(Users|home)\/\w+|\w(?<!(?<![\w.+-])git)@(?!example\.|\dx\.)[\w-]+\.[a-z]{2,}\b/;
@@ -67,6 +67,8 @@ export function checkRepo(root, tracked) {
     if (/^(private|raw|people)\//.test(file)) problems.push(`${file}: tracked file under private/, raw/ or people/`);
     else if (/^(\.claude\/)?CLAUDE\.md$/.test(file))
       problems.push(`${file}: Claude Code then stops reading AGENTS.md, put the rules there`);
+    else if (file.startsWith('.claude/skills/'))
+      problems.push(`${file}: .claude/skills is a link to .agents/skills, put the file there`);
     else if (file.endsWith('.md') && !MARKDOWN.test(file))
       problems.push(
         `${file}: Markdown outside its places; plans and notes do not go in this repository; a doc goes in docs/`,
