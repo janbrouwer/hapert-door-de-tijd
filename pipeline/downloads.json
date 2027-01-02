@@ -1,0 +1,1312 @@
+{
+ "downloads": [
+  {
+   "source": "ahn5",
+   "version": "AHN5",
+   "url": "https://basisdata.nl/hwh-ahn/AHN5_KM/02a_DTM_50cm/AHN5_M_{}_{}.TIF",
+   "dataDate": "2024-03-14 tot en met 2024-04-14",
+   "license": "CC-BY-4.0",
+   "count": 41,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143000,
+    368000,
+    149000,
+    378000
+   ],
+   "files": [
+    {
+     "name": "143000_370000.tif",
+     "bytes": 9782376,
+     "sha256": "e1a4bbc1a69e6e7525db49ecc7b7c78541205932dc6477b3290142f10f9103cd"
+    },
+    {
+     "name": "143000_371000.tif",
+     "bytes": 9720126,
+     "sha256": "0ea3073b2a6711d6888d27d43143ea237929b67dda32c311610f8688af96a321"
+    },
+    {
+     "name": "143000_372000.tif",
+     "bytes": 10088768,
+     "sha256": "6a972380c8d65174b24a76910b1fe99067dd3b2f6cc77db996eb3512337a0382"
+    },
+    {
+     "name": "144000_368000.tif",
+     "bytes": 4107116,
+     "sha256": "7d476301a16b351f756f4027b018ba4b42d517203878868fafc9d6ebb992ea8a"
+    },
+    {
+     "name": "144000_369000.tif",
+     "bytes": 9793158,
+     "sha256": "8e6c147fc66355430f844a0317ac6c5c421be79bcbc836c6e507831dc6c66601"
+    },
+    {
+     "name": "144000_370000.tif",
+     "bytes": 9691234,
+     "sha256": "98500acbf1a6db4fecd8618ff4d18c3c03994243def95e2c786db1e43a800942"
+    },
+    {
+     "name": "144000_371000.tif",
+     "bytes": 10283486,
+     "sha256": "d2fb6d5cd1b8906fb3b28f03229b068d70a5c0ff2671f0b6a89076a90bdcf3f8"
+    },
+    {
+     "name": "144000_372000.tif",
+     "bytes": 9697192,
+     "sha256": "a32d0f9049134b15596a6de3d74341046bdb2cf56e6c91a4d0bd5878b2fff5cb"
+    },
+    {
+     "name": "144000_374000.tif",
+     "bytes": 9738482,
+     "sha256": "8c78f95fe94e38026d6cf00a38d89a87c4771404392a60fd374778ac61a0f2f5"
+    },
+    {
+     "name": "144000_375000.tif",
+     "bytes": 9705994,
+     "sha256": "ab293bbc5631ef6a795529dee59d95df63751edbd95cd114396e9cc9f2cd0e5d"
+    },
+    {
+     "name": "144000_376000.tif",
+     "bytes": 10132530,
+     "sha256": "bffe1139d602ad9525bf55b14b1cced81f59920c51262fc818b571aa480f7836"
+    },
+    {
+     "name": "144000_377000.tif",
+     "bytes": 9622750,
+     "sha256": "c3681d06b24d1d4e46b445a80a88e63a1098c31a0269e2dd16697a5cbb7e4124"
+    },
+    {
+     "name": "145000_368000.tif",
+     "bytes": 10037348,
+     "sha256": "2e20533fb8a1ffeb2222a69a80d8527b771e927e4423a86c8ddcd9a08ae3c89e"
+    },
+    {
+     "name": "145000_369000.tif",
+     "bytes": 9897032,
+     "sha256": "25653bf361551a9d06a5cac5e9ddb281bf302c8613b5c02c6d2833079460ad35"
+    },
+    {
+     "name": "145000_370000.tif",
+     "bytes": 9895660,
+     "sha256": "0b526e9898b71f9bc06bf2f1a6d59813494eca32ab5c67bd0fc716b10b203da7"
+    },
+    {
+     "name": "145000_371000.tif",
+     "bytes": 10096262,
+     "sha256": "feffb28c462d73f241c41de179a45f8c9f03a941ad9afe694e175f2c919d6992"
+    },
+    {
+     "name": "145000_372000.tif",
+     "bytes": 9797192,
+     "sha256": "e9f07c253b00e1707c3eea6e714a49fc713fa2c2c8d7da80d27de4f4143139e1"
+    },
+    {
+     "name": "145000_373000.tif",
+     "bytes": 9722080,
+     "sha256": "b142ec925eda6f358335c07a4e4690d02550ad3bccaab0592de96ec035bfa193"
+    },
+    {
+     "name": "145000_374000.tif",
+     "bytes": 9841026,
+     "sha256": "6c2819f1100c4da1932a083137b077faeb277d5045fa0e2b8cf9293d4b9e8521"
+    },
+    {
+     "name": "145000_375000.tif",
+     "bytes": 8723802,
+     "sha256": "512a46354072a87bee980eb2d8be9648377244bb97de5fbf2219424ff9a18f05"
+    },
+    {
+     "name": "145000_376000.tif",
+     "bytes": 9833380,
+     "sha256": "5901181d888a47267f20d8c2ead42a7c63f8ae3a0f876b339532111ecac64d08"
+    },
+    {
+     "name": "145000_377000.tif",
+     "bytes": 9851848,
+     "sha256": "a4960333d0f97d3f038992aa8d4d58265cba6452901ad5b56d38588e19756731"
+    },
+    {
+     "name": "146000_368000.tif",
+     "bytes": 1146857,
+     "sha256": "da9b2a1ec670d1387e4480d066ed74748ecbd0ad248e488891a797505712c365"
+    },
+    {
+     "name": "146000_369000.tif",
+     "bytes": 9699316,
+     "sha256": "9a4fb4a67688e80c7936fd84d3ef71fb28abbec48aed4740f75238ac63dc45a4"
+    },
+    {
+     "name": "146000_370000.tif",
+     "bytes": 9810026,
+     "sha256": "b31298365ca16fa22f709f665b58bb59e386f63c9e99761ab448e36c57cbafd4"
+    },
+    {
+     "name": "146000_371000.tif",
+     "bytes": 9507988,
+     "sha256": "6d53b30ba3a93df7299c7b7b8cfe64b1e094ab31bd5d0c2a3fd5a1f6d7e66f44"
+    },
+    {
+     "name": "146000_372000.tif",
+     "bytes": 9926642,
+     "sha256": "b189ba74742d03f644eff109ef32abb5c0a40bb588e54a3446b2b6de5e275d2f"
+    },
+    {
+     "name": "146000_373000.tif",
+     "bytes": 9393992,
+     "sha256": "217c109f9898da346024c5c8c5a9a15e07d856c737cfce6988509e90e9904179"
+    },
+    {
+     "name": "146000_374000.tif",
+     "bytes": 8394954,
+     "sha256": "8ab4bce05ab3f9aaaac0d56788e89370a944e060145dd1fcc4f3831b14c0f316"
+    },
+    {
+     "name": "146000_375000.tif",
+     "bytes": 8607882,
+     "sha256": "27abb436851b8c7506bfe6cd414992c1bbaca4055ecc3900dd6b00402b07f281"
+    },
+    {
+     "name": "146000_376000.tif",
+     "bytes": 9118110,
+     "sha256": "a197b3eea3c2ebe1f4f0e70927a0a1262f9a95b3e91454aedb3c8b8db7a4ea76"
+    },
+    {
+     "name": "146000_377000.tif",
+     "bytes": 9170324,
+     "sha256": "964c839db646c8555f62a4fca4da6ff22e734e4fb621d99e2edd8660692fdb6f"
+    },
+    {
+     "name": "147000_370000.tif",
+     "bytes": 9870590,
+     "sha256": "e8df59366f18b41f8ca59a6bb096bd1b660981423cd79da8e9bb3c59742a891a"
+    },
+    {
+     "name": "147000_371000.tif",
+     "bytes": 10106184,
+     "sha256": "013b397804e7a8c264d5972d60d8fa78b130ae4bea27434f8b81955327109b54"
+    },
+    {
+     "name": "147000_372000.tif",
+     "bytes": 10242992,
+     "sha256": "13df5d7ef61153bbe16acfbce9c2ba5009b26f43faac1b9adcab4b7cc41b79be"
+    },
+    {
+     "name": "147000_373000.tif",
+     "bytes": 9856298,
+     "sha256": "dde0bd1010fecff904d47730ab2186370fb242500e2cd309cdb5b20a0a01b00d"
+    },
+    {
+     "name": "147000_374000.tif",
+     "bytes": 10087044,
+     "sha256": "8892ac36689757332da6d0a1ee1fdf8531c88ae223514d1a5dec82807f50c06a"
+    },
+    {
+     "name": "147000_375000.tif",
+     "bytes": 9134904,
+     "sha256": "266714442ef050a8909947c5ce245f796de6f6efbaf4c0f47064c53584174b4a"
+    },
+    {
+     "name": "147000_376000.tif",
+     "bytes": 9586458,
+     "sha256": "5cca1c9e7051fd4c61bb329231fc5cffa80cf1b5068df101d6da32cc94ce8a22"
+    },
+    {
+     "name": "148000_371000.tif",
+     "bytes": 9582214,
+     "sha256": "03b87787571a87fdcb4dc620e8fb079e86458cfa0cf5b1a26d3fb4e0d8c6f698"
+    },
+    {
+     "name": "148000_372000.tif",
+     "bytes": 8495144,
+     "sha256": "d7b7c92cf34cbe3a816c83af4413a75e054f1ac157650107f821f6f51204c925"
+    }
+   ]
+  },
+  {
+   "source": "3dbag",
+   "version": "v20261215",
+   "url": "https://api.3dbag.nl/v20261215/features/collections/pand/items",
+   "dataDate": "2026-12-15",
+   "license": "CC-BY-4.0",
+   "count": 6601,
+   "countWithinBoundary": 5369,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143000,
+    368000,
+    149000,
+    378000
+   ],
+   "files": [
+    {
+     "name": "143000_370000.json",
+     "bytes": 17092,
+     "sha256": "26680055766a91fe31fab92e42d813577d5d5709e7ee3e72064151b853a61f46"
+    },
+    {
+     "name": "143000_371000.json",
+     "bytes": 53682,
+     "sha256": "4baa7f21b9f8a80ac165025a24d6c44dec501105b9244dab294a2efe46b4c5a8"
+    },
+    {
+     "name": "143000_372000.json",
+     "bytes": 244406,
+     "sha256": "17d5c5920f7c6e11dee5c708bd07711066a720c41b41c7c4c9a7ae5c8792807f"
+    },
+    {
+     "name": "144000_368000.json",
+     "bytes": 50003,
+     "sha256": "2a409cf581c7d12301263c0463007e38254131e63c36269a3681c45d04548a55"
+    },
+    {
+     "name": "144000_369000.json",
+     "bytes": 292,
+     "sha256": "e1cde1bde83e416f26d308e044c0cc3e005554483b8ad4a6689d9af6c7392682"
+    },
+    {
+     "name": "144000_370000.json",
+     "bytes": 292,
+     "sha256": "82ee88a430312e3f1ad64ef5d2107f354bc5309e5bd9c40c83e2d8444aee6774"
+    },
+    {
+     "name": "144000_371000.json",
+     "bytes": 36625,
+     "sha256": "a093ac5b93566e13371b93e36dcd6ad753fb8d4f4dab4d69917ac5f4cc22c6ae"
+    },
+    {
+     "name": "144000_372000.json",
+     "bytes": 499630,
+     "sha256": "eaa9dbbb7bba3aefdb0e3e1489778e0cb04193793d36a29c30550883653e2703"
+    },
+    {
+     "name": "144000_374000.json",
+     "bytes": 291691,
+     "sha256": "1f480f8630c07813fb463c07d446541dfaec3846adf35176b432fac653c9ade3"
+    },
+    {
+     "name": "144000_375000.json",
+     "bytes": 1787213,
+     "sha256": "029ba9fee4e84e909dfed2d15ed80029c3e7c0e9d7ad1e60b6c8095bfe6bd040"
+    },
+    {
+     "name": "144000_376000.json",
+     "bytes": 926453,
+     "sha256": "f77404fb9d84fba2c473e554a0f2db1e020b7581739f2ef6b3d3216a7c03b6ca"
+    },
+    {
+     "name": "144000_377000.json",
+     "bytes": 211762,
+     "sha256": "3db87cc5646e73a2157f67c491600f34dcd21ad22f5d68d7326411356f86a9d0"
+    },
+    {
+     "name": "145000_368000.json",
+     "bytes": 57568,
+     "sha256": "bf7565ec8897745f87c3cb3cfffd9601628ba355bccddd66c45f53172f68cd51"
+    },
+    {
+     "name": "145000_369000.json",
+     "bytes": 6867,
+     "sha256": "ad81884ccd5e9f38e194228607af41580a6e6dfb47f6ca877c9d8ddfce0b2b0e"
+    },
+    {
+     "name": "145000_370000.json",
+     "bytes": 292,
+     "sha256": "ae219f5b1e6443d9702a8bd38a3fa443f638557eebbef74a630dde3bf784e27e"
+    },
+    {
+     "name": "145000_371000.json",
+     "bytes": 292,
+     "sha256": "06777c2f25a39365145a426e6305066c8059e4015f09e78d3d7a08964955e793"
+    },
+    {
+     "name": "145000_372000.json",
+     "bytes": 3209177,
+     "sha256": "17c93512eea20c8868294bfde83c16731cee8ee1e063368ee4c2738abc314e1e"
+    },
+    {
+     "name": "145000_373000.json",
+     "bytes": 453408,
+     "sha256": "a6e75b766911a5d5628b0ea99a01cf37e90b7e9d8a51978ac6dde2e7b7336db7"
+    },
+    {
+     "name": "145000_374000.json",
+     "bytes": 996091,
+     "sha256": "3230a2e30c68744d1af4410d7c578f0b178ba6452de47dc8da7ec47ded6c0c11"
+    },
+    {
+     "name": "145000_375000.json",
+     "bytes": 14218168,
+     "sha256": "731729f8075a373a657d6c4f4f47a959566506f7ca2d55b725dd618bfd61c15b"
+    },
+    {
+     "name": "145000_376000.json",
+     "bytes": 516766,
+     "sha256": "cf3fd690e96cbd839ce1f2cddc796900bca0e4ab0799fee41196f0e55f9e537c"
+    },
+    {
+     "name": "145000_377000.json",
+     "bytes": 92451,
+     "sha256": "bad50f784102af8ea3c7b2b8758d76ad70ad97c317ed0fcc5c06136ebd9322e1"
+    },
+    {
+     "name": "146000_368000.json",
+     "bytes": 19612,
+     "sha256": "f9279fe2c76070f5a4eb5ae15aaea1dda7e53e051d3bf282fae19dc742228af3"
+    },
+    {
+     "name": "146000_369000.json",
+     "bytes": 278759,
+     "sha256": "5ad7d065560edfcb2be4c6d6ae596b3bfb7aa31f3d87c66143aead40f10ad39b"
+    },
+    {
+     "name": "146000_370000.json",
+     "bytes": 292,
+     "sha256": "aeb8d2b7eaac5b8ed5147afa474dbf1a382a2768d91e07e0aa96211fedebc8fb"
+    },
+    {
+     "name": "146000_371000.json",
+     "bytes": 292,
+     "sha256": "923f9760028b0c01bb2c0d31b151e9abc3d3a33e54da582f7f22503196c1a5d5"
+    },
+    {
+     "name": "146000_372000.json",
+     "bytes": 61201,
+     "sha256": "73ca0c59ccb476de2bbd3f015b787e52bfb0fb703a74ceb4547ae05d03fe4bf0"
+    },
+    {
+     "name": "146000_373000.json",
+     "bytes": 836815,
+     "sha256": "abec805a5c85b6c20ed20bd27cef460975407fc30ea87a9d884a9ea9e29aef0c"
+    },
+    {
+     "name": "146000_374000.json",
+     "bytes": 1223176,
+     "sha256": "e1a85244ff82458cb6cf420796682d647ca9b7dd8d8be2c6e03dbb6d882dafe1"
+    },
+    {
+     "name": "146000_375000.json",
+     "bytes": 10891232,
+     "sha256": "69127f043a4a139a183ce4823979c39e43e76e9b2e60334233c074f6a93a129a"
+    },
+    {
+     "name": "146000_376000.json",
+     "bytes": 1558529,
+     "sha256": "f9f117fcc8230cef9c393b1a9db10c0aa267d64816ba36769a4e5329e674727a"
+    },
+    {
+     "name": "146000_377000.json",
+     "bytes": 1122069,
+     "sha256": "6f3e3d0047497bb6870dd7598b7f10fe746087e2892472ca41648fa03fb49cd1"
+    },
+    {
+     "name": "147000_370000.json",
+     "bytes": 292,
+     "sha256": "7a3cfdee014b4f0d481a39752a98c9bcfaa553037e2a7b2331dadf053077fa44"
+    },
+    {
+     "name": "147000_371000.json",
+     "bytes": 292,
+     "sha256": "41d95fb578a648a5c2877e28b8ecaf47d51b1877b2e8e32dfff582bd5fd9db3c"
+    },
+    {
+     "name": "147000_372000.json",
+     "bytes": 20462,
+     "sha256": "91d3f4b4377f7129f6564dd22fa5e4fa58fc15e21bb7da41f76d00446315def2"
+    },
+    {
+     "name": "147000_373000.json",
+     "bytes": 336228,
+     "sha256": "e91972c532aa3f68427738979b2062b43963e34a922af65db932449c8bcb3758"
+    },
+    {
+     "name": "147000_374000.json",
+     "bytes": 542825,
+     "sha256": "16e5b7539ba33c39cde74fb100d67b2fdaca89d0df76845b3156f3a9856d134e"
+    },
+    {
+     "name": "147000_375000.json",
+     "bytes": 1355422,
+     "sha256": "0badd0117e01aad94b022f366ff7bd2a87b8fd789479a971f2f9ee3e5e42b476"
+    },
+    {
+     "name": "147000_376000.json",
+     "bytes": 587429,
+     "sha256": "b16f63fdab690f325a049a2c0173a84b62af16f35e52c4a0b23328406063d241"
+    },
+    {
+     "name": "148000_371000.json",
+     "bytes": 266303,
+     "sha256": "4e24dca1340cedd13ce3e0fe7e11ddfd038605e3892933cb82393ab440def558"
+    },
+    {
+     "name": "148000_372000.json",
+     "bytes": 773837,
+     "sha256": "219364c5f15ed94b9c26c2f55dbeebe441c4969b9ed5544576cb358fa800211b"
+    }
+   ]
+  },
+  {
+   "source": "brk-percelen",
+   "version": "2026-12-26",
+   "url": "https://api.pdok.nl/kadaster/brk-kadastrale-kaart/ogc/v1/collections/perceel/items",
+   "dataDate": "2026-12-26",
+   "license": "CC-BY-4.0",
+   "count": 7369,
+   "countWithinBoundary": 4593,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143462.5873371995,
+    368864.03693634726,
+    147988.55458039592,
+    377667.54415207723
+   ],
+   "files": [
+    {
+     "name": "percelen.geojson",
+     "bytes": 9406970,
+     "sha256": "7a508998ea49f63318ec38ee8021668cf561655586765f29919bc47e19c10c60"
+    }
+   ]
+  },
+  {
+   "source": "bgt",
+   "version": "2026-12-26",
+   "url": "https://api.pdok.nl/lv/bgt/ogc/v1/collections/{soort}/items",
+   "dataDate": "2026-12-26",
+   "license": "CC0-1.0",
+   "count": 52916,
+   "countWithinBoundary": 12001,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143462,
+    368864,
+    147989,
+    377668
+   ],
+   "files": [
+    {
+     "name": "begroeidterreindeel/0000.json",
+     "bytes": 2372467,
+     "sha256": "b5c49f752c40c3ca4af2581dc59a737a3d53020f90f506d18390fc7a575466dc"
+    },
+    {
+     "name": "begroeidterreindeel/0001.json",
+     "bytes": 2679429,
+     "sha256": "40bc7d4e1a81a64e7926d0d513737ea1746685a0fc761b982de31a56218fef89"
+    },
+    {
+     "name": "begroeidterreindeel/0002.json",
+     "bytes": 2705981,
+     "sha256": "6a87f37940018237f65fe1fb7bc0bece0a53cf21f5651b27b941ddab536c187f"
+    },
+    {
+     "name": "begroeidterreindeel/0003.json",
+     "bytes": 3381112,
+     "sha256": "d4cc60f995a77f568444d9ad41fa7a461bc5d8068448615c4e5ad9bb7c08081a"
+    },
+    {
+     "name": "begroeidterreindeel/0004.json",
+     "bytes": 2894172,
+     "sha256": "6159411e22399b5ec8aa547a5f8f027d8564f8cf304c798ad45438c2eccaa101"
+    },
+    {
+     "name": "begroeidterreindeel/0005.json",
+     "bytes": 4421379,
+     "sha256": "2125336194ea86204ef462fc61fa057d85eaca8383fd620bb2bb8c97c4337177"
+    },
+    {
+     "name": "begroeidterreindeel/0006.json",
+     "bytes": 5702777,
+     "sha256": "41872d507dfde25e36c4cbef8d332a9ce52d314fcea9e5cb9a8667408571dbf1"
+    },
+    {
+     "name": "begroeidterreindeel/0007.json",
+     "bytes": 3915485,
+     "sha256": "38bfc49a4a6ae85df2cbbac5afda524d802349c7d381a94b1b1f6b3ffe02bf34"
+    },
+    {
+     "name": "begroeidterreindeel/0008.json",
+     "bytes": 4176088,
+     "sha256": "d9610d295ff5373ecc18f8603a83bf05cf17d95a7043544aca2e119f2a4d4cef"
+    },
+    {
+     "name": "begroeidterreindeel/0009.json",
+     "bytes": 4478722,
+     "sha256": "e0bfc5fec602638ee25c84e56986ae0515a040ac314a9d06563a29d0bf3321c1"
+    },
+    {
+     "name": "begroeidterreindeel/0010.json",
+     "bytes": 6333954,
+     "sha256": "d25b3707abfed1f7a24fb4217d1546a9087faae483f6daab2c8fb133b9e56701"
+    },
+    {
+     "name": "begroeidterreindeel/0011.json",
+     "bytes": 4485175,
+     "sha256": "3c7cc21d881f045782182b1912dcf1e4e4491c1980af77d7bdd1a3e8707480a2"
+    },
+    {
+     "name": "begroeidterreindeel/0012.json",
+     "bytes": 5090579,
+     "sha256": "deb1678e9c205b44891810346eb164f486279dad2db0aafddd6c8eaae774b288"
+    },
+    {
+     "name": "begroeidterreindeel/0013.json",
+     "bytes": 5902197,
+     "sha256": "fe64c1d3d54e3f633e44a4d05dd1fd726b33944bcd81d5cbdbf5332aa3b9b912"
+    },
+    {
+     "name": "begroeidterreindeel/0014.json",
+     "bytes": 4635207,
+     "sha256": "5c9c9b4d7594afd2b15cd4882cb852670d89ece1581a3aa7d9f2f76eef838def"
+    },
+    {
+     "name": "begroeidterreindeel/0015.json",
+     "bytes": 4793461,
+     "sha256": "e1e9b9a107e63800fd3a1ec73c82f405475c003898852b13ebc6b5b199c46bcc"
+    },
+    {
+     "name": "begroeidterreindeel/0016.json",
+     "bytes": 5490312,
+     "sha256": "43330517305dc342b3652c3f53c55aa92174ce965b0fce49738ff30e2e4bf42b"
+    },
+    {
+     "name": "begroeidterreindeel/0017.json",
+     "bytes": 4862505,
+     "sha256": "073e1624e959961827bf21c33bfa45c4742e529d5077c021a4eac8899c00e3c6"
+    },
+    {
+     "name": "begroeidterreindeel/0018.json",
+     "bytes": 3489623,
+     "sha256": "cc10bbba74424a332812f6e3ef4c7565de4ef39c61a4ce5c7ec55d5071310ed2"
+    },
+    {
+     "name": "onbegroeidterreindeel/0000.json",
+     "bytes": 5357938,
+     "sha256": "6a14adb59488f52ddc6b69d8d3e23f4747ee90ac701bf34f3d166f53190be6fc"
+    },
+    {
+     "name": "onbegroeidterreindeel/0001.json",
+     "bytes": 8394353,
+     "sha256": "f37305a1890427d5a65bc8dab913189367ac470a58e2d99111a7c06734298062"
+    },
+    {
+     "name": "onbegroeidterreindeel/0002.json",
+     "bytes": 7989906,
+     "sha256": "46cccd29c1a59aa0e3dc4d390de43e994ec3392dc42221480592730d01a29600"
+    },
+    {
+     "name": "onbegroeidterreindeel/0003.json",
+     "bytes": 7545031,
+     "sha256": "f4882cdf589a8a038eb66417d9506896b99554e024035aab93e1c018d6ec0b5c"
+    },
+    {
+     "name": "onbegroeidterreindeel/0004.json",
+     "bytes": 6455829,
+     "sha256": "b21b05abb915a50f57d57ffec0c341207e99a22eaf708da85248e1f4330252b4"
+    },
+    {
+     "name": "onbegroeidterreindeel/0005.json",
+     "bytes": 9242096,
+     "sha256": "939d15661056016feefff508200648122e86e77be05d323a9c3cb921134e7b3d"
+    },
+    {
+     "name": "onbegroeidterreindeel/0006.json",
+     "bytes": 4309793,
+     "sha256": "ba051871a5205ac8a67e0f5efaf9335af19641099daac7c5e2404eb975a526d4"
+    },
+    {
+     "name": "waterdeel/0000.json",
+     "bytes": 2099380,
+     "sha256": "d65d22ef1c48a23f9b3bc2cafca0582f7111759d6b2190a1496ea6064fb06d80"
+    },
+    {
+     "name": "waterdeel/0001.json",
+     "bytes": 3492658,
+     "sha256": "70f2b782165fc8d9aac3b1a9438d5bc0b54e5be50669a324a43d062e359fe0e8"
+    },
+    {
+     "name": "waterdeel/0002.json",
+     "bytes": 5598898,
+     "sha256": "f6b3b1c724390c8ecd6cccdb2d6768cbf07b585b44738ee05bc20ecdd673bff3"
+    },
+    {
+     "name": "waterdeel/0003.json",
+     "bytes": 3686264,
+     "sha256": "5402ab64439f064ef9c4920da36fae9da397280aa0b616c1f422f65d84874734"
+    },
+    {
+     "name": "waterdeel/0004.json",
+     "bytes": 2631424,
+     "sha256": "90d60da1da2b679cad88ffe301c15b3caf3920b32a2083e839d981e752b9c748"
+    },
+    {
+     "name": "waterdeel/0005.json",
+     "bytes": 973221,
+     "sha256": "7cebcd9f339c7f9af412e5424dea5f331ae465593558efb51a438b0dcfd70807"
+    },
+    {
+     "name": "ondersteunendwaterdeel/0000.json",
+     "bytes": 6139435,
+     "sha256": "faef0a4858a0406f7181aa3a127a1e23bc128570f9caff5fa4667b845ce27e36"
+    },
+    {
+     "name": "ondersteunendwaterdeel/0001.json",
+     "bytes": 8222026,
+     "sha256": "4f074630c18e9feb42ea8395a60eb36851058bd39787c3b25d5bc8a9cd2b66c6"
+    },
+    {
+     "name": "ondersteunendwaterdeel/0002.json",
+     "bytes": 5062225,
+     "sha256": "2fd6a51632c98bcfc12840ca8af75baf490a5d2cdc57d90a48bc7c71923a868b"
+    },
+    {
+     "name": "ondersteunendwaterdeel/0003.json",
+     "bytes": 2202848,
+     "sha256": "8a6160552824726dd5e63f6212e4beacc0daed9d00fe8815fe908449ed5e72fc"
+    },
+    {
+     "name": "wegdeel/0000.json",
+     "bytes": 2473773,
+     "sha256": "9e25a374d92ed035f09f79b1c1eade195c9b84ee686297d9f11cee2f29e1b0e4"
+    },
+    {
+     "name": "wegdeel/0001.json",
+     "bytes": 2566105,
+     "sha256": "6817c0956c75f6641b043a17dc83d4f61e9c4239f3a92af80b8308fab8bba408"
+    },
+    {
+     "name": "wegdeel/0002.json",
+     "bytes": 2528602,
+     "sha256": "a03c7d4991cd9445a14c5fb2d88646bcac3185730c7d89799f952df26821e447"
+    },
+    {
+     "name": "wegdeel/0003.json",
+     "bytes": 2986235,
+     "sha256": "cb15facf97be8b7b193140cc12fa003dfef4c04844f04c761abd40154341ffd2"
+    },
+    {
+     "name": "wegdeel/0004.json",
+     "bytes": 4779315,
+     "sha256": "a80fc1e229180c8c7072c6108982792b961b5136ce193ed328d16da8c83e613c"
+    },
+    {
+     "name": "wegdeel/0005.json",
+     "bytes": 4798163,
+     "sha256": "4fe49afc857ba0b3ba7dd38620b674fe98beefa88344a0b2901611b2f20b2162"
+    },
+    {
+     "name": "wegdeel/0006.json",
+     "bytes": 7444124,
+     "sha256": "cb5953a7480e5e58b7bafbe45745684264807d60f29cda96a3154d6a8646103a"
+    },
+    {
+     "name": "wegdeel/0007.json",
+     "bytes": 5976074,
+     "sha256": "7869dfe06a789b3780565a6670582f9c32f5bb00a31d03bc7743bd664616b2c8"
+    },
+    {
+     "name": "wegdeel/0008.json",
+     "bytes": 6543694,
+     "sha256": "4a1d8212687368c2273f978ad26bfe951c2ab83035716296aea779d24bd7c8d6"
+    },
+    {
+     "name": "wegdeel/0009.json",
+     "bytes": 5978550,
+     "sha256": "6c23c529a10c23b5c26ac0a7191e116cc7ad6a4bc8205a70d4ced47eed200dd7"
+    },
+    {
+     "name": "wegdeel/0010.json",
+     "bytes": 7386216,
+     "sha256": "220a036e87fe756e329b65560cfbd9068a7e92c00004734d6f6d6e3d60ff92ef"
+    },
+    {
+     "name": "wegdeel/0011.json",
+     "bytes": 4798762,
+     "sha256": "c34f5afbdc9f94a74c555b264aca0b744aa80c8fc59b292621e5edf4f579a2ef"
+    },
+    {
+     "name": "wegdeel/0012.json",
+     "bytes": 8194714,
+     "sha256": "8685059383fd5a35f2e35fa1abf5e8bbbc63e3d95a6c56c28c23c6445f4e9dde"
+    },
+    {
+     "name": "wegdeel/0013.json",
+     "bytes": 4445629,
+     "sha256": "fae40c1842c49529f39b424ff3aeb648091147389e9a29b1461c0df9ec156017"
+    },
+    {
+     "name": "wegdeel/0014.json",
+     "bytes": 4556614,
+     "sha256": "448087b14782686da9e0c7b9eb5ef601224bbc72f085dc37cb67a91f6585cefc"
+    },
+    {
+     "name": "wegdeel/0015.json",
+     "bytes": 5602949,
+     "sha256": "e74447f067a98c82370a89728282924826045344c94401417077ba886cac280e"
+    },
+    {
+     "name": "ondersteunendwegdeel/0000.json",
+     "bytes": 2757647,
+     "sha256": "ba4ea4b9e846eb304864083201854933794398d431578f8fef3cb364493a6529"
+    },
+    {
+     "name": "ondersteunendwegdeel/0001.json",
+     "bytes": 4854322,
+     "sha256": "92e33989d762ad3be85a50177cfefb4cb376023b99211c0b97f4e7245e563fc6"
+    },
+    {
+     "name": "ondersteunendwegdeel/0002.json",
+     "bytes": 3444746,
+     "sha256": "2e217dd2d07e87e9355aba718b092bdbadb88f1d03df2851ffe243051abfb3f3"
+    }
+   ]
+  },
+  {
+   "source": "geotop",
+   "version": "v01r6s1",
+   "url": "https://www.dinodata.nl/opendap/GeoTOP/geotop.nc",
+   "dataDate": "2025-05-01",
+   "license": "CC0-1.0",
+   "columnsWithinBoundary": 2337,
+   "blocksWithinBoundary": 380201,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143400,
+    368800,
+    148000,
+    377700
+   ],
+   "files": [
+    {
+     "name": "geotop.das",
+     "bytes": 4529,
+     "sha256": "50026e3c4a77062af4349ce5d932628c97fb24572e2f4d8a332c58a59947c7dc"
+    },
+    {
+     "name": "strat_1298-1313_303-391_0-312.dods",
+     "bytes": 1784754,
+     "sha256": "d94c143bbff65729512bca2e9a43b15f85b7b30b849f45eb4d613d0c1313940c"
+    },
+    {
+     "name": "strat_1314-1329_303-391_0-312.dods",
+     "bytes": 1784754,
+     "sha256": "5b1633be4e47207251b8fcf5e6041408c01808a292fdb40903d1ba155cb56052"
+    },
+    {
+     "name": "strat_1330-1343_303-391_0-312.dods",
+     "bytes": 1561890,
+     "sha256": "5f664607806b9a9ae61b26f5fe0cb8c4eb0530120280afb7268a09ca28949452"
+    },
+    {
+     "name": "lithok_1298-1313_303-391_0-312.dods",
+     "bytes": 1784756,
+     "sha256": "7cbb8fc087cd79754f00d04ecef5f2a2fc654171712b2cd78dd3bfedcc9cd484"
+    },
+    {
+     "name": "lithok_1314-1329_303-391_0-312.dods",
+     "bytes": 1784756,
+     "sha256": "458229ab289b533c92989a1b25fb0a235fb684c0105dadd1d61b38c8befdea8f"
+    },
+    {
+     "name": "lithok_1330-1343_303-391_0-312.dods",
+     "bytes": 1561892,
+     "sha256": "bafacfad12858aab8cb572ae024f1b205fa47c4e123e6fb725cb8c5e8e8734ec"
+    }
+   ]
+  },
+  {
+   "source": "bag",
+   "version": "2026-12-26",
+   "url": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/{soort}/items",
+   "dataDate": "2026-12-26",
+   "license": "CC0-1.0",
+   "count": {
+    "buildings": 13838,
+    "addressableUnits": 8804,
+    "addresses": 8810
+   },
+   "withinBoundary": {
+    "buildings": 5504,
+    "withoutAddress": 2382,
+    "oneAddress": 2992,
+    "multipleAddresses": 130,
+    "demolished": 477
+   },
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143010,
+    368413,
+    148446,
+    378119
+   ],
+   "files": [
+    {
+     "name": "pand/0000.json",
+     "bytes": 861580,
+     "sha256": "48ce0047cc675e2b9bda8e6f2b574abc727599f3a36ddaa762ce8dbe101d6da1"
+    },
+    {
+     "name": "pand/0001.json",
+     "bytes": 931190,
+     "sha256": "a1b5cc4bd34c3d27ef7560897d02c7212b25e324a5d189a9df1b7e9d8ab55cb6"
+    },
+    {
+     "name": "pand/0002.json",
+     "bytes": 832222,
+     "sha256": "4b8823261bf2ea24b8c6de57085f0b4c5c044a9c0f28ef504593fc862323fdaa"
+    },
+    {
+     "name": "pand/0003.json",
+     "bytes": 822390,
+     "sha256": "44832011bdcfcd5bb9ec20c86deca3d5a28da997136f9f14718a44fadf7d9ab7"
+    },
+    {
+     "name": "pand/0004.json",
+     "bytes": 791660,
+     "sha256": "9401bf65f90df88d99c1ef80fca93f23673d72134de39881b48ea580dce2697e"
+    },
+    {
+     "name": "pand/0005.json",
+     "bytes": 709897,
+     "sha256": "a81a72566e69982a2bc5855bedc849b36aaef06c73150847f6ce574022f31ac7"
+    },
+    {
+     "name": "pand/0006.json",
+     "bytes": 697358,
+     "sha256": "149a44abbf7a60f385f848527d51baabb4f21a4d96ccf5d0367e1cdaa6541910"
+    },
+    {
+     "name": "pand/0007.json",
+     "bytes": 636009,
+     "sha256": "9b117e6f7cbe67441326b4f485a55c66ddaed7d85342f7a7cc7f7e0cbdada4f4"
+    },
+    {
+     "name": "pand/0008.json",
+     "bytes": 617923,
+     "sha256": "2e043e83ff3b148e3d81bc5ceb6450d9672d17c67f9a9bb8e7e9058dd51b932b"
+    },
+    {
+     "name": "pand/0009.json",
+     "bytes": 660778,
+     "sha256": "0e4a2af57d7cc115c6849998cefcc40633f5dbf9b9bba206a46761d3d7354dd9"
+    },
+    {
+     "name": "pand/0010.json",
+     "bytes": 693404,
+     "sha256": "90520d9b7d4753fc3faba8f5724dfdaa6e1ce3e9d2dbf7fdf7e3ea05de9a4377"
+    },
+    {
+     "name": "pand/0011.json",
+     "bytes": 759945,
+     "sha256": "f8fbed4c079288af4ec328c520c8899d989431d47919450fdd1454210bce0cd2"
+    },
+    {
+     "name": "pand/0012.json",
+     "bytes": 700770,
+     "sha256": "33fd0d8125657ae16178c97e279c462d76dca031074754100c095d4bfc91f964"
+    },
+    {
+     "name": "pand/0013.json",
+     "bytes": 608311,
+     "sha256": "41bbbd36c06663b13ebd41bbc4f8c7bb2944c02f124ad934b423b177bac18f07"
+    },
+    {
+     "name": "verblijfsobject/0000.json",
+     "bytes": 1119810,
+     "sha256": "08056d9c70610fba86139fb8ac4cb54114d066bd3e4371c08a096a93bb5ec72d"
+    },
+    {
+     "name": "verblijfsobject/0001.json",
+     "bytes": 1118050,
+     "sha256": "3a8bba7655e91f148c891b37b65779fb767f168259ec02da64caa102af833345"
+    },
+    {
+     "name": "verblijfsobject/0002.json",
+     "bytes": 1119297,
+     "sha256": "6edfdeeafbf7bbed73d06ce36b3d170a1bb2436e5cf8041d686283a9b236843f"
+    },
+    {
+     "name": "verblijfsobject/0003.json",
+     "bytes": 1118014,
+     "sha256": "ec0f420932c3dabcff0ced381491380da5361a06d67c8204acdbb81032d6cf55"
+    },
+    {
+     "name": "verblijfsobject/0004.json",
+     "bytes": 1117440,
+     "sha256": "baf8006d6482d5f49452f9a5e03f116f9168606eedd4ff014bbfc1c7d7109728"
+    },
+    {
+     "name": "verblijfsobject/0005.json",
+     "bytes": 1118974,
+     "sha256": "9489f24f79c7b230c3bc6f503c85767ecc8f957ded104412d04563b353df593e"
+    },
+    {
+     "name": "verblijfsobject/0006.json",
+     "bytes": 1118117,
+     "sha256": "db7bc0c89ee4759cb5892cda6ec345e7162317cb1e9e9cdf5d2c66d3f40b36d1"
+    },
+    {
+     "name": "verblijfsobject/0007.json",
+     "bytes": 1118222,
+     "sha256": "1f47e071ed305cfee8b5c8d5d58ddd106a288d51c5d8333e4aa09d75c0961059"
+    },
+    {
+     "name": "verblijfsobject/0008.json",
+     "bytes": 898379,
+     "sha256": "626bfba21c86637ffb5871415638e860bbd8b1c510359831829c024ff4abf998"
+    },
+    {
+     "name": "adres/0000.json",
+     "bytes": 1088350,
+     "sha256": "143df031f0f9e1b36ec1eee724fe13c480ca95970667d9e01ba236ba419a67be"
+    },
+    {
+     "name": "adres/0001.json",
+     "bytes": 1088530,
+     "sha256": "7fc17262378efdf75b4d5446995993d0ca8cb49cd9526e8d06e10c3484aa4289"
+    },
+    {
+     "name": "adres/0002.json",
+     "bytes": 1086364,
+     "sha256": "3abfaad1f92275702a4bfb832162bb9201fd6f92709110ce79af6814b79c3639"
+    },
+    {
+     "name": "adres/0003.json",
+     "bytes": 1087772,
+     "sha256": "3996e4a7092ec22dd37b558d4c5977adfc2927b29172106b3a2626372ed429e4"
+    },
+    {
+     "name": "adres/0004.json",
+     "bytes": 1086984,
+     "sha256": "28a8c2583e0b234a9d68f48804461e4ad3f2cda36724f06606402574ff081bb6"
+    },
+    {
+     "name": "adres/0005.json",
+     "bytes": 1086599,
+     "sha256": "c6f590f687273c7627223cc493bb7ed6467369c746b9e97258274c3a6555215f"
+    },
+    {
+     "name": "adres/0006.json",
+     "bytes": 1089314,
+     "sha256": "ef65fce15a9e349ecb8f3e81dd8a7ba99b5dd98c4ec2514ca132a92e7a083bd2"
+    },
+    {
+     "name": "adres/0007.json",
+     "bytes": 1086466,
+     "sha256": "a82a82e7954743bc188389d335422e9a41edc9363f84d6f1d3b31a21b97ffea3"
+    },
+    {
+     "name": "adres/0008.json",
+     "bytes": 880299,
+     "sha256": "15822f3aaab73c535b85efb3096c8adb6caf915b9c6c7e2adbbf842494e333c6"
+    }
+   ]
+  },
+  {
+   "source": "ahn2",
+   "version": "AHN2 DSM",
+   "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/28fb0f5f-e367-4265-b84b-1b8f1a8a6409?service=WCS&version=1.0.0&request=GetCoverage&coverage=ae53fd8e-6310-42b5-9a43-12c588ff61c1&CRS=EPSG:28992&requestedEpsg=28992",
+   "dataDate": "2011",
+   "license": "CC-BY-4.0",
+   "count": 477,
+   "bytes": 5238727,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143827,
+    371683,
+    147384,
+    377066
+   ]
+  },
+  {
+   "source": "ahn3",
+   "version": "AHN3 DSM",
+   "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/94037eea-4196-48db-9f83-0ef330a7655e?service=WCS&version=1.0.0&request=GetCoverage&coverage=7daaa215-4cd0-48cd-9484-2eb5cec674e1&CRS=EPSG:28992&requestedEpsg=28992",
+   "dataDate": "2016 tot en met 2017",
+   "license": "CC-BY-4.0",
+   "count": 477,
+   "bytes": 5073979,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143827,
+    371683,
+    147384,
+    377066
+   ]
+  },
+  {
+   "source": "ahn4",
+   "version": "AHN4 DSM",
+   "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/78080fff-8bcb-4258-bb43-be9de956b3e0?service=WCS&version=1.0.0&request=GetCoverage&coverage=fa6672ac-7a4f-47cd-bcea-806584f0bfe3&CRS=EPSG:28992&requestedEpsg=28992",
+   "dataDate": "2020 tot en met 2021",
+   "license": "CC-BY-4.0",
+   "count": 477,
+   "bytes": 4116914,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143827,
+    371683,
+    147384,
+    377066
+   ]
+  },
+  {
+   "source": "ahn5-dsm",
+   "version": "AHN5 DSM",
+   "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/a4a8a27b-e36e-4dd5-a75b-f7b6c18d33ec?service=WCS&version=1.0.0&request=GetCoverage&coverage=fc9d369f-94ca-4373-8281-a6854edb67c9&CRS=EPSG:28992&requestedEpsg=28992",
+   "dataDate": "2024",
+   "license": "CC-BY-4.0",
+   "count": 477,
+   "bytes": 5147397,
+   "retrieved": "2026-12-26",
+   "bbox": [
+    143827,
+    371683,
+    147384,
+    377066
+   ]
+  }
+ ],
+ "buildingsWithoutModel": [
+  "0770100000890897",
+  "1728100000015965",
+  "1728100000801990",
+  "1728100000846806",
+  "1728100000885869",
+  "1728100000888903",
+  "1728100000889285",
+  "1728100000890012",
+  "1728100000890015",
+  "1728100000890026",
+  "1728100000890047",
+  "1728100000890056",
+  "1728100000890059",
+  "1728100000890063",
+  "1728100000890065",
+  "1728100000890072",
+  "1728100000890074",
+  "1728100000890103",
+  "1728100000890106",
+  "1728100000890107",
+  "1728100000890108",
+  "1728100000890120",
+  "1728100000890121",
+  "1728100000890124",
+  "1728100000890125",
+  "1728100000890129",
+  "1728100000890135",
+  "1728100000890137",
+  "1728100000890138",
+  "1728100000890145",
+  "1728100000890146",
+  "1728100000890149",
+  "1728100000890153",
+  "1728100000890154",
+  "1728100000890161",
+  "1728100000890165",
+  "1728100000890167",
+  "1728100000890171",
+  "1728100000890183",
+  "1728100000890185",
+  "1728100000890192",
+  "1728100000890194",
+  "1728100000890197",
+  "1728100000890199",
+  "1728100000890200",
+  "1728100000890217",
+  "1728100000890220",
+  "1728100000890387",
+  "1728100000890595",
+  "1728100000893015",
+  "1728100000893054",
+  "1728100000893894",
+  "1728100000895211",
+  "1728100000896411",
+  "1728100000897284",
+  "1728100000897285",
+  "1728100000897308",
+  "1728100000897342",
+  "1728100000897346",
+  "1728100000897349",
+  "1728100000897350",
+  "1728100000897353",
+  "1728100000897358",
+  "1728100000897364",
+  "1728100000897367",
+  "1728100000897422",
+  "1728100000897423",
+  "1728100000897424",
+  "1728100000897427",
+  "1728100000897431",
+  "1728100000897432",
+  "1728100000897433",
+  "1728100000897434",
+  "1728100000897437",
+  "1728100000897438",
+  "1728100000897439",
+  "1728100000897443",
+  "1728100000897444",
+  "1728100000897447",
+  "1728100000897449",
+  "1728100000897451",
+  "1728100000897452",
+  "1728100000897453",
+  "1728100000897458",
+  "1728100000897460",
+  "1728100000897468",
+  "1728100000897478",
+  "1728100000897482",
+  "1728100000897526",
+  "1728100000897532",
+  "1728100000897541",
+  "1728100000897542",
+  "1728100000897549",
+  "1728100000897552",
+  "1728100000897583",
+  "1728100000897602",
+  "1728100000897613",
+  "1728100000897614",
+  "1728100000897621",
+  "1728100000897622",
+  "1728100000897635",
+  "1728100000897640",
+  "1728100000897641",
+  "1728100000897660",
+  "1728100000897673",
+  "1728100000897706",
+  "1728100000897711",
+  "1728100000897717",
+  "1728100000897718",
+  "1728100000897730",
+  "1728100000897732",
+  "1728100000897744",
+  "1728100000897750",
+  "1728100000897752",
+  "1728100000897767",
+  "1728100000897783",
+  "1728100000899093",
+  "1728100000899094",
+  "1728100000913833",
+  "1728100000913834",
+  "1728100000913841",
+  "1728100000913847",
+  "1728100000913855",
+  "1728100000913858",
+  "1728100000913863",
+  "1728100000913865",
+  "1728100000913868",
+  "1728100000913871",
+  "1728100000913872",
+  "1728100000913876",
+  "1728100000913882",
+  "1728100000913889",
+  "1728100000913890",
+  "1728100000913895",
+  "1728100000913901",
+  "1728100000913912",
+  "1728100000913914",
+  "1728100000913917",
+  "1728100000913926",
+  "1728100000913929",
+  "1728100000913930",
+  "1728100000913938",
+  "1728100000913939",
+  "1728100000913944",
+  "1728100000913948",
+  "1728100000913958",
+  "1728100000913960",
+  "1728100000913961",
+  "1728100000913966",
+  "1728100000913975",
+  "1728100000913985",
+  "1728100000913986",
+  "1728100000913987",
+  "1728100000913990",
+  "1728100000913992",
+  "1728100000913994",
+  "1728100000913996",
+  "1728100000913997",
+  "1728100000914007",
+  "1728100000914009",
+  "1728100000914012",
+  "1728100000914016",
+  "1728100000914018",
+  "1728100000914021",
+  "1728100000914024",
+  "1728100000914029",
+  "1728100000914030",
+  "1728100000914036",
+  "1728100000914040",
+  "1728100000914043",
+  "1728100000914056",
+  "1728100000914057",
+  "1728100000914061",
+  "1728100000914066",
+  "1728100000914073",
+  "1728100000914074",
+  "1728100000914081",
+  "1728100000914082",
+  "1728100000914097",
+  "1728100000914099",
+  "1728100000914109",
+  "1728100000914117",
+  "1728100000914118",
+  "1728100000914133",
+  "1728100000914135",
+  "1728100000914137",
+  "1728100000914140",
+  "1728100000914141",
+  "1728100000914149",
+  "1728100000914151",
+  "1728100000914153",
+  "1728100000914157",
+  "1728100000914158",
+  "1728100000914162",
+  "1728100000914164",
+  "1728100000914165",
+  "1728100000914166",
+  "1728100000914168",
+  "1728100000914170",
+  "1728100000914171",
+  "1728100000914175",
+  "1728100000914181",
+  "1728100000914193",
+  "1728100000914194",
+  "1728100000914200",
+  "1728100000914201",
+  "1728100000914203",
+  "1728100000914207",
+  "1728100000914214",
+  "1728100000914216",
+  "1728100000914217",
+  "1728100000914219",
+  "1728100000914226",
+  "1728100000914232",
+  "1728100000914234",
+  "1728100000914249",
+  "1728100000914251",
+  "1728100000914258",
+  "1728100000914260",
+  "1728100000914263",
+  "1728100000914281",
+  "1728100000914283",
+  "1728100000914285",
+  "1728100000914286",
+  "1728100000914302",
+  "1728100000914309",
+  "1728100000914312",
+  "1728100000914319",
+  "1728100000914321",
+  "1728100000914330",
+  "1728100000914333",
+  "1728100000914334",
+  "1728100000914336",
+  "1728100000914349",
+  "1728100000914361",
+  "1728100000919808",
+  "1728100000919814",
+  "1728100000919817",
+  "1728100000919839",
+  "1728100000919846"
+ ]
+}

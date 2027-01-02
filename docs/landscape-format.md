@@ -143,6 +143,8 @@ BAG number to a list of addresses. A building without an address is missing.
 
 ## `trees/`
 
+The single trees of now. `yarn landscape` keeps them as long as origin and boundary stay the same.
+Not every entry is a tree: close to a building a roof edge or a post was sometimes taken for one, and in doubt it stayed.
 A cell `"i_j"` is 400 x 400 m from `origin`. All sizes are whole decimeters; x and y from the south west corner of the cell, z above the ground.
 
 `all.json`: all trees together, per cell a flat list with nine numbers per tree. Enough for the simple shape and the trunk.

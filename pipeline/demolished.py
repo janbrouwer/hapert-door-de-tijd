@@ -3,7 +3,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["shapely==2.2.0", "rasterio", "numpy"]
 # ///
-"""yarn demolished, or uv run pipeline/demolished.py <folder of the landscape>.
+"""yarn demolished, or uv run pipeline/demolished.py <folder of the landscape>. yarn landscape does it too.
 
 Windows that are already in raw/ahn/demolished/ are not fetched again. A failed or incomplete download stops the script,
 and then buildings.json stays as it was.

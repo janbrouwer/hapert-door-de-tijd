@@ -53,6 +53,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn preview` | serve `dist/` on this computer |
 | `yarn vite preview --host` | look at `dist/` on a phone in the same network |
 | `node scripts/check-repo.mjs` | look for what may never be committed |
+| `uv run pipeline/thumbnails.py` | make `public/images/thumbnails/` again after adding or changing an image; commit the result |
 
 ## Settled decisions
 
