@@ -58,6 +58,7 @@ Before a pull request leaves draft: [Close-out](#close-out).
 | `yarn preview` | serve `dist/` on this computer |
 | `yarn vite preview --host` | look at `dist/` on a phone in the same network |
 | `node scripts/check-repo.mjs` | look for what may never be committed |
+| `node scripts/check-remote-images.mjs` | by hand: do remote pictures answer |
 | `yarn photo-pose` | compute where a photographer stood; subcommands at the top of `pipeline/photo_pose.py` |
 | `uv run pipeline/thumbnails.py` | make `public/images/thumbnails/` again after adding or changing an image; commit the result |
 
@@ -85,7 +86,7 @@ Change these only with a reason in the pull request.
 - From protected sources, take only facts, in your own words.
 - A new source adds a claim and removes none.
 - What may not be public does not belong in this repo, an issue or a pull request: leave it out and tell the maintainer.
-- An image goes in `public/images/` only with an open license, or with `license: permission` and who gave it and when.
+- A copy in `public/images/` only when `mayPublishImage` allows it, else at most `remoteImage`: [data.md](docs/data.md#publishing).
 - Remove the metadata of a photo before it goes in `public/`: the data check finds only some forms of a GPS position.
 - No living private person in `data/`, an issue, a pull request or a commit, except a credited maker or contributor.
 - No phone number and no mail address in `data/`.

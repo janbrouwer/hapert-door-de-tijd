@@ -3,7 +3,9 @@ import { monthText, canStand } from './photo-pose.js';
 import { texts } from '../texts.js';
 import { el, link } from '../app/page.js';
 import { demo, sources } from '../app/load.js';
-import { imageOf } from '../places/images.js';
+import { imageOf, showPicture } from '../places/images.js';
+import { creditRights } from '../places/links.js';
+import { pictureFailed } from '../stories/open-card.js';
 import { sourceParts } from '../places/source-label.js';
 import { dateText } from '../stories/source-lines.js';
 
@@ -41,7 +43,8 @@ export function setImage(button, id) {
   button.ariaLabel = (button.dataset.canStand && canStand(sources[id]) ? texts.standAtPhoto : texts.enlargePhoto)(
     sources[id].title,
   );
-  Object.assign(button.firstChild, { src: imageOf(id), alt: sources[id].title });
+  button.firstChild.alt = sources[id].title;
+  showPicture(button.firstChild, sources[id], imageOf(id), pictureFailed);
 }
 /** On the card of the place it says from which year the photo is: often that is not the year on the slider. */
 const imageWord = (b) => (b.kind === 'photo' ? texts.photo : texts.image); // a page or drawing is no photo
@@ -51,7 +54,9 @@ export const yearLine = (b) =>
     : texts.imageOfYear(imageWord(b), !!b.year, photoYearText(b));
 export const photoSource = (id) => {
   const b = sources[id];
-  return [`${imageWord(b)} (${photoYearText(b)}): `, ...sourceParts(b, link), ', ', link(b.licenseUrl, b.rights)];
+  const words = creditRights(b);
+  const rights = words ? [', ', link(b.licenseUrl, words)] : [];
+  return [`${imageWord(b)} (${photoYearText(b)}): `, ...sourceParts(b, link), ...rights];
 };
 /** The stand-here button points to the photo that is there, and is gone when that photo does not allow it. */
 export function setStandButton(button, id) {

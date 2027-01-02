@@ -22,7 +22,7 @@ const make = (tag, className, ...children) => {
 };
 
 /**
- * viewport: the sliding box with the list in it. select(card): a small card is tapped. image(card): address of the picture or null.
+ * viewport: the sliding box with the list in it. select(card): a small card is tapped. image(card): a function that puts the small picture on an img, or null.
  * content(card): the element of the open card. center(): the open card is in the middle instead of left. onlyOpen(): beside the bar only one card shows, the open card or else the nearest.
  */
 export function makeStoryRow(viewport, { select, image, content, center, onlyOpen }) {
@@ -116,11 +116,13 @@ export function makeStoryRow(viewport, { select, image, content, center, onlyOpe
   }
 
   function newTile(card) {
-    const source = image(card);
+    const picture = image(card);
+    const img = picture && Object.assign(make('img'), { alt: '', loading: 'lazy' });
+    picture?.(img);
     const button = make(
       'button',
       'small',
-      source && Object.assign(make('img'), { src: source, alt: '', loading: 'lazy' }),
+      img,
       make(
         'span',
         'text',
@@ -132,7 +134,7 @@ export function makeStoryRow(viewport, { select, image, content, center, onlyOpe
     button.onclick = () => select(card);
     const li = make('li', `story-tile${card.year === null && !card.about ? ' unknown' : ''}`, button);
     li.dataset.id = card.id;
-    return { card, li, button, photo: !!source };
+    return { card, li, button, photo: !!picture };
   }
 
   list.addEventListener('keydown', (e) => {
@@ -212,6 +214,21 @@ export function makeStoryRow(viewport, { select, image, content, center, onlyOpe
       const e = cardElement();
       if (e) fill(e);
       scrollToTile(selected() ?? find(nearest?.id), false);
+    },
+    /** Takes away the small pictures that are gone. rebuild: the open card has one of them. */
+    withoutPictures(rebuild) {
+      for (const t of tiles)
+        if (t.photo && !image(t.card)) {
+          t.button.querySelector('img').remove();
+          t.photo = false;
+        }
+      const t = rebuild && tiles.find((tile) => tile.card === open);
+      if (t) {
+        const focused = t.li.contains(document.activeElement);
+        t.li.replaceChildren(fill(content(t.card)));
+        if (focused) t.li.querySelector('h2').focus({ preventScroll: true });
+      }
+      draw();
     },
     card: cardElement,
     /** The box of the open card on the screen, with its final size. */

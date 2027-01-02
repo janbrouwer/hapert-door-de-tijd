@@ -1,6 +1,6 @@
 // The cards of a building or place: its facts, stories and photos. Pure, without DOM.
 import { yearRange, CERTAINTY } from './claims.js';
-import { mainId, members, aboutItem } from '../places/links.js';
+import { mainId, members, aboutItem, hasPicture } from '../places/links.js';
 import { texts } from '../texts.js';
 import { dateLabel, card, fromThoseYears, photosAt, claimCard, byYear } from './card.js';
 
@@ -138,7 +138,8 @@ export function placeCards(item, { places, sources }, { name, mapData, addresses
         const short = b.about === 'construction' && !b.heading ? word : (b.short ?? b.heading ?? word); // without a heading the `short` of a construction year is the text at "Gebouwd"
         return [claimCard(member, b, events, sources, { short, heading: b.heading ?? short })];
       }
-      const { image, url, title } = m.source ?? {};
+      const { url, title } = m.source ?? {};
+      const image = hasPicture(m.source);
       if (m.kind !== 'photo' || covered.has(m.id) || !(image || url)) return [];
       const photoCard = card({
         id: `photo:${m.id}`,

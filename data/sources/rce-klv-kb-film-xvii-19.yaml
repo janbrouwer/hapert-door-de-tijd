@@ -3,6 +3,8 @@ kind: "photo"
 publisher: "Rijksdienst voor het Cultureel Erfgoed (RCE)"
 year: 1942
 url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/a8fa2eda-ef9d-fd5e-e6d0-ac9d145883c4/media/5fb6f2c0-9edd-9a69-e55f-fc150695dfa1"
+remoteImage:
+  url: "https://images.memorix.nl/rce/thumb/640x480/5fb6f2c0-9edd-9a69-e55f-fc150695dfa1.jpg"
 license: "copyright"
 attribution: "Rijksdienst voor het Cultureel Erfgoed, KLV-KB-Film-XVII-19"
 shows:

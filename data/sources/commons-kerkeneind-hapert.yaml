@@ -8,10 +8,13 @@ yearEstimate:
   latest: 1954
   text: "De tramrails zijn weg, dus de foto is waarschijnlijk van na 1937. De kerk staat er nog, en die is in 1950 of 1954 gesloopt."
 url: "https://commons.wikimedia.org/wiki/File:Kerkeneind-Hapert.jpg"
+remoteImage:
+  url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Kerkeneind-Hapert.jpg/1280px-Kerkeneind-Hapert.jpg"
+  small: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Kerkeneind-Hapert.jpg/330px-Kerkeneind-Hapert.jpg"
 versions:
   - { name: "RCE", url: "https://beeldbank.cultureelerfgoed.nl/rce-mediabank/detail/0aff035a-9a12-7a7d-e70e-d6fa73d772f9/media/69f60f02-bf4f-d0da-ee59-7de36d55b7f7" }
 license: "unknown"
-attribution: "Geplaatst door Kempenmen op Wikimedia Commons"
+attribution: "Geplaatst door Kempenmen op Wikimedia Commons, met licentie CC BY-SA 4.0"
 note: "Wikimedia Commons noemt CC BY-SA 4.0. Het is dezelfde foto als RCE 39.670, en de Rijksdienst voor het Cultureel Erfgoed vermeldt daarbij \"Copyright\". We houden de strengste aan."
 shows:
   - what: protestantse-kerk

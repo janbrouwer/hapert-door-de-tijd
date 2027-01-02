@@ -13,6 +13,7 @@ test('every open license may be published', () => {
     'CC-BY-SA-3.0',
     'CC-BY-SA-3.0-NL',
     'CC-BY-SA-4.0',
+    'CC-BY-ND-4.0',
     'attribution',
   ]) {
     assert.equal(mayPublishImage({ license }), true, license);

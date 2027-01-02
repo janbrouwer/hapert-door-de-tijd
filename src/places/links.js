@@ -99,8 +99,24 @@ export function creditParts({ attribution = '', rights, license }, separator) {
   return [author, separator, ''];
 }
 
+/** A picture in the repository, or one that the visitor's browser loads from the publisher. */
+export const hasPicture = (source) => !!(source?.image || source?.remoteImage);
+
+/** The rights behind the short credit under a picture. Nothing for a remote one with unknown rights: the credit already says where it stands. */
+export const creditRights = (source) =>
+  source.remoteImage && source.license === 'unknown' ? undefined : source.rights;
+
+export const isRemote = (address) => !!address?.startsWith('https://');
+
 /** The addresses of the images of a source. */
-export const imagesOf = (source) => [source?.image ?? []].flat().map((name) => `./images/${encodeURIComponent(name)}`);
+export const imagesOf = (source) => {
+  if (source?.remoteImage) return [source.remoteImage.url];
+  return [source?.image ?? []].flat().map((name) => `./images/${encodeURIComponent(name)}`);
+};
+
+/** On a card in the row a photo is small: the thumbnail from pipeline/thumbnails.py, or the publisher's small picture. */
+export const thumbnailFor = (source) =>
+  source?.remoteImage?.small ?? imagesOf(source)[0]?.replace(/^\.\/images\//, './images/thumbnails/') ?? null;
 
 /**
  * Everything about one place or BAG number. mapData = { from, to } from the BAG, for what own research does not say.

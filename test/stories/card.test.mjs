@@ -92,3 +92,10 @@ test('a claim with "underHeading" is on the card of the claim with that heading,
   }
   assert.equal(ofPlace[0].facts[0][1], '1900, een andere bron noemt 1905'); // the facts read all claims
 });
+
+test('a photo with a remote picture gives a photo card, not a link card', () => {
+  const remote = photo(1967, { remoteImage: { url: 'https://example.org/groot.jpg' } });
+  const row = placeCards('mill', { places, sources: { ...sources, f1967: remote } }, { name: 'Molen' });
+  const [k] = row.filter((c) => c.source.includes('f1967'));
+  assert.deepEqual([k.photo, k.archive], ['f1967', null]);
+});

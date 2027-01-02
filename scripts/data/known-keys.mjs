@@ -13,6 +13,7 @@ export const SOURCE_FIELDS = [
   'attribution',
   'permission',
   'image',
+  'remoteImage',
   'contributor',
   'note',
   'shows',
@@ -92,5 +93,6 @@ export const KNOWN_KEYS = new Set([
   'rationale',
   'page',
   'place', // stories, subsurface
+  'small', // remoteImage
   ...MODEL_KEYS,
 ]);

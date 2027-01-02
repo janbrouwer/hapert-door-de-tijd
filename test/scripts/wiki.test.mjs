@@ -504,3 +504,13 @@ test('the names of a place in other years show on its page and in its line of th
   for (const text of [files['plekken/naamloos/index.html'], line('naamloos')])
     assert.ok(!text.includes('Heette ook'), text);
 });
+
+test('a remote picture shows on the wiki, without telling the publisher which page asked', (t) => {
+  const remoteImage = { url: 'https://example.org/ver.jpg' };
+  const source = { ...wikiData.sources['gesloten-foto'], remoteImage };
+  const files = filesOf(run(t, { ...wikiData, sources: { ...wikiData.sources, 'gesloten-foto': source } }));
+  for (const path of ['plekken/voorbeeld-huis/index.html', 'bronnen/gesloten-foto/index.html']) {
+    assert.match(files[path], /<img src="https:\/\/example\.org\/ver\.jpg"[^>]* referrerpolicy="no-referrer"/, path);
+    assert.ok(!files[path].includes('Deze foto staat niet op deze site.'), path);
+  }
+});

@@ -1,5 +1,5 @@
 // The photos of a place: all large ones, the one nearest a year and the one in the pin. Pure, without DOM.
-import { photoRange, members, aboutItem, jumpYear } from '../places/links.js';
+import { photoRange, members, aboutItem, jumpYear, hasPicture } from '../places/links.js';
 
 /** The photos of a place to show large, oldest first. A photo that a claim borrows counts too, and the photos of the parts. extra: photos that also take part as a detail. */
 export function photosOf(item, data, extra = []) {
@@ -18,7 +18,7 @@ export function photosOf(item, data, extra = []) {
       return m && !own.some((f) => f.id === id) ? [{ id, source, shows: [], jump: jumpYear('photo', m) }] : [];
     });
   const photos = [...own, ...borrowed].filter(
-    (m) => m.source.image && (extra.includes(m.id) || !m.shows.length || m.shows.some((t) => !t.detail)),
+    (m) => hasPicture(m.source) && (extra.includes(m.id) || !m.shows.length || m.shows.some((t) => !t.detail)),
   );
   // A photo showing several parts comes in at every part
   return photos.filter((m, i) => photos.findIndex((f) => f.id === m.id) === i).sort((a, b) => a.jump - b.jump);
@@ -36,6 +36,6 @@ export function photoNearestYear(item, year, data) {
 /** The source whose photo stands in the pin of a place, whatever year is chosen, or null: its own `photo`, else the first one. Never a source without image, and never a page of a manuscript. */
 export function markerPhoto(place, data) {
   if (!place) return null;
-  const published = (b) => !!b?.image && b.kind === 'photo';
+  const published = (b) => hasPicture(b) && b.kind === 'photo';
   return [place.photo, ...photosOf(place.id, data).map((f) => f.id)].find((id) => published(data.sources[id])) ?? null;
 }

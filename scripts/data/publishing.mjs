@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkThumbnails, resolveId } from '../../src/places/links.js';
+import { checkThumbnails, hasPicture, resolveId } from '../../src/places/links.js';
 import { holdsGpsPosition } from '../gps-position.mjs';
 import { error, errors } from './checks.mjs';
 import { LICENSES } from './licenses.mjs';
@@ -80,7 +80,7 @@ export function forViewer(sources, places) {
     Object.entries(sources).map(([id, b]) => {
       const sharedUrl =
         b.kind === 'photo' &&
-        !b.image &&
+        !hasPicture(b) &&
         b.url &&
         Object.entries(sources).some(([other, { url }]) => other !== id && url === b.url); // a general page then, not the photo
       return [

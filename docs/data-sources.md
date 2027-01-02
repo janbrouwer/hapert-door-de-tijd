@@ -16,14 +16,25 @@
 | `publisher` | text | | |
 | `year` | when, or year and month: `1900-05` | | of a photo: when it was taken |
 | `yearEstimate` | block | | photo without `year` only, see below |
-| `url` | text | | starts with `http://` or `https://`; required for a `photo` without `image` that has `shows` or `viewpoint`, or that a place or claim names in `photo`; when another source has that `url` too, it is linked as a general page (`sharedUrl` in the built data) |
+| `url` | text | | starts with `http://` or `https://`; required with `remoteImage`, and for a `photo` without `image` and `remoteImage` that has `shows` or `viewpoint`, or that a place or claim names in `photo`; when another source has that `url` too, it is linked as a general page (`sharedUrl` in the built data) |
 | `versions` | list of `{ name, url }` | | the same photo on another website or in another edition, shown as "ook: ..." behind the link to the source (not on the wiki). `name` is the link text, at most 40 characters; `url` starts with `http://` or `https://`. Also a second page that states the licence or offers the photo under another one. The viewer makes the link text of the source itself from `attribution`, see `src/places/source-label.js` |
 | `permission` | permission | with license `permission` | |
 | `image` | file name or list | | a file in `public/images/`, only with an open license or recorded permission, see [Publishing](data.md#publishing); otherwise leave it out and give `url` |
+| `remoteImage` | `{ url, small }` | | picture that the visitor's browser loads from the publisher, photo only, see [Publishing](data.md#publishing). `url` required, `small` for the row of cards |
 | `contributor` | text | | who brought it in; not shown on a page (data, graph and context pack only) |
 | `note` | text | | only what a reader would otherwise get wrong about this one source, never what a key or a rule already says; not shown on a page (data, graph and context pack only) |
 | `shows` | list | | photo or map only, see below |
 | `viewpoint` | block | | photo only, see below |
+
+### `remoteImage`
+
+- With `license: unknown`, say in `attribution` what the publisher states about the rights: under such a picture the viewer leaves "Rechten onbekend" out, while `SOURCES.md`, the wiki and the sources window show it.
+
+```yaml
+remoteImage:
+  url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sigarenfabriek_Claassen.jpg/1280px-Sigarenfabriek_Claassen.jpg"
+  small: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sigarenfabriek_Claassen.jpg/330px-Sigarenfabriek_Claassen.jpg"
+```
 
 ### Same fact on Wikimedia Commons
 
@@ -62,7 +73,7 @@
 
 ### `viewpoint`
 
-- Needs a `shows` entry with `what`; `image` may be left out. `year` may not be a period.
+- Needs a `shows` entry with `what`; `image` and `remoteImage` may be left out. `year` may not be a period.
 - Every key is required, except `evidence`.
 
 | Key | Type | Meaning |

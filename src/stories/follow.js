@@ -1,5 +1,5 @@
 // Following one building or place: only its cards in the row, the button for all cards, and its years on the slider.
-import { BAG_NUMBER, aboutItem, stopYears } from '../places/links.js';
+import { BAG_NUMBER, aboutItem, stopYears, hasPicture } from '../places/links.js';
 import { nearestCard, lifespan } from './place-years.js';
 import { placeCards, mostImportant } from './place-cards.js';
 import { findCard } from './card.js';
@@ -40,7 +40,7 @@ export function follow(p, { card, evidence, moveSlider = true } = {}) {
     onTop: card,
   });
   const { events: own } = aboutItem(spot.id, data, mapData);
-  const photo = s.follow?.building === spot ? s.follow.photo : sources[place?.photo]?.image ? place.photo : null; // after sliding the opening photo does not come back
+  const photo = s.follow?.building === spot ? s.follow.photo : hasPicture(sources[place?.photo]) ? place.photo : null; // after sliding the opening photo does not come back
   s.follow = { building: spot, tapped: p, cards: list, lifespan: lifespan(place, mapData), photo, text: null };
   if (!place || place.kind === 'building') {
     // an event or area is not built or demolished

@@ -83,3 +83,36 @@ test('the sources that the viewer names by id cannot be missing', (t) => {
   assert.equal(m.out.status, 1);
   assert.match(m.out.stderr, /data\/sources\/bag\.yaml: is missing/);
 });
+
+const ADDRESS = 'https://upload.wikimedia.org/wikipedia/commons/voorbeeld.jpg';
+const remote = (fields) => ({
+  'data/sources/ver.yaml': `{ title: Ver, kind: photo, url: "https://example.org/ver", attribution: Niemand, ${fields} }`,
+});
+
+test('a remote picture from elsewhere, with a query, next to a file, or where a copy is allowed is refused', (t) => {
+  for (const [fields, words, license = 'unknown'] of [
+    ['remoteImage: { url: "https://example.org/ver.jpg" }', /ver\.yaml: remoteImage\.url .*REMOTE_IMAGE_STARTS/],
+    [`remoteImage: { url: "${ADDRESS}", small: "${ADDRESS}?token=1" }`, /ver\.yaml: remoteImage\.small/],
+    [`remoteImage: { url: "${ADDRESS}" }, image: ver.jpg`, /cannot go together with "image"/],
+    [
+      `remoteImage: { url: "https://images.memorix.nl/other/thumb/640x480/x.jpg" }`,
+      /ver\.yaml: remoteImage\.url .*REMOTE_IMAGE_STARTS/,
+    ],
+    [
+      `remoteImage: { url: "https://upload.wikimedia.org/wikipedia/en/a/ab/X.jpg" }`,
+      /ver\.yaml: remoteImage\.url .*REMOTE_IMAGE_STARTS/,
+    ],
+    [`remoteImage: { url: "https://images.memorix.nl/brd/..%2Fother/x.jpg" }`, /no .*encoded slash or backslash/],
+    [`remoteImage: { url: "${ADDRESS}" }`, /use "image"/, 'CC-BY-4.0'],
+  ])
+    refuses(t, remote(`license: ${license}, ${fields}`), words);
+});
+
+test('a remote picture is built as written, also with unknown rights in the formal lists', (t) => {
+  const built = (license) =>
+    JSON.parse(accepts(t, remote(`license: ${license}, remoteImage: { url: "${ADDRESS}" }`)).read('public/data.json'))
+      .sources.ver;
+  assert.deepEqual(built('unknown').remoteImage, { url: ADDRESS });
+  assert.equal(built('unknown').rights, 'Rechten onbekend');
+  assert.equal(built('copyright').rights, 'Auteursrechtelijk beschermd');
+});

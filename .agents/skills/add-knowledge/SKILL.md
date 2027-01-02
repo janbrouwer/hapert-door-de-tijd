@@ -45,7 +45,7 @@ Keys and allowed values are in `docs/data.md`, `docs/data-sources.md`, `docs/dat
 3. Fill in `title`, `kind`, `license` and `attribution`, and `creator`, `publisher`, `year` and `url` as far as you know them.
 4. Read the license on the page of the source itself. Not stated: `license: unknown`. Never derive it from the age of a photo.
 5. `year` of a photo is when it was taken, not when it was put online. Not known: leave it out, or use `yearEstimate` with the reason.
-6. Image that may be published: file in `public/images/`, its name in `image`, then `uv run pipeline/thumbnails.py`. No open license and no permission: leave `image` out and give `url`; the file does not belong in this repo, tell the maintainer.
+6. Image that may be published: file in `public/images/`, its name in `image`, then `uv run pipeline/thumbnails.py`. No open license and no permission: leave `image` out and give `url`; the file does not belong in this repo, tell the maintainer. Add `remoteImage` when the publisher is in `REMOTE_IMAGE_STARTS`, see `docs/data.md`, under Publishing.
 7. Photo or map: say with `shows` which place is on it and how you know.
 8. `note` only when a reader would otherwise get something wrong about this one source. Not the licence, a date of reading, where the year comes from, or that we took facts only. A second page with the licence goes in `versions`. A to-do does not belong in this repo: tell the maintainer.
 
